@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>シールブック — deco mojico</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&family=Outfit:wght@700&display=swap">
+<style>
+:root{--acc:#e2462c;--ink:#1f1d1a;--sub:#7a756c;--line:#e4dfd6;--panel:#fffdf9;--field:#f4f0e8;--bg:#efeae0}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:'Zen Kaku Gothic New',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);cursor:pointer;font-size:13px;font-weight:700;white-space:nowrap}
+a.btn{text-decoration:none}.btn:hover{border-color:var(--sub)}.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.btn.pri:hover{filter:brightness(1.05)}.btn.dng{color:#c0392b}.btn[disabled]{opacity:.45;cursor:default}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{display:flex;align-items:baseline;gap:8px;text-decoration:none;color:var(--ink)}
+.logo b{font-family:'Outfit',sans-serif;font-size:22px;letter-spacing:-.02em}.logo b i{color:var(--acc);font-style:normal}
+.logo span{font-size:13px;font-weight:700;color:var(--sub)}
+.tabs{display:flex;gap:4px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:thin}
+.tab{border:1px solid transparent;background:none;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;color:var(--sub)}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff}.tab:hover:not([aria-selected="true"]){border-color:var(--line)}
+.who{font-size:11px;color:var(--sub);white-space:nowrap}.who i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2fb86a;margin-right:4px}
+.adm{display:none;align-items:center;gap:6px}.admin .adm{display:inline-flex}
+.adminbadge{display:none;font-size:11px;font-weight:700;color:#fff;background:#1f3a5f;border-radius:6px;padding:2px 7px}.admin .adminbadge{display:inline-block}
+main{padding:18px 16px 140px}
+.wrap{max-width:1600px;margin:0 auto}
+.hint{font-size:12.5px;color:var(--sub);margin:0 0 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sheet{position:relative;width:100%;border-radius:18px;box-shadow:0 1px 0 #fff inset,0 12px 40px #0000001a,0 2px 6px #00000012;overflow:hidden;touch-action:pan-y}
+.sheet .bgp{position:absolute;inset:0}
+.bg-dot{background:#fbf8f2 radial-gradient(circle,#d9d2c4 1.2px,transparent 1.4px) 0 0/22px 22px}
+.bg-grid{background:#fbfbf8 linear-gradient(#e6e9ee 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#e6e9ee 1px,transparent 1px) 0 0/24px 24px}
+.bg-kraft{background:#d9c3a0 radial-gradient(#0000000a 1px,transparent 1.5px) 0 0/7px 7px}
+.bg-night{background:#1b2233 radial-gradient(circle,#ffffff22 1px,transparent 1.4px) 0 0/26px 26px}
+.bg-pink{background:#fff1f4 radial-gradient(circle,#f6c6d3 1.4px,transparent 1.6px) 0 0/24px 24px}
+.st{position:absolute;left:0;top:0;transform-origin:center;cursor:pointer;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 2px 2px #0000002a) drop-shadow(0 6px 10px #0000001a);transition:filter .15s}
+.st:hover{filter:drop-shadow(0 3px 3px #00000033) drop-shadow(0 10px 16px #00000026)}
+.st.sel{outline:2px dashed var(--acc);outline-offset:6px}
+.st.new{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{opacity:0;scale:.6}100%{opacity:1;scale:1}}
+.ghost{position:absolute;left:0;top:0;pointer-events:none;opacity:.92;filter:drop-shadow(0 12px 18px #0000003a);z-index:9999}
+.empty[hidden]{display:none}.empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:var(--sub);font-size:14px;pointer-events:none;text-align:center}
+.tray{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:0 12px 36px #0000002a;max-width:calc(100vw - 24px)}
+.tray[hidden]{display:none}.tray img{max-width:110px;max-height:70px;object-fit:contain;filter:drop-shadow(0 2px 4px #0003)}
+.tray .tx{font-size:12.5px;line-height:1.5}.tray .tx b{display:block;font-size:13.5px}
+.pop{position:fixed;z-index:40;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px #0000002e;padding:12px;width:280px}
+.pop[hidden]{display:none}.pop h3{margin:0 0 2px;font-size:14px}.pop .meta{font-size:11.5px;color:var(--sub);margin-bottom:10px}
+.pop .acts{display:grid;gap:6px}.pop .acts .btn{justify-content:flex-start;height:36px}
+.row{display:grid;grid-template-columns:84px 1fr 44px;gap:8px;align-items:center;font-size:12.5px;margin:6px 0}.row output{text-align:right;color:var(--sub);font-size:11.5px}
+.row input[type=range]{width:100%;accent-color:var(--acc)}
+.fld{display:grid;gap:4px;margin:8px 0;font-size:12.5px;font-weight:700}.fld input{height:34px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:#fff;font-weight:500}.fld small{font-weight:500;color:var(--sub);line-height:1.5}
+.modal{position:fixed;inset:0;z-index:50;background:#0006;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal[hidden]{display:none}.mbox{background:var(--panel);border-radius:16px;padding:18px;width:min(420px,100%);box-shadow:0 20px 60px #0004}.mbox h2{margin:0 0 6px;font-size:16px}.mbox p{margin:0 0 8px;font-size:12.5px;color:var(--sub);line-height:1.6}
+.mbtns{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:60;background:var(--ink);color:#fff;border-radius:10px;padding:9px 14px;font-size:13px;box-shadow:0 8px 24px #0004;max-width:min(560px,92vw);text-align:center}
+.toast[hidden]{display:none}
+.movebar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:35;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:0 12px 36px #0000002a;width:min(420px,calc(100vw - 24px))}
+.movebar[hidden]{display:none}
+@media(max-width:640px){header{gap:8px}.logo span{display:none}main{padding:10px 8px 150px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="./" title="デコモジコを開く"><b>deco<i>.</i>mojico</b><span>シールブック</span></a>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="ページ"></nav>
+  <span class="who" id="who" hidden><i></i><span id="whon">1</span>人が見ています</span>
+  <span class="adminbadge">管理者</span>
+  <span class="adm"><button class="btn" id="padd" type="button" title="ページを追加">＋ページ</button><button class="btn" id="pedit" type="button" title="このページの名前・台紙を変える">ページ設定</button></span>
+  <a class="btn pri" href="./" id="make"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>シールを作る</a>
+  <button class="btn" id="adminbtn" type="button" title="管理者として入る／出る"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></svg><span id="adminl">管理</span></button>
+</header>
+<main><div class="wrap">
+  <p class="hint" id="hint">シールをクリックすると、デコモジコにコピーして自分の作品に使えます。</p>
+  <div class="sheet" id="sheet"><div class="bgp" id="bgp"></div><div class="empty" id="empty" hidden><b style="font-size:16px;color:var(--ink)">まだシールがありません</b>デコモジコで作ったデザインを、最初のシールとして貼ってみましょう</div></div>
+</div></main>
+
+<div class="tray" id="tray" hidden>
+  <img id="trayimg" alt="貼るシール">
+  <div class="tx"><b>シールの準備ができました</b>台紙の好きなところをクリック（タップ）して貼る位置を決めます</div>
+  <button class="btn" id="traycancel" type="button">やめる</button>
+</div>
+
+<div class="movebar" id="movebar" hidden>
+  <div class="row"><span>大きさ</span><input type="range" id="msc" min="10" max="300" step="1"><output id="msco"></output></div>
+  <div class="row"><span>傾き</span><input type="range" id="mrot" min="-45" max="45" step="1"><output id="mroto"></output></div>
+  <div id="mnew">
+    <div class="fld">名前（なくてもOK）<input id="mname" maxlength="24" placeholder="例：ひぐち"></div>
+    <div class="fld">消すためのパスワード（なくてもOK）<input id="mpass" type="password" maxlength="64" autocomplete="new-password" placeholder="あとで自分で消したいときに"><small>決めておくと、あとでこのパスワードを入れて自分で消したり動かしたりできます。決めない場合は、管理者だけが消せます。</small></div>
+  </div>
+  <p style="margin:6px 0 0;font-size:12px;color:var(--sub)" id="mhint">台紙の上でドラッグすると位置を動かせます</p>
+  <div class="mbtns"><button class="btn" id="mcancel" type="button">やめる</button><button class="btn pri" id="mok" type="button">ここに貼る</button></div>
+</div>
+
+<div class="pop" id="pop" hidden>
+  <h3 id="ptitle"></h3><div class="meta" id="pmeta"></div>
+  <div class="acts">
+    <button class="btn" id="pcopy" type="button"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>コピーしてデコモジコで使う</button>
+    <button class="btn" id="psave" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>画像を保存</button>
+    <button class="btn" id="pmove" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>動かす</button>
+    <button class="btn dng" id="pdel" type="button"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>はがす（消す）</button>
+  </div>
+</div>
+
+<div class="modal" id="dlg" hidden><div class="mbox"><h2 id="dt"></h2><p id="dp"></p><div id="df"></div><div class="mbtns"><button class="btn" id="dno" type="button">やめる</button><button class="btn pri" id="dok" type="button">OK</button></div></div></div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s),API='api/book',PK='decomojico.sticker',CLIPK='decomojico.clip',AK='decomojico.bookadmin';
+let S={board:{w:1600,h:1100},pages:[],page:null,stickers:[]},adminKey=sessionStorage.getItem(AK)||'',sel=null,pend=null,move=null,ws=null;
+const sheet=$('#sheet'),bgp=$('#bgp');
+function toast(m,ms){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,ms||3200)}
+const k=()=>sheet.clientWidth/S.board.w;
+async function api(path,body){const h={'content-type':'application/json'};if(adminKey)h['x-admin-key']=adminKey;const r=await fetch(API+path,body?{method:'POST',headers:h,body:JSON.stringify(body)}:{headers:adminKey?{'x-admin-key':adminKey}:{}});let j=null;try{j=await r.json()}catch(e){}if(!r.ok)throw new Error((j&&j.error)||('エラー（'+r.status+'）'));return j}
+function ask(title,text,fields){return new Promise(res=>{$('#dt').textContent=title;$('#dp').textContent=text||'';const f=$('#df');f.textContent='';const ins=(fields||[]).map(x=>{const l=document.createElement('label');l.className='fld';l.textContent=x.label;const i=document.createElement('input');i.type=x.type||'text';i.value=x.value||'';if(x.ph)i.placeholder=x.ph;i.maxLength=x.max||64;if(x.type==='password')i.autocomplete='off';l.appendChild(i);f.appendChild(l);return i});
+ const d=$('#dlg');d.hidden=false;setTimeout(()=>ins[0]&&ins[0].focus(),30);const done=v=>{d.hidden=true;$('#dok').onclick=$('#dno').onclick=null;res(v)};$('#dok').onclick=()=>done(ins.length?ins.map(i=>i.value):true);$('#dno').onclick=()=>done(null);d.onkeydown=e=>{if(e.key==='Enter')$('#dok').click();if(e.key==='Escape')done(null)}})}
+
+/* 台紙と描画 */
+function layout(){sheet.style.height=(S.board.h*k())+'px';draw()}
+function stEl(s){let e=sheet.querySelector(`[data-id="${s.id}"]`);if(!e){e=document.createElement('img');e.className='st';e.dataset.id=s.id;e.alt=s.name?`${s.name}さんのシール`:'シール';e.draggable=false;e.src=`${API}/img/${s.id}`;sheet.appendChild(e)}
+ const z=k(),w=s.w*s.sc*z,h=s.h*s.sc*z;e.style.width=w+'px';e.style.height=h+'px';e.style.transform=`translate(${s.x*z-w/2}px,${s.y*z-h/2}px) rotate(${s.rot}deg)`;e.style.zIndex=s.z;e.classList.toggle('sel',sel&&sel.id===s.id);return e}
+function draw(){const pg=S.pages.find(p=>p.id===S.page)||{};bgp.className='bgp bg-'+(pg.bg||'dot');const ids=new Set(S.stickers.map(s=>s.id));sheet.querySelectorAll('.st').forEach(e=>{if(!ids.has(e.dataset.id))e.remove()});S.stickers.forEach(stEl);$('#empty').hidden=S.stickers.length>0||!!pend;
+ $('#tabs').innerHTML='';S.pages.forEach(p=>{const b=document.createElement('button');b.className='tab';b.type='button';b.role='tab';b.textContent=p.name;b.setAttribute('aria-selected',String(p.id===S.page));b.onclick=()=>go(p.id);$('#tabs').appendChild(b)});
+ document.body.classList.toggle('admin',!!adminKey);$('#adminl').textContent=adminKey?'管理を終える':'管理'}
+async function load(page){const j=await api('/state'+(page?'?page='+encodeURIComponent(page):''));S=j;try{history.replaceState(null,'','#'+S.page)}catch(e){}layout()}
+async function go(id){closePop();await load(id)}
+
+/* リアルタイム更新 */
+function live(){try{ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+location.pathname.replace(/[^/]*$/,'')+API+'/live')}catch(e){return}
+ ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}if(m.t==='add'&&m.s.page===S.page&&!S.stickers.some(x=>x.id===m.s.id)){S.stickers.push(m.s);draw();const el=sheet.querySelector(`[data-id="${m.s.id}"]`);el&&el.classList.add('new')}
+  else if(m.t==='del'){S.stickers=S.stickers.filter(x=>x.id!==m.id);if(sel&&sel.id===m.id)closePop();draw()}
+  else if(m.t==='move'&&m.s.page===S.page){if(move&&move.s.id===m.s.id)return;S.stickers=S.stickers.map(x=>x.id===m.s.id?m.s:x);draw()}
+  else if(m.t==='pages'){S.pages=m.pages;if(!S.pages.some(p=>p.id===S.page))load(S.pages[0].id);else draw()}};
+ ws.onopen=()=>{clearInterval(live.p);live.p=setInterval(()=>{try{ws.send('ping')}catch(e){}},25000)};
+ ws.onclose=()=>{clearInterval(live.p);setTimeout(()=>{live();load(S.page).catch(()=>{})},3000)}}
+function presence(){try{const w=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/api/presence');w.onmessage=e=>{try{const d=JSON.parse(e.data);if(d.n>0){$('#who').hidden=false;$('#whon').textContent=d.n}}catch(_){}};w.onclose=()=>setTimeout(presence,5000)}catch(e){}}
+
+/* シールのメニュー */
+function closePop(){$('#pop').hidden=true;sel=null;draw()}
+function openPop(s,ev){sel=s;draw();const p=$('#pop');$('#ptitle').textContent=s.name?`${s.name}さんのシール`:'シール';$('#pmeta').textContent=new Date(s.at).toLocaleString('ja-JP',{dateStyle:'medium',timeStyle:'short'})+(s.lock?'・パスワードあり':'');
+ $('#pmove').hidden=!(adminKey||s.lock);$('#pdel').hidden=!(adminKey||s.lock);p.hidden=false;const r=sheet.querySelector(`[data-id="${s.id}"]`).getBoundingClientRect();
+ p.style.left=Math.max(8,Math.min(innerWidth-p.offsetWidth-8,r.right+10>innerWidth-p.offsetWidth?r.left-p.offsetWidth-10:r.right+10))+'px';p.style.top=Math.max(64,Math.min(innerHeight-p.offsetHeight-8,r.top))+'px'}
+sheet.addEventListener('click',e=>{if(pend||move)return;const el=e.target.closest('.st');if(!el){closePop();return}const s=S.stickers.find(x=>x.id===el.dataset.id);if(s)openPop(s,e)});
+document.addEventListener('pointerdown',e=>{if(!$('#pop').hidden&&!e.target.closest('#pop')&&!e.target.closest('.st'))closePop()});
+$('#pcopy').onclick=async()=>{const s=sel;if(!s)return;try{const d=await (await fetch(`${API}/data/${s.id}`)).json();if(!d||!Array.isArray(d.objs))throw 0;localStorage.setItem(CLIPK,JSON.stringify({v:1,t:Date.now(),objs:d.objs}));
+  try{const b=await (await fetch(`${API}/img/${s.id}`)).blob();await navigator.clipboard.write([new ClipboardItem({'image/png':b})])}catch(_){}
+  toast('コピーしました。デコモジコの画面で「ペースト」（⌘V／Ctrl+V）すると、文字や図形を編集できる形で貼り付けられます',5200)}catch(e){toast('このシールはコピーできませんでした')}closePop()};
+$('#psave').onclick=()=>{const s=sel;if(!s)return;const a=document.createElement('a');a.href=`${API}/img/${s.id}`;a.download=(s.name?s.name+'-':'')+'sticker.png';document.body.appendChild(a);a.click();a.remove();closePop()};
+async function passFor(s,verb){if(adminKey)return'';const v=await ask(`シールを${verb}`,'貼った人が決めたパスワードを入れてください。',[{label:'パスワード',type:'password'}]);return v?v[0]:null}
+$('#pdel').onclick=async()=>{const s=sel;if(!s)return;closePop();const pass=await passFor(s,'はがす');if(pass==null)return;if(adminKey&&!(await ask('シールをはがしますか？','このシールを台紙から消します。元に戻せません。')))return;
+ try{await api(`/stickers/${s.id}/delete`,{pass});S.stickers=S.stickers.filter(x=>x.id!==s.id);draw();toast('シールをはがしました')}catch(e){toast(e.message)}};
+$('#pmove').onclick=async()=>{const s=sel;if(!s)return;closePop();const pass=await passFor(s,'動かす');if(pass==null)return;startMove(Object.assign({},s),pass,false)};
+
+/* 貼る・動かす */
+function ghostEl(src){let g=$('#ghost');if(!g){g=document.createElement('img');g.id='ghost';g.className='ghost';g.alt='';sheet.appendChild(g)}g.src=src;return g}
+function drawGhost(){if(!move)return;const s=move.s,z=k(),w=s.w*s.sc*z,h=s.h*s.sc*z,g=move.isNew?ghostEl(pend.png):sheet.querySelector(`[data-id="${s.id}"]`);if(!g)return;g.style.width=w+'px';g.style.height=h+'px';g.style.transform=`translate(${s.x*z-w/2}px,${s.y*z-h/2}px) rotate(${s.rot}deg)`;g.style.zIndex=9999;
+ $('#msc').value=Math.round(s.sc*100);$('#msco').textContent=Math.round(s.sc*100)+'%';$('#mrot').value=Math.round(s.rot);$('#mroto').textContent=Math.round(s.rot)+'°'}
+function startMove(s,pass,isNew){move={s,pass,isNew};$('#mnew').hidden=!isNew;$('#mok').textContent=isNew?'ここに貼る':'この位置で決定';$('#movebar').hidden=false;$('#tray').hidden=true;drawGhost()}
+function endMove(){if(move&&move.isNew){const g=$('#ghost');g&&g.remove()}move=null;$('#movebar').hidden=true;if(pend)$('#tray').hidden=false;draw()}
+$('#msc').oninput=e=>{if(move){move.s.sc=+e.target.value/100;drawGhost()}};$('#mrot').oninput=e=>{if(move){move.s.rot=+e.target.value;drawGhost()}};
+$('#mcancel').onclick=()=>{endMove()};
+$('#mok').onclick=async()=>{if(!move)return;const m=move,b=$('#mok');b.disabled=true;try{
+  if(m.isNew){const r=await api('/stickers',{page:S.page,x:m.s.x,y:m.s.y,rot:m.s.rot,sc:m.s.sc,w:m.s.w,h:m.s.h,png:pend.png,data:JSON.stringify(pend.data||null),name:$('#mname').value.trim(),pass:$('#mpass').value});
+   if(!S.stickers.some(x=>x.id===r.sticker.id))S.stickers.push(r.sticker);try{localStorage.removeItem(PK)}catch(_){}pend=null;$('#mpass').value='';endMove();const el=sheet.querySelector(`[data-id="${r.sticker.id}"]`);el&&el.classList.add('new');toast('シールを貼りました')}
+  else{const r=await api(`/stickers/${m.s.id}/move`,{pass:m.pass,x:m.s.x,y:m.s.y,rot:m.s.rot,sc:m.s.sc,front:true});S.stickers=S.stickers.map(x=>x.id===r.sticker.id?r.sticker:x);endMove();toast('シールを動かしました')}
+ }catch(e){toast(e.message)}finally{b.disabled=false}};
+function boardPt(e){const r=sheet.getBoundingClientRect(),z=k();return[(e.clientX-r.left)/z,(e.clientY-r.top)/z]}
+let drag=null;
+sheet.addEventListener('pointerdown',e=>{
+ if(pend&&!move){const[x,y]=boardPt(e);startMove({id:'new',x,y,rot:Math.round(Math.random()*10-5),sc:pend.sc||1,w:pend.w,h:pend.h},'',true);e.preventDefault();return}
+ if(move){const[x,y]=boardPt(e);drag={dx:move.s.x-x,dy:move.s.y-y,id:e.pointerId};sheet.setPointerCapture(e.pointerId);e.preventDefault();return}
+ if(adminKey){const el=e.target.closest('.st');if(!el)return;const s=S.stickers.find(x=>x.id===el.dataset.id);if(!s)return;const[x,y]=boardPt(e);drag={admin:true,s,x0:s.x,y0:s.y,dx:s.x-x,dy:s.y-y,moved:false,id:e.pointerId}}});
+sheet.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const[x,y]=boardPt(e);
+ if(drag.admin){const nx=x+drag.dx,ny=y+drag.dy;if(!drag.moved&&Math.hypot(nx-drag.x0,ny-drag.y0)*k()<4)return;if(!drag.moved){drag.moved=true;closePop();try{sheet.setPointerCapture(e.pointerId)}catch(_){}}drag.s.x=Math.max(0,Math.min(S.board.w,nx));drag.s.y=Math.max(0,Math.min(S.board.h,ny));stEl(drag.s);return}
+ move.s.x=Math.max(0,Math.min(S.board.w,x+drag.dx));move.s.y=Math.max(0,Math.min(S.board.h,y+drag.dy));drawGhost()});
+const dragEnd=async e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;if(d.admin&&d.moved){sheet.addEventListener('click',ev=>ev.stopPropagation(),{capture:true,once:true});try{const r=await api(`/stickers/${d.s.id}/move`,{x:d.s.x,y:d.s.y,rot:d.s.rot,sc:d.s.sc,front:true});S.stickers=S.stickers.map(x=>x.id===r.sticker.id?r.sticker:x);draw()}catch(err){toast(err.message);load(S.page)}}};
+sheet.addEventListener('pointerup',dragEnd);sheet.addEventListener('pointercancel',dragEnd);
+
+/* デコモジコから届いたシール */
+function readPending(){let p=null;try{p=JSON.parse(localStorage.getItem(PK)||'null')}catch(e){}if(!p||!p.png){pend=null;$('#tray').hidden=true;return}pend=p;$('#trayimg').src=p.png;$('#tray').hidden=!!move;$('#empty').hidden=true}
+$('#traycancel').onclick=()=>{try{localStorage.removeItem(PK)}catch(_){}pend=null;$('#tray').hidden=true;draw()};
+addEventListener('storage',e=>{if(e.key===PK)readPending()});
+
+/* 管理者 */
+$('#adminbtn').onclick=async()=>{if(adminKey){adminKey='';sessionStorage.removeItem(AK);draw();toast('管理を終えました');return}
+ const v=await ask('管理者として入る','Cloudflare に設定した管理用のキー（ADMIN_KEY）を入れてください。',[{label:'管理用のキー',type:'password'}]);if(!v||!v[0])return;adminKey=v[0];
+ try{await api('/admin',{});sessionStorage.setItem(AK,adminKey);draw();toast('管理者になりました。シールをドラッグで動かしたり、パスワードなしではがしたりできます',4500)}catch(e){adminKey='';toast('キーが違います')}};
+$('#padd').onclick=async()=>{const v=await ask('ページを追加','新しいページの名前を入れてください。',[{label:'名前',ph:'例：クリスマス',max:30}]);if(!v)return;try{const r=await api('/pages',{act:'add',name:v[0]});S.pages=r.pages;go(r.pages[r.pages.length-1].id)}catch(e){toast(e.message)}};
+$('#pedit').onclick=async()=>{const pg=S.pages.find(p=>p.id===S.page);if(!pg)return;const v=await ask('ページ設定','名前と台紙を変えられます。台紙は dot（ドット）・grid（方眼）・kraft（クラフト紙）・night（夜空）・pink（ピンク）から。ページを消すときは名前を「削除」にしてください（シールも全部消えます）。',[{label:'名前',value:pg.name,max:30},{label:'台紙',value:pg.bg||'dot',max:20}]);if(!v)return;
+ try{if(v[0].trim()==='削除'){if(!(await ask('ページを消しますか？',`「${pg.name}」と、そこに貼られたシールをすべて消します。元に戻せません。`)))return;const r=await api('/pages',{act:'delete',id:pg.id});S.pages=r.pages;go(r.pages[0].id);return}const r=await api('/pages',{act:'rename',id:pg.id,name:v[0],bg:v[1]});S.pages=r.pages;draw()}catch(e){toast(e.message)}};
+
+addEventListener('resize',()=>{clearTimeout(layout.t);layout.t=setTimeout(layout,80)});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(move)endMove();else closePop()}});
+(async()=>{try{await load(decodeURIComponent(location.hash.slice(1))||null)}catch(e){toast('シールブックを読み込めませんでした。'+e.message,8000)}readPending();if(pend)toast('台紙の好きなところをクリックして、シールを貼りましょう',4500);live();presence()})();
+</script>
+</body>
+</html>

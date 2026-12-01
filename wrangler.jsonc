@@ -1,0 +1,20 @@
+{
+  // Worker の名前（decomojico.<あなたのサブドメイン>.workers.dev になります）
+  "name": "decomojico",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "PRESENCE", "class_name": "Presence" },
+      { "name": "BOOK", "class_name": "Book" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Presence"] },
+    { "tag": "v2", "new_sqlite_classes": ["Book"] }
+  ]
+}
