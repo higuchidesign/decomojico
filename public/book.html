@@ -142,8 +142,11 @@ function openPop(s,ev){sel=s;draw();const p=$('#pop');$('#ptitle').textContent=s
  p.style.left=Math.max(8,Math.min(innerWidth-p.offsetWidth-8,r.right+10>innerWidth-p.offsetWidth?r.left-p.offsetWidth-10:r.right+10))+'px';p.style.top=Math.max(64,Math.min(innerHeight-p.offsetHeight-8,r.top))+'px'}
 sheet.addEventListener('click',e=>{if(pend||move)return;const el=e.target.closest('.st');if(!el){closePop();return}const s=S.stickers.find(x=>x.id===el.dataset.id);if(s)openPop(s,e)});
 document.addEventListener('pointerdown',e=>{if(!$('#pop').hidden&&!e.target.closest('#pop')&&!e.target.closest('.st'))closePop()});
-$('#pcopy').onclick=async()=>{const s=sel;if(!s)return;try{const d=await (await fetch(`${API}/data/${s.id}`)).json();if(!d||!Array.isArray(d.objs))throw 0;localStorage.setItem(CLIPK,JSON.stringify({v:1,t:Date.now(),objs:d.objs}));
-  try{const b=await (await fetch(`${API}/img/${s.id}`)).blob();await navigator.clipboard.write([new ClipboardItem({'image/png':b})])}catch(_){}
+$('#pcopy').onclick=async()=>{const s=sel;if(!s)return;
+  /* 別のサイトで開いたデコモジコ（claude.ai など）にも貼れるよう、システムのクリップボードに画像と編集用データの両方を入れる */
+  const dp=fetch(`${API}/data/${s.id}`).then(r=>r.json()).then(d=>{if(!d||!Array.isArray(d.objs))throw 0;const c={v:1,t:Date.now(),objs:d.objs};try{localStorage.setItem(CLIPK,JSON.stringify(c))}catch(_){}return c});
+  let ok=false;try{if(navigator.clipboard&&typeof ClipboardItem!=='undefined'){await navigator.clipboard.write([new ClipboardItem({'image/png':fetch(`${API}/img/${s.id}`).then(r=>r.blob()),'text/plain':dp.then(c=>new Blob(['decomojico:clip:v1\n'+JSON.stringify(c)],{type:'text/plain'}))})]);ok=true}}catch(_){}
+  try{const c=await dp;if(!ok){try{await navigator.clipboard.writeText('decomojico:clip:v1\n'+JSON.stringify(c));ok=true}catch(_){}}
   toast('コピーしました。デコモジコの画面で「ペースト」（⌘V／Ctrl+V）すると、文字や図形を編集できる形で貼り付けられます',5200)}catch(e){toast('このシールはコピーできませんでした')}closePop()};
 $('#psave').onclick=()=>{const s=sel;if(!s)return;const a=document.createElement('a');a.href=`${API}/img/${s.id}`;a.download=(s.name?s.name+'-':'')+'sticker.png';document.body.appendChild(a);a.click();a.remove();closePop()};
 async function passFor(s,verb){if(adminKey)return'';const v=await ask(`シールを${verb}`,'貼った人が決めたパスワードを入れてください。',[{label:'パスワード',type:'password'}]);return v?v[0]:null}
