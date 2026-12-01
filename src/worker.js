@@ -69,7 +69,7 @@ export class Book {
       this.sql.exec(`INSERT INTO pages(id,name,ord,bg) VALUES (?,?,?,?)`, "p1", "みんなのシール", 1, "dot");
     }
   }
-  isAdmin(req) { const k = this.env.ADMIN_KEY; return !!k && same(req.headers.get("x-admin-key"), k); }
+  isAdmin(req) { const k = String(this.env.ADMIN_KEY || "").trim(); if (!k) return false; let h = req.headers.get("x-admin-key") || ""; try { h = decodeURIComponent(h); } catch (e) {} return same(h.trim(), k); }
   pages() { return this.sql.exec(`SELECT id,name,ord,bg FROM pages ORDER BY ord,id`).toArray(); }
   pub(s) { return { id: s.id, page: s.page, x: s.x, y: s.y, rot: s.rot, sc: s.sc, z: s.z, w: s.w, h: s.h, name: s.name, at: s.at, lock: !!s.ph }; }
   one(id) { const r = this.sql.exec(`SELECT * FROM stickers WHERE id=?`, id).toArray(); return r[0] || null; }
@@ -105,7 +105,7 @@ export class Book {
         const s = this.one(m[1]); if (!s) return err("not found", 404);
         return new Response(s.data || "null", { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=3600" } });
       }
-      if (path === "/admin" && M === "POST") return json({ ok: this.isAdmin(req) }, this.isAdmin(req) ? 200 : 403);
+      if (path === "/admin" && M === "POST") { if (!String(this.env.ADMIN_KEY || "").trim()) return err("管理用のキー（ADMIN_KEY）が Worker に設定されていません。Cloudflare の「設定」→「変数とシークレット」で設定してください", 403); return this.isAdmin(req) ? json({ ok: true }) : err("キーが違います", 403); }
       if (M !== "POST") return err("not found", 404);
       const body = await req.json().catch(() => ({}));
 
