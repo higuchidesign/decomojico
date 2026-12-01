@@ -70,7 +70,7 @@ main{padding:18px 16px 140px}
   <button class="btn" id="adminbtn" type="button" title="管理者として入る／出る"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></svg><span id="adminl">管理</span></button>
 </header>
 <main><div class="wrap">
-  <p class="hint" id="hint">シールをクリックすると、デコモジコにコピーして自分の作品に使えます。</p>
+  <p class="hint" id="hint">シールをクリックすると、デコモジコにコピーして自分の作品に使えます。デコモジコでオブジェクトを1つコピー（⌘C／Ctrl+C）して、ここでペースト（⌘V／Ctrl+V）するとシールになります。</p>
   <div class="sheet" id="sheet"><div class="bgp" id="bgp"></div><div class="empty" id="empty" hidden><b style="font-size:16px;color:var(--ink)">まだシールがありません</b>デコモジコで作ったデザインを、最初のシールとして貼ってみましょう</div></div>
 </div></main>
 
@@ -144,7 +144,7 @@ sheet.addEventListener('click',e=>{if(pend||move)return;const el=e.target.closes
 document.addEventListener('pointerdown',e=>{if(!$('#pop').hidden&&!e.target.closest('#pop')&&!e.target.closest('.st'))closePop()});
 $('#pcopy').onclick=async()=>{const s=sel;if(!s)return;
   /* 別のサイトで開いたデコモジコ（claude.ai など）にも貼れるよう、システムのクリップボードに画像と編集用データの両方を入れる */
-  const dp=fetch(`${API}/data/${s.id}`).then(r=>r.json()).then(d=>{if(!d||!Array.isArray(d.objs))throw 0;const c={v:1,t:Date.now(),objs:d.objs};try{localStorage.setItem(CLIPK,JSON.stringify(c))}catch(_){}return c});
+  const dp=fetch(`${API}/data/${s.id}`).then(r=>r.json()).then(d=>{if(!d||!Array.isArray(d.objs))throw 0;const c={v:1,t:Date.now(),objs:d.objs,stk:{w:s.w,h:s.h,sc:s.sc,rot:s.rot}};try{localStorage.setItem(CLIPK,JSON.stringify(c))}catch(_){}return c});
   let ok=false;try{if(navigator.clipboard&&typeof ClipboardItem!=='undefined'){await navigator.clipboard.write([new ClipboardItem({'image/png':fetch(`${API}/img/${s.id}`).then(r=>r.blob()),'text/plain':dp.then(c=>new Blob(['decomojico:clip:v1\n'+JSON.stringify(c)],{type:'text/plain'}))})]);ok=true}}catch(_){}
   try{const c=await dp;if(!ok){try{await navigator.clipboard.writeText('decomojico:clip:v1\n'+JSON.stringify(c));ok=true}catch(_){}}
   toast('コピーしました。デコモジコの画面で「ペースト」（⌘V／Ctrl+V）すると、文字や図形を編集できる形で貼り付けられます',5200)}catch(e){toast('このシールはコピーできませんでした')}closePop()};
@@ -170,7 +170,7 @@ $('#mok').onclick=async()=>{if(!move)return;const m=move,b=$('#mok');b.disabled=
 function boardPt(e){const r=sheet.getBoundingClientRect(),z=k();return[(e.clientX-r.left)/z,(e.clientY-r.top)/z]}
 let drag=null;
 sheet.addEventListener('pointerdown',e=>{
- if(pend&&!move){const[x,y]=boardPt(e);startMove({id:'new',x,y,rot:Math.round(Math.random()*10-5),sc:pend.sc||1,w:pend.w,h:pend.h},'',true);e.preventDefault();return}
+ if(pend&&!move){const[x,y]=boardPt(e);startMove({id:'new',x,y,rot:pend.rot!=null?pend.rot:Math.round(Math.random()*10-5),sc:pend.sc||1,w:pend.w,h:pend.h},'',true);e.preventDefault();return}
  if(move){const[x,y]=boardPt(e);drag={dx:move.s.x-x,dy:move.s.y-y,id:e.pointerId};sheet.setPointerCapture(e.pointerId);e.preventDefault();return}
  if(adminKey){const el=e.target.closest('.st');if(!el)return;const s=S.stickers.find(x=>x.id===el.dataset.id);if(!s)return;const[x,y]=boardPt(e);drag={admin:true,s,x0:s.x,y0:s.y,dx:s.x-x,dy:s.y-y,moved:false,id:e.pointerId}}});
 sheet.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const[x,y]=boardPt(e);
@@ -183,6 +183,17 @@ sheet.addEventListener('pointerup',dragEnd);sheet.addEventListener('pointercance
 function readPending(){let p=null;try{p=JSON.parse(localStorage.getItem(PK)||'null')}catch(e){}if(!p||!p.png){pend=null;$('#tray').hidden=true;return}pend=p;$('#trayimg').src=p.png;$('#tray').hidden=!!move;$('#empty').hidden=true}
 $('#traycancel').onclick=()=>{try{localStorage.removeItem(PK)}catch(_){}pend=null;$('#tray').hidden=true;draw()};
 addEventListener('storage',e=>{if(e.key===PK)readPending()});
+/* デコモジコでコピーしたものを、ここに直接ペーストしてシールにする */
+document.addEventListener('paste',async e=>{const ae=document.activeElement;if(ae&&(/INPUT|TEXTAREA|SELECT/.test(ae.tagName)||ae.isContentEditable))return;const cd=e.clipboardData;if(!cd)return;
+ let t='';try{t=cd.getData('text/plain')}catch(_){}const M='decomojico:clip:v1\n';if(!t||t.indexOf(M)!==0)return;e.preventDefault();
+ let d=null;try{d=JSON.parse(t.slice(M.length))}catch(_){}if(!d||!Array.isArray(d.objs)||!d.objs.length){toast('デコモジコのデータを読めませんでした');return}
+ const it=[...(cd.items||[])].find(x=>x.kind==='file'&&/^image\/png/.test(x.type)),f=it&&it.getAsFile();
+ if(!f){if(d.objs.length>1){toast('シールにできるのはオブジェクト1つだけです。デコモジコで1つだけ選んでコピーしてください',5000);return}toast('シールの画像がクリップボードにありません。デコモジコでもう一度コピーするか、「シールにする」ボタンを使ってください',6000);return}
+ if(f.size>1.5e6){toast('画像が大きすぎてシールにできません',4000);return}
+ const png=await new Promise((ok,ng)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ng;r.readAsDataURL(f)}).catch(()=>null);if(!png){toast('画像を読めませんでした');return}
+ let w=d.stk&&d.stk.w,h=d.stk&&d.stk.h;if(!w||!h){const im=new Image();im.src=png;try{await im.decode()}catch(_){}w=Math.round(im.naturalWidth/2);h=Math.round(im.naturalHeight/2)}
+ const st=d.stk||{},p={png,w,h,sc:+st.sc>0?+st.sc:Math.min(1,520/Math.max(w,h)),rot:isFinite(+st.rot)&&st.rot!=null?+st.rot:null,data:{v:1,objs:d.objs},t:Date.now()};try{localStorage.setItem(PK,JSON.stringify(p))}catch(_){}
+ if(move&&typeof endMove==='function')endMove();pend=p;readPending();if(!pend)pend=p,$('#trayimg').src=png,$('#tray').hidden=false;toast('シールにしました。台紙の好きなところをクリックして貼ってください',4000)});
 
 /* 管理者 */
 $('#adminbtn').onclick=async()=>{if(adminKey){adminKey='';sessionStorage.removeItem(AK);draw();toast('管理を終えました');return}
