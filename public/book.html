@@ -111,7 +111,7 @@ let S={board:{w:1600,h:1100},pages:[],page:null,stickers:[]},adminKey=sessionSto
 const sheet=$('#sheet'),bgp=$('#bgp');
 function toast(m,ms){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,ms||3200)}
 const k=()=>sheet.clientWidth/S.board.w;
-async function api(path,body){const h={'content-type':'application/json'};if(adminKey)h['x-admin-key']=adminKey;const r=await fetch(API+path,body?{method:'POST',headers:h,body:JSON.stringify(body)}:{headers:adminKey?{'x-admin-key':adminKey}:{}});let j=null;try{j=await r.json()}catch(e){}if(!r.ok)throw new Error((j&&j.error)||('エラー（'+r.status+'）'));return j}
+async function api(path,body){const h={'content-type':'application/json'};if(adminKey)h['x-admin-key']=encodeURIComponent(adminKey);const r=await fetch(API+path,body?{method:'POST',headers:h,body:JSON.stringify(body)}:{headers:adminKey?{'x-admin-key':encodeURIComponent(adminKey)}:{}});let j=null;try{j=await r.json()}catch(e){}if(!r.ok)throw new Error((j&&j.error)||('エラー（'+r.status+'）'));return j}
 function ask(title,text,fields){return new Promise(res=>{$('#dt').textContent=title;$('#dp').textContent=text||'';const f=$('#df');f.textContent='';const ins=(fields||[]).map(x=>{const l=document.createElement('label');l.className='fld';l.textContent=x.label;const i=document.createElement('input');i.type=x.type||'text';i.value=x.value||'';if(x.ph)i.placeholder=x.ph;i.maxLength=x.max||64;if(x.type==='password')i.autocomplete='off';l.appendChild(i);f.appendChild(l);return i});
  const d=$('#dlg');d.hidden=false;setTimeout(()=>ins[0]&&ins[0].focus(),30);const done=v=>{d.hidden=true;$('#dok').onclick=$('#dno').onclick=null;res(v)};$('#dok').onclick=()=>done(ins.length?ins.map(i=>i.value):true);$('#dno').onclick=()=>done(null);d.onkeydown=e=>{if(e.key==='Enter')$('#dok').click();if(e.key==='Escape')done(null)}})}
 
@@ -183,8 +183,8 @@ addEventListener('storage',e=>{if(e.key===PK)readPending()});
 
 /* 管理者 */
 $('#adminbtn').onclick=async()=>{if(adminKey){adminKey='';sessionStorage.removeItem(AK);draw();toast('管理を終えました');return}
- const v=await ask('管理者として入る','Cloudflare に設定した管理用のキー（ADMIN_KEY）を入れてください。',[{label:'管理用のキー',type:'password'}]);if(!v||!v[0])return;adminKey=v[0];
- try{await api('/admin',{});sessionStorage.setItem(AK,adminKey);draw();toast('管理者になりました。シールをドラッグで動かしたり、パスワードなしではがしたりできます',4500)}catch(e){adminKey='';toast('キーが違います')}};
+ const v=await ask('管理者として入る','Cloudflare に設定した管理用のキー（ADMIN_KEY）を入れてください。',[{label:'管理用のキー',type:'password'}]);if(!v||!v[0].trim())return;adminKey=v[0].trim();
+ try{await api('/admin',{});sessionStorage.setItem(AK,adminKey);draw();toast('管理者になりました。シールをドラッグで動かしたり、パスワードなしではがしたりできます',4500)}catch(e){adminKey='';toast(e.message||'キーが違います',6000)}};
 $('#padd').onclick=async()=>{const v=await ask('ページを追加','新しいページの名前を入れてください。',[{label:'名前',ph:'例：クリスマス',max:30}]);if(!v)return;try{const r=await api('/pages',{act:'add',name:v[0]});S.pages=r.pages;go(r.pages[r.pages.length-1].id)}catch(e){toast(e.message)}};
 $('#pedit').onclick=async()=>{const pg=S.pages.find(p=>p.id===S.page);if(!pg)return;const v=await ask('ページ設定','名前と台紙を変えられます。台紙は dot（ドット）・grid（方眼）・kraft（クラフト紙）・night（夜空）・pink（ピンク）から。ページを消すときは名前を「削除」にしてください（シールも全部消えます）。',[{label:'名前',value:pg.name,max:30},{label:'台紙',value:pg.bg||'dot',max:20}]);if(!v)return;
  try{if(v[0].trim()==='削除'){if(!(await ask('ページを消しますか？',`「${pg.name}」と、そこに貼られたシールをすべて消します。元に戻せません。`)))return;const r=await api('/pages',{act:'delete',id:pg.id});S.pages=r.pages;go(r.pages[0].id);return}const r=await api('/pages',{act:'rename',id:pg.id,name:v[0],bg:v[1]});S.pages=r.pages;draw()}catch(e){toast(e.message)}};
