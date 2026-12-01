@@ -3,6 +3,8 @@
   "name": "decomojico",
   "main": "src/worker.js",
   "compatibility_date": "2025-11-01",
+  // ダッシュボードで設定した変数・シークレット（ADMIN_KEY など）をデプロイのたびに消さない
+  "keep_vars": true,
   "assets": {
     "directory": "./public",
     "binding": "ASSETS"
