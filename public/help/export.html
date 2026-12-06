@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>保存・書き出し・印刷 ｜ deco mojico ヘルプ</title><meta name="description" content="作品をあとで続きから編集できるファイルに保存したり、画像・SVG・PDFに書き出したり、印刷したりする方法です。">
+<link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="help.css"></head>
+<body>
+<header class="top"><button class="menu" type="button" aria-label="目次">☰ 目次</button><a class="logo" href="index.html">deco<b>.</b>mojico</a><span class="tag">ヘルプ ・ v9.08</span><span class="sp"></span><a class="open" href="../index.html">ツールを開く</a></header>
+<div class="wrap">
+<nav class="side" aria-label="ヘルプの目次">
+<h2>はじめに</h2>
+<a href="index.html">ヘルプのトップ</a>
+<a href="start.html">はじめての作品づくり</a>
+<h2>文字をつくる</h2>
+<a href="text.html">文字の入力とフォント</a>
+<a href="style.html">スタイルとアピアランス</a>
+<a href="effects.html">ワープ・フィルター・調整</a>
+<a href="box.html">座布団</a>
+<h2>図形と画像</h2>
+<a href="shapes.html">図形とピクト</a>
+<a href="lines.html">線の設定と線の飾り</a>
+<a href="images.html">画像と写真</a>
+<h2>配置と作品</h2>
+<a href="objects.html">オブジェクトの操作</a>
+<a href="canvas.html">キャンバス・背景・タブ</a>
+<a href="auto.html">オートパイロットとテンプレート</a>
+<h2>保存と設定</h2>
+<a href="export.html" aria-current="page">保存・書き出し・印刷</a>
+<div class="toc"><a href="#s1">保存する・開く</a><a href="#s2">書き出し</a><a href="#s3">画像コピー</a><a href="#s4">印刷</a><a href="#s5">Illustratorとのやりとり</a></div>
+<a href="settings.html">環境設定・言語・オフライン</a>
+<a href="shortcuts.html">キーボードショートカット</a>
+<a href="faq.html">よくある質問・利用規約</a>
+</nav>
+<main>
+<div class="crumb"><a href="index.html">ヘルプ</a> ／ 保存と設定</div>
+<h1>保存・書き出し・印刷</h1>
+<p class="lead">作品をあとで続きから編集できるファイルに保存したり、画像・SVG・PDFに書き出したり、印刷したりする方法です。</p>
+
+<h2 id="s1">保存する・開く</h2>
+<div class="two">
+<figure><img src="img/menu_save.png" alt="「保存」メニュー" loading="lazy"><figcaption>「保存」メニュー</figcaption></figure>
+<figure><img src="img/menu_open.png" alt="「開く」メニュー" loading="lazy"><figcaption>「開く」メニュー</figcaption></figure>
+</div>
+<table>
+<tr><th>操作</th><th>内容</th></tr>
+<tr><td>この作品を保存</td><td>今の作品を .decomoji ファイルに保存（<kbd>Ctrl/⌘</kbd> + <kbd>S</kbd>）。あとで「開く」で続きから編集できます</td></tr>
+<tr><td>開いている作品をすべて保存</td><td>タブの作品をまとめて .decomojiproj（プロジェクト）に保存（<kbd>Ctrl/⌘</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>）</td></tr>
+<tr><td>作品・プロジェクトを開く</td><td>.decomoji・.decomojiproj を開きます（<kbd>Ctrl/⌘</kbd> + <kbd>O</kbd>）。ファイルを画面にドラッグしても開けます</td></tr>
+<tr><td>SVGから読み込む</td><td>Illustratorなどで作ったSVGを読み込みます（下記）</td></tr>
+</table>
+
+<h2 id="s2">書き出し</h2>
+<p><span class="ui">保存 ▾</span> → <span class="ui">書き出し…</span> で書き出しパネルが開きます。</p>
+<figure><img src="img/export_panel.png" alt="書き出しパネル" loading="lazy"><figcaption>書き出しパネル</figcaption></figure>
+<table>
+<tr><th>形式</th><th>内容</th></tr>
+<tr><td>画像（PNG・JPEG）</td><td>PNG（背景あり・背景透過）かJPEG。倍率（1倍〜3倍）と、画面全体か選択中のものだけかを選べます</td></tr>
+<tr><td>PDF（ベクター）</td><td>文字や図形をベクターのまま残したPDF（ぼかし・光彩・フィルターなどの部分だけ画像になります）</td></tr>
+<tr><td>埋め込みコード</td><td>Webページに貼れるコード（JavaScriptで描画）</td></tr>
+<tr><td>静的HTML（JSなし）</td><td>スクリプトが使えない環境向けのHTML</td></tr>
+<tr><td>ライブラリ本体・スタイルJSON</td><td>自分のサイトで deco mojico の文字を使うためのファイル</td></tr>
+<tr><td>SVG（Illustrator用）</td><td>Illustratorで開けるSVG。文字をアウトライン化するか、テキストのまま残すかを選べます</td></tr>
+</table>
+
+<h2 id="s3">画像コピー</h2>
+<p><span class="ui">画像コピー ▾</span> で、作品を画像としてクリップボードにコピーし、SNSやチャット、ほかのアプリにそのまま貼り付けられます（背景あり・背景なし・選択部分のみ）。右の <span class="ui">2倍</span> などで倍率を選べます。</p>
+<figure class="mid"><img src="img/menu_copy.png" alt="「画像コピー」メニュー" loading="lazy"><figcaption>「画像コピー」メニュー</figcaption></figure>
+
+<h2 id="s4">印刷</h2>
+<p><span class="ui">印刷</span> で、用紙（A4・A3・はがき・L判など）、向き、大きさ、並べる数（面付け）、余白を設定して印刷できます。<span class="ui">切り取り線を入れる</span>・<span class="ui">切り取り用トンボを入れる</span>・<span class="ui">塗り足し</span> にも対応しています。<span class="ui">PDFで保存</span> も選べます。</p>
+<figure class="mid"><img src="img/print_dialog.png" alt="印刷の設定" loading="lazy"><figcaption>印刷の設定</figcaption></figure>
+
+<h2 id="s5">Illustratorとのやりとり</h2>
+<ul>
+<li><b>Illustratorへ</b>：書き出しの <span class="ui">SVG（Illustrator用）</span> で保存してIllustratorで開くと、文字（またはアウトライン）・図形はパス、グラデーションも編集できる形で入ります。</li>
+<li><b>Illustratorから</b>：Illustratorで ［ファイル］→［書き出し］→［書き出し形式…］で「SVG」を選び、SVGオプションのフォントを「SVG」にして書き出したファイルを <span class="ui">開く ▾</span> → <span class="ui">SVGから読み込む…</span> で開きます。文字は編集できる文字、図形はパスのまま、ドロップシャドウや光彩は影の層として入ります。Illustratorでコピーしたものを直接貼り付けることもできます。</li>
+</ul>
+
+<div class="pn"><a href="auto.html"><small>← 前へ</small>オートパイロットとテンプレート</a><a class="nx" href="settings.html"><small>次へ →</small>環境設定・言語・オフライン</a></div>
+</main></div>
+<footer>deco mojico ヘルプ ・ by higuchidesign ・ <a href="https://x.com/higuchidesign" target="_blank" rel="noopener">X @higuchidesign</a></footer>
+<script src="help.js"></script>
+</body></html>

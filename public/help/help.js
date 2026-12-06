@@ -1,0 +1,1 @@
+document.addEventListener('click',e=>{const m=e.target.closest('.menu');if(m){document.body.classList.toggle('nav-open');return}if(e.target.closest('nav.side a'))document.body.classList.remove('nav-open')});

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>オブジェクトの操作 ｜ deco mojico ヘルプ</title><meta name="description" content="文字・図形・画像はどれも「オブジェクト」です。選択・移動・重なり順・グループ・ロックなど、配置に関わる操作をまとめます。">
+<link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="help.css"></head>
+<body>
+<header class="top"><button class="menu" type="button" aria-label="目次">☰ 目次</button><a class="logo" href="index.html">deco<b>.</b>mojico</a><span class="tag">ヘルプ ・ v9.08</span><span class="sp"></span><a class="open" href="../index.html">ツールを開く</a></header>
+<div class="wrap">
+<nav class="side" aria-label="ヘルプの目次">
+<h2>はじめに</h2>
+<a href="index.html">ヘルプのトップ</a>
+<a href="start.html">はじめての作品づくり</a>
+<h2>文字をつくる</h2>
+<a href="text.html">文字の入力とフォント</a>
+<a href="style.html">スタイルとアピアランス</a>
+<a href="effects.html">ワープ・フィルター・調整</a>
+<a href="box.html">座布団</a>
+<h2>図形と画像</h2>
+<a href="shapes.html">図形とピクト</a>
+<a href="lines.html">線の設定と線の飾り</a>
+<a href="images.html">画像と写真</a>
+<h2>配置と作品</h2>
+<a href="objects.html" aria-current="page">オブジェクトの操作</a>
+<div class="toc"><a href="#s1">選ぶ・動かす</a><a href="#s2">オブジェクトの一覧</a><a href="#s3">グループ</a><a href="#s4">コピー・複製・削除</a><a href="#eyedrop">スポイト（スタイルのコピー）</a><a href="#s6">右クリックメニュー</a></div>
+<a href="canvas.html">キャンバス・背景・タブ</a>
+<a href="auto.html">オートパイロットとテンプレート</a>
+<h2>保存と設定</h2>
+<a href="export.html">保存・書き出し・印刷</a>
+<a href="settings.html">環境設定・言語・オフライン</a>
+<a href="shortcuts.html">キーボードショートカット</a>
+<a href="faq.html">よくある質問・利用規約</a>
+</nav>
+<main>
+<div class="crumb"><a href="index.html">ヘルプ</a> ／ 配置と作品</div>
+<h1>オブジェクトの操作</h1>
+<p class="lead">文字・図形・画像はどれも「オブジェクト」です。選択・移動・重なり順・グループ・ロックなど、配置に関わる操作をまとめます。</p>
+
+<h2 id="s1">選ぶ・動かす</h2>
+<ul>
+<li>クリックで選択、ドラッグで移動。<kbd>Shift</kbd> + クリックで複数選択、空いている所からドラッグすると範囲で選択できます。</li>
+<li>矢印キーで1px（<kbd>Shift</kbd> で10px）ずつ移動。移動量は環境設定で変えられます。</li>
+<li>選択枠の四隅で拡大・縮小、上の丸いつまみで回転。下のオブジェクトバーの <span class="ui">回転</span> で角度を数値で入れることもできます。</li>
+<li><span class="ui">自動選択</span> をオフにすると、選んでいるオブジェクトだけが動かせます（後ろの図形を動かすときに便利）。<kbd>Ctrl</kbd>／<kbd>⌘</kbd> + クリックで、重なった後ろのオブジェクトを順に選べます。</li>
+<li>複数選んだ状態で色や線を変えると、選んでいるすべてに同じ変更が反映されます。</li>
+</ul>
+<figure class="mid"><img src="img/canvas_select.png" alt="選択中の文字（四隅で大きさ、上のつまみで回転）" loading="lazy"><figcaption>選択中の文字（四隅で大きさ、上のつまみで回転）</figcaption></figure>
+
+<h2 id="s2">オブジェクトの一覧</h2>
+<div class="two">
+<figure><img src="img/panel_objects.png" alt="オブジェクトの一覧" loading="lazy"><figcaption>オブジェクトの一覧</figcaption><ol class="legend"><li>オブジェクト（行をクリックで選択）</li><li>ロック</li><li>表示・非表示</li></ol></figure>
+<div>
+<p>右パネルの <span class="ui">オブジェクト</span> には、作品の中のものが重なり順に並びます（上ほど前面）。行をドラッグすると重なり順を変えられます。</p>
+<ul>
+<li><b>ロック</b>：キャンバス上で選択・移動できなくなります。一覧から選んで設定を変えることはできます。</li>
+<li><b>表示</b>：一時的に隠します（書き出しにも含まれません）。</li>
+</ul>
+</div></div>
+
+<h2 id="s3">グループ</h2>
+<p>複数選んで <kbd>Ctrl/⌘</kbd> + <kbd>G</kbd> でグループにすると、まとめて動かせます（<kbd>Shift</kbd> + <kbd>Ctrl/⌘</kbd> + <kbd>G</kbd> で解除）。グループの中にグループを入れる「入れ子」もできます。一覧ではフォルダーのように表示され、名前を付けられます。</p>
+<div class="two">
+<figure><img src="img/panel_group.png" alt="一覧に表示されたグループ" loading="lazy"><figcaption>一覧に表示されたグループ</figcaption><ol class="legend"><li>グループ（›で中身を開く）</li></ol></figure>
+<figure><img src="img/iso_mode.png" alt="グループ編集モード" loading="lazy"><figcaption>グループ編集モード</figcaption><ol class="legend"><li>グループ編集中の表示。ここか Esc で抜けます</li></ol></figure>
+</div>
+<p>グループをダブルクリックすると「グループ編集モード」になり、そのグループの中だけを編集できます（ほかのオブジェクトは触れません）。<kbd>Esc</kbd> か上のバーのボタンで抜けます。</p>
+
+<h2 id="s4">コピー・複製・削除</h2>
+<p><kbd>Ctrl/⌘</kbd> + <kbd>C</kbd> でコピー、<kbd>Ctrl/⌘</kbd> + <kbd>V</kbd> で貼り付け（別の作品タブにも貼れます）、<kbd>Ctrl/⌘</kbd> + <kbd>D</kbd> でその場に複製、<kbd>Delete</kbd> で削除。Illustratorなどからコピーした図形や文字も貼り付けられます。</p>
+
+<h2 id="eyedrop">スポイト（スタイルのコピー）</h2>
+<p>ツールボックスの <span class="ui">スポイト</span>（<kbd>I</kbd>）を押してからオブジェクトをクリックすると、そのスタイルを選んでいるものにコピーします。<kbd>Option</kbd>／<kbd>Alt</kbd> を押しながらクリックすると、逆に選んでいるもののスタイルをクリックしたものに適用します。<kbd>Esc</kbd> で終わります。</p>
+
+<h2 id="s6">右クリックメニュー</h2>
+<p>オブジェクトを右クリック（タッチでは長押し）すると、グループ化・解除・グループを編集・複製・前面へ・背面へ・削除などが選べます。画像では <span class="ui">画像を差し替える</span> も出ます。</p>
+
+<div class="pn"><a href="images.html"><small>← 前へ</small>画像と写真</a><a class="nx" href="canvas.html"><small>次へ →</small>キャンバス・背景・タブ</a></div>
+</main></div>
+<footer>deco mojico ヘルプ ・ by higuchidesign ・ <a href="https://x.com/higuchidesign" target="_blank" rel="noopener">X @higuchidesign</a></footer>
+<script src="help.js"></script>
+</body></html>
