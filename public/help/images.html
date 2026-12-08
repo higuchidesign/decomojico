@@ -3,9 +3,9 @@
 <title>画像と写真 ｜ deco mojico ヘルプ</title><meta name="description" content="写真やイラストを置いたり、図形の形で切り抜いたりできます。写真の色調（白黒・セピア・暖かさなど）も調整できます。">
 <link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="help.css"></head>
 <body>
-<header class="top"><button class="menu" type="button" aria-label="目次">☰ 目次</button><a class="logo" href="index.html">deco<b>.</b>mojico</a><span class="tag">ヘルプ ・ v9.08</span><span class="sp"></span><a class="open" href="../index.html">ツールを開く</a></header>
+<header class="top"><button class="menu" type="button" aria-label="目次">☰ 目次</button><div class="lang" translate="no"><a href="images.html" aria-current="true" lang="ja">日本語</a><a href="images-en.html" lang="en">English</a></div><span class="tag">ヘルプ ・ v9.24</span><span class="sp"></span><div class="srch" role="search"><input type="search" placeholder="ヘルプを検索（例：縦書き、透過、ワープ）" aria-label="ヘルプを検索" autocomplete="off"><div class="hsr" hidden></div></div><a class="open" href="../index.html" target="_blank" rel="noopener">ツールを開く</a></header>
 <div class="wrap">
-<nav class="side" aria-label="ヘルプの目次">
+<div class="navbk"></div><nav class="side" aria-label="ヘルプの目次">
 <h2>はじめに</h2>
 <a href="index.html">ヘルプのトップ</a>
 <a href="start.html">はじめての作品づくり</a>
@@ -28,6 +28,22 @@
 <a href="settings.html">環境設定・言語・オフライン</a>
 <a href="shortcuts.html">キーボードショートカット</a>
 <a href="faq.html">よくある質問・利用規約</a>
+<a href="changes.html">更新履歴</a>
+<h2>試してみよう</h2><div class="trylist">
+<a href="text.html#try-type">字間・行送り・縦組み</a>
+<a href="style.html#try-style">グラフィックスタイル</a>
+<a href="style.html#try-color">塗りと線の色</a>
+<a href="style.html#try-appearance">アピアランス（層）</a>
+<a href="effects.html#try-warp">ワープ</a>
+<a href="effects.html#try-fx">フィルター（質感）</a>
+<a href="effects.html#try-quick">クイック調整・奥行き回転</a>
+<a href="box.html#try-box">座布団・引き出し線</a>
+<a href="shapes.html#try-shape">図形の形を調整</a>
+<a href="shapes.html#try-corner">長方形の角</a>
+<a href="lines.html#try-line">線のタイプ・矢印</a>
+<a href="lines.html#try-ls">線の飾り</a>
+<a href="images.html#try-photo">写真の色調・写真のスタイル</a>
+</div>
 </nav>
 <main>
 <div class="crumb"><a href="index.html">ヘルプ</a> ／ 図形と画像</div>
@@ -51,9 +67,20 @@
 <p>画像を選ぶと、右パネルに <span class="ui">写真の色調</span> が出ます。白黒・セピア・明るさ・コントラスト・彩度・暖かさ・周辺を暗く を調整できます。<span class="ui">色調をリセット</span> で元に戻ります。</p>
 <p>グラフィックスタイルの <span class="ui">フォト</span> カテゴリーには、色調とフチ（台紙・フィルムなど）を組み合わせた写真用のスタイルがあります。</p>
 </div></div>
+<table>
+<tr><th>項目</th><th>元の写真 → 調整後</th><th>こう変わります</th></tr>
+<tr><td>白黒</td><td class="mc"><span class="ba"><span class="mini" data-mini="photo" data-w="96" data-h="64" data-size="26"></span><span class="arw">→</span><span class="mini" data-mini="photo|st.ph.g=1" data-w="96" data-h="64" data-size="26"></span></span></td><td>色を抜いてモノクロにします</td></tr>
+<tr><td>セピア</td><td class="mc"><span class="ba"><span class="mini" data-mini="photo" data-w="96" data-h="64" data-size="26"></span><span class="arw">→</span><span class="mini" data-mini="photo|st.ph.sp=1" data-w="96" data-h="64" data-size="26"></span></span></td><td>茶色がかった古い写真の色にします</td></tr>
+<tr><td>明るさ</td><td class="mc"><span class="ba"><span class="mini" data-mini="photo" data-w="96" data-h="64" data-size="26"></span><span class="arw">→</span><span class="mini" data-mini="photo|st.ph.b=1.45" data-w="96" data-h="64" data-size="26"></span></span></td><td>全体を明るく（左に動かすと暗く）します</td></tr>
+<tr><td>コントラスト</td><td class="mc"><span class="ba"><span class="mini" data-mini="photo" data-w="96" data-h="64" data-size="26"></span><span class="arw">→</span><span class="mini" data-mini="photo|st.ph.c=1.6" data-w="96" data-h="64" data-size="26"></span></span></td><td>明るい所と暗い所の差を強く（弱く）します</td></tr>
+<tr><td>彩度</td><td class="mc"><span class="ba"><span class="mini" data-mini="photo" data-w="96" data-h="64" data-size="26"></span><span class="arw">→</span><span class="mini" data-mini="photo|st.ph.s=1.9" data-w="96" data-h="64" data-size="26"></span></span></td><td>色の鮮やかさ。0にすると白黒に近づきます</td></tr>
+<tr><td>暖かさ</td><td class="mc"><span class="ba"><span class="mini" data-mini="photo" data-w="96" data-h="64" data-size="26"></span><span class="arw">→</span><span class="mini" data-mini="photo|st.ph.w=0.9" data-w="96" data-h="64" data-size="26"></span></span></td><td>プラスで赤み（夕方の光）、マイナスで青み（朝・冬の光）</td></tr>
+<tr><td>周辺を暗く</td><td class="mc"><span class="ba"><span class="mini" data-mini="photo" data-w="96" data-h="64" data-size="26"></span><span class="arw">→</span><span class="mini" data-mini="photo|st.ph.v=1" data-w="96" data-h="64" data-size="26"></span></span></td><td>四隅を暗くして、真ん中に目が行くようにします</td></tr>
+</table>
+<div class="demo" id="try-photo" data-demo="photo"></div>
 
 <div class="pn"><a href="lines.html"><small>← 前へ</small>線の設定と線の飾り</a><a class="nx" href="objects.html"><small>次へ →</small>オブジェクトの操作</a></div>
 </main></div>
 <footer>deco mojico ヘルプ ・ by higuchidesign ・ <a href="https://x.com/higuchidesign" target="_blank" rel="noopener">X @higuchidesign</a></footer>
-<script src="help.js"></script>
+<script src="search-index.js"></script><script src="help.js"></script><script src="../decotext.js"></script><script src="demo-data.js"></script><script src="demo.js"></script>
 </body></html>

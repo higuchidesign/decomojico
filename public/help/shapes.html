@@ -3,9 +3,9 @@
 <title>図形とピクト ｜ deco mojico ヘルプ</title><meta name="description" content="四角・丸・星・吹き出しなどの「可変図形」と、170種類以上のアイコン「ピクト」を置けます。図形にも、文字と同じスタイルやアピアランスが使えます。">
 <link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="help.css"></head>
 <body>
-<header class="top"><button class="menu" type="button" aria-label="目次">☰ 目次</button><a class="logo" href="index.html">deco<b>.</b>mojico</a><span class="tag">ヘルプ ・ v9.08</span><span class="sp"></span><a class="open" href="../index.html">ツールを開く</a></header>
+<header class="top"><button class="menu" type="button" aria-label="目次">☰ 目次</button><div class="lang" translate="no"><a href="shapes.html" aria-current="true" lang="ja">日本語</a><a href="shapes-en.html" lang="en">English</a></div><span class="tag">ヘルプ ・ v9.24</span><span class="sp"></span><div class="srch" role="search"><input type="search" placeholder="ヘルプを検索（例：縦書き、透過、ワープ）" aria-label="ヘルプを検索" autocomplete="off"><div class="hsr" hidden></div></div><a class="open" href="../index.html" target="_blank" rel="noopener">ツールを開く</a></header>
 <div class="wrap">
-<nav class="side" aria-label="ヘルプの目次">
+<div class="navbk"></div><nav class="side" aria-label="ヘルプの目次">
 <h2>はじめに</h2>
 <a href="index.html">ヘルプのトップ</a>
 <a href="start.html">はじめての作品づくり</a>
@@ -28,6 +28,22 @@
 <a href="settings.html">環境設定・言語・オフライン</a>
 <a href="shortcuts.html">キーボードショートカット</a>
 <a href="faq.html">よくある質問・利用規約</a>
+<a href="changes.html">更新履歴</a>
+<h2>試してみよう</h2><div class="trylist">
+<a href="text.html#try-type">字間・行送り・縦組み</a>
+<a href="style.html#try-style">グラフィックスタイル</a>
+<a href="style.html#try-color">塗りと線の色</a>
+<a href="style.html#try-appearance">アピアランス（層）</a>
+<a href="effects.html#try-warp">ワープ</a>
+<a href="effects.html#try-fx">フィルター（質感）</a>
+<a href="effects.html#try-quick">クイック調整・奥行き回転</a>
+<a href="box.html#try-box">座布団・引き出し線</a>
+<a href="shapes.html#try-shape">図形の形を調整</a>
+<a href="shapes.html#try-corner">長方形の角</a>
+<a href="lines.html#try-line">線のタイプ・矢印</a>
+<a href="lines.html#try-ls">線の飾り</a>
+<a href="images.html#try-photo">写真の色調・写真のスタイル</a>
+</div>
 </nav>
 <main>
 <div class="crumb"><a href="index.html">ヘルプ</a> ／ 図形と画像</div>
@@ -50,6 +66,7 @@
 <p>図形を選ぶと、図形の下に小さなスライダーが出ます（ギザギザの数・へこみ・角の丸み など、形ごとに最大6つ）。黄色い菱形のハンドルをドラッグしても形を変えられます。</p>
 <figure class="mid"><img src="img/canvas_nslide.png" alt="図形の下に出るスライダー" loading="lazy"><figcaption>図形の下に出るスライダー</figcaption><ol class="legend"><li>形の設定（この例ではギザギザの数とへこみ）</li></ol></figure>
 <p>右パネルの <span class="ui">図形</span> でも、幅・高さ、基準位置、<span class="ui">クローズパス</span>／<span class="ui">オープンパス</span>（線の両端を開く）、形ごとの設定を変えられます。</p>
+<div class="demo" id="try-shape" data-demo="shape"></div>
 
 <h2 id="corners">長方形の角</h2>
 <figure class="mid"><img src="img/panel_shape.png" alt="長方形の角の設定" loading="lazy"><figcaption>長方形の角の設定</figcaption><ol class="legend"><li>角の丸みのハンドル表示：オンのときだけキャンバスに黄色い菱形が出ます</li><li>リンク：4つの角をまとめて変える／1つずつ変える</li><li>4つの角：それぞれの角の形（丸・なめらか・面取り・内丸・切り欠き）と丸み</li></ol></figure>
@@ -59,9 +76,18 @@
 <li>リンクを外すと、角ごとに丸みのスライダーが出ます。</li>
 </ul>
 <figure class="mid"><img src="img/canvas_rect.png" alt="角を個別に設定した例（値札の左右を切り欠き）" loading="lazy"><figcaption>角を個別に設定した例（値札の左右を切り欠き）</figcaption></figure>
+<table>
+<tr><th>角の形</th><th>見本</th><th>使いどころ</th></tr>
+<tr><td>丸</td><td class="mc"><span class="mini" data-mini="corner|shape.ct=round" data-w="70" data-h="44" data-size="28"></span></td><td>いちばん基本の角丸。ボタンやラベルに</td></tr>
+<tr><td>なめらか</td><td class="mc"><span class="mini" data-mini="corner|shape.ct=smooth" data-w="70" data-h="44" data-size="28"></span></td><td>角から辺へなめらかにつながる丸み（アプリのアイコンのような形）</td></tr>
+<tr><td>面取り</td><td class="mc"><span class="mini" data-mini="corner|shape.ct=bevel" data-w="70" data-h="44" data-size="28"></span></td><td>角を斜めに切り落とした形。看板やチケットに</td></tr>
+<tr><td>内丸</td><td class="mc"><span class="mini" data-mini="corner|shape.ct=concave" data-w="70" data-h="44" data-size="28"></span></td><td>角を内側に丸くえぐった形。賞状や額縁風に</td></tr>
+<tr><td>切り欠き</td><td class="mc"><span class="mini" data-mini="corner|shape.ct=notch" data-w="70" data-h="44" data-size="28"></span></td><td>角を四角く切り欠いた形</td></tr>
+</table>
+<div class="demo" id="try-corner" data-demo="corner"></div>
 
 <div class="pn"><a href="box.html"><small>← 前へ</small>座布団（文字の後ろの箱）</a><a class="nx" href="lines.html"><small>次へ →</small>線の設定と線の飾り</a></div>
 </main></div>
 <footer>deco mojico ヘルプ ・ by higuchidesign ・ <a href="https://x.com/higuchidesign" target="_blank" rel="noopener">X @higuchidesign</a></footer>
-<script src="help.js"></script>
+<script src="search-index.js"></script><script src="help.js"></script><script src="../decotext.js"></script><script src="demo-data.js"></script><script src="demo.js"></script>
 </body></html>

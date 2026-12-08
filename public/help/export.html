@@ -3,9 +3,9 @@
 <title>保存・書き出し・印刷 ｜ deco mojico ヘルプ</title><meta name="description" content="作品をあとで続きから編集できるファイルに保存したり、画像・SVG・PDFに書き出したり、印刷したりする方法です。">
 <link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="help.css"></head>
 <body>
-<header class="top"><button class="menu" type="button" aria-label="目次">☰ 目次</button><a class="logo" href="index.html">deco<b>.</b>mojico</a><span class="tag">ヘルプ ・ v9.08</span><span class="sp"></span><a class="open" href="../index.html">ツールを開く</a></header>
+<header class="top"><button class="menu" type="button" aria-label="目次">☰ 目次</button><div class="lang" translate="no"><a href="export.html" aria-current="true" lang="ja">日本語</a><a href="export-en.html" lang="en">English</a></div><span class="tag">ヘルプ ・ v9.24</span><span class="sp"></span><div class="srch" role="search"><input type="search" placeholder="ヘルプを検索（例：縦書き、透過、ワープ）" aria-label="ヘルプを検索" autocomplete="off"><div class="hsr" hidden></div></div><a class="open" href="../index.html" target="_blank" rel="noopener">ツールを開く</a></header>
 <div class="wrap">
-<nav class="side" aria-label="ヘルプの目次">
+<div class="navbk"></div><nav class="side" aria-label="ヘルプの目次">
 <h2>はじめに</h2>
 <a href="index.html">ヘルプのトップ</a>
 <a href="start.html">はじめての作品づくり</a>
@@ -28,6 +28,22 @@
 <a href="settings.html">環境設定・言語・オフライン</a>
 <a href="shortcuts.html">キーボードショートカット</a>
 <a href="faq.html">よくある質問・利用規約</a>
+<a href="changes.html">更新履歴</a>
+<h2>試してみよう</h2><div class="trylist">
+<a href="text.html#try-type">字間・行送り・縦組み</a>
+<a href="style.html#try-style">グラフィックスタイル</a>
+<a href="style.html#try-color">塗りと線の色</a>
+<a href="style.html#try-appearance">アピアランス（層）</a>
+<a href="effects.html#try-warp">ワープ</a>
+<a href="effects.html#try-fx">フィルター（質感）</a>
+<a href="effects.html#try-quick">クイック調整・奥行き回転</a>
+<a href="box.html#try-box">座布団・引き出し線</a>
+<a href="shapes.html#try-shape">図形の形を調整</a>
+<a href="shapes.html#try-corner">長方形の角</a>
+<a href="lines.html#try-line">線のタイプ・矢印</a>
+<a href="lines.html#try-ls">線の飾り</a>
+<a href="images.html#try-photo">写真の色調・写真のスタイル</a>
+</div>
 </nav>
 <main>
 <div class="crumb"><a href="index.html">ヘルプ</a> ／ 保存と設定</div>
@@ -66,7 +82,19 @@
 
 <h2 id="s4">印刷</h2>
 <p><span class="ui">印刷</span> で、用紙（A4・A3・はがき・L判など）、向き、大きさ、並べる数（面付け）、余白を設定して印刷できます。<span class="ui">切り取り線を入れる</span>・<span class="ui">切り取り用トンボを入れる</span>・<span class="ui">塗り足し</span> にも対応しています。<span class="ui">PDFで保存</span> も選べます。</p>
-<figure class="mid"><img src="img/print_dialog.png" alt="印刷の設定" loading="lazy"><figcaption>印刷の設定</figcaption></figure>
+<h3>同じものを並べて印刷する（面付け）</h3>
+<p>名刺・カード・ラベル・値札のように、1枚の用紙に同じデザインをいくつも並べて印刷できます。</p>
+<div class="two">
+<figure><img src="img/print_tile_prev.png" alt="A4に2×4枚並べて、トンボを入れたプレビュー" loading="lazy"><figcaption>A4に2×4枚並べて、トンボを入れたプレビュー</figcaption></figure>
+<div><ol class="steps">
+<li><b class="h">大きさを決める</b><span class="ui">大きさ</span> のスライダーか mm の数値で、1つの大きさを決めます。<span class="ui">原寸</span> で作品と同じ大きさ、<span class="ui">用紙に合わせる</span> で用紙いっぱいになります。</li>
+<li><b class="h">並べる数を決める</b><span class="ui">並べる数</span> の横・縦に数を入れます。<span class="ui">入るだけ並べる</span> を押すと、用紙に入るだけ自動で並べます。</li>
+<li><b class="h">間隔と余白</b><span class="ui">間隔</span> は並べたもの同士のすき間、<span class="ui">余白</span> は用紙のふちからの距離です。</li>
+<li><b class="h">切り取りの目印</b><span class="ui">切り取り線を入れる</span> で点線の枠、<span class="ui">切り取り用トンボを入れる</span> で四隅に「トンボ」（裁断の目印の線）を入れます。</li>
+<li><b class="h">塗り足し</b>背景があるデザインを切り抜くとき、少しずれても白いふちが出ないよう、切り取り線の外側まで背景を広げます（3mmくらいが目安）。</li>
+</ol></div></div>
+<figure><img src="img/print_tile.png" alt="印刷の設定" loading="lazy"><figcaption>印刷の設定</figcaption><ol class="legend"><li>並べる数：横と縦の数</li><li>切り取り用トンボを入れる</li><li>塗り足し：切り取り線の外側にも背景を広げる</li><li>入るだけ並べる：用紙に入るだけ自動で並べる</li></ol></figure>
+<div class="tip">トンボを入れるときは、間隔を4〜6mmくらいあけると、トンボ同士が重ならず切りやすくなります。PDFで保存して印刷所に入稿することもできます。</div>
 
 <h2 id="s5">Illustratorとのやりとり</h2>
 <ul>
@@ -77,5 +105,5 @@
 <div class="pn"><a href="auto.html"><small>← 前へ</small>オートパイロットとテンプレート</a><a class="nx" href="settings.html"><small>次へ →</small>環境設定・言語・オフライン</a></div>
 </main></div>
 <footer>deco mojico ヘルプ ・ by higuchidesign ・ <a href="https://x.com/higuchidesign" target="_blank" rel="noopener">X @higuchidesign</a></footer>
-<script src="help.js"></script>
+<script src="search-index.js"></script><script src="help.js"></script>
 </body></html>

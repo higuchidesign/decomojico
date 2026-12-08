@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graphic styles and appearance | deco mojico Help</title><meta name="description" content="The look of text and shapes is built from stacked layers (the appearance): fills, strokes, shadows and extrusions. A graphic style is a saved combination of those layers.">
+<link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="help.css"></head>
+<body>
+<header class="top"><button class="menu" type="button" aria-label="Contents">☰ Contents</button><div class="lang" translate="no"><a href="style.html" lang="ja">日本語</a><a href="style-en.html" aria-current="true" lang="en">English</a></div><span class="tag">Help · v9.24</span><span class="sp"></span><div class="srch" role="search"><input type="search" placeholder="Search help (e.g. vertical, transparent, warp)" aria-label="Search help" autocomplete="off"><div class="hsr" hidden></div></div><a class="open" href="../index.html" target="_blank" rel="noopener">Open the tool</a></header>
+<div class="wrap">
+<div class="navbk"></div><nav class="side" aria-label="Help contents">
+<h2>Getting started</h2>
+<a href="index-en.html">Help home</a>
+<a href="start-en.html">Your first design</a>
+<h2>Making text</h2>
+<a href="text-en.html">Text and fonts</a>
+<a href="style-en.html" aria-current="page">Styles and appearance</a>
+<div class="toc"><a href="#s1">Graphic styles</a><a href="#s2">Fill and stroke colors</a><a href="#appearance">Appearance (stacked layers)</a></div>
+<a href="effects-en.html">Warp, filters, adjust</a>
+<a href="box-en.html">Backing</a>
+<h2>Shapes and images</h2>
+<a href="shapes-en.html">Shapes and pictograms</a>
+<a href="lines-en.html">Line settings and decoration</a>
+<a href="images-en.html">Images and photos</a>
+<h2>Layout and designs</h2>
+<a href="objects-en.html">Working with objects</a>
+<a href="canvas-en.html">Canvas, background, tabs</a>
+<a href="auto-en.html">Autopilot and templates</a>
+<h2>Saving and settings</h2>
+<a href="export-en.html">Save, export, print</a>
+<a href="settings-en.html">Preferences, language, offline</a>
+<a href="shortcuts-en.html">Keyboard shortcuts</a>
+<a href="faq-en.html">FAQ and terms</a>
+<a href="changes-en.html">Version history</a>
+<h2>Try it</h2><div class="trylist">
+<a href="text-en.html#try-type">Spacing and vertical text</a>
+<a href="style-en.html#try-style">Graphic styles</a>
+<a href="style-en.html#try-color">Fill and stroke colors</a>
+<a href="style-en.html#try-appearance">Appearance (layers)</a>
+<a href="effects-en.html#try-warp">Warp</a>
+<a href="effects-en.html#try-fx">Filters (texture)</a>
+<a href="effects-en.html#try-quick">Quick adjust and 3D rotation</a>
+<a href="box-en.html#try-box">Backing and leader lines</a>
+<a href="shapes-en.html#try-shape">Adjusting shapes</a>
+<a href="shapes-en.html#try-corner">Rectangle corners</a>
+<a href="lines-en.html#try-line">Line types and arrows</a>
+<a href="lines-en.html#try-ls">Line decoration</a>
+<a href="images-en.html#try-photo">Photo tone and photo styles</a>
+</div>
+</nav>
+<main>
+<div class="crumb"><a href="index-en.html">Help</a> / Making text</div>
+<h1>Graphic styles and appearance</h1>
+<p class="lead">The look of text and shapes is built from stacked layers (the appearance): fills, strokes, shadows and extrusions. A graphic style is a saved combination of those layers.</p>
+
+<h2 id="s1">Graphic styles</h2>
+<div class="two">
+<figure class="narrow"><img src="img/styles.png" alt="Graphic styles in the left panel" loading="lazy"><figcaption>Graphic styles in the left panel</figcaption><ol class="legend"><li>Fill and stroke colors</li><li>Sample size (L / M / S) and Collapse all</li><li>Categories (click to open or close; drag the handle on the left to reorder)</li></ol></figure>
+<div>
+<p>Click a sample to apply that style to the selected text or shape. Styles are grouped into categories such as Pop, Cute, Light, Luxury, Japanese, Retro, Texture, Simple and Photo.</p>
+<ul>
+<li>Turn off <span class="ui">Change font when choosing a graphic style</span> in the object bar below to change only the decoration and keep the font.</li>
+<li>Save the current style as a “My style” with <span class="ui">Register style</span> at the bottom of the left panel. Styles can also be saved, shared and loaded as JSON.</li>
+</ul>
+</div></div>
+<div class="demo" id="try-style" data-demo="style"></div>
+
+<h2 id="s2">Fill and stroke colors</h2>
+<p>In the color boxes at the top left, the front one is the <span class="ui">Fill</span> color and the back one is the <span class="ui">Stroke</span> color. Press one to open the swatches and choose a solid color, gradient or pattern. <kbd>X</kbd> swaps fill and stroke, and <kbd>Shift</kbd>+<kbd>X</kbd> resets them to a white fill and black stroke.</p>
+<figure class="mid"><img src="img/bg_swatch.png" alt="Swatches (shown here for the background color)" loading="lazy"><figcaption>Swatches (shown here for the background color)</figcaption></figure>
+<ul>
+<li>Choose from color sets such as <span class="ui">Basic</span>, <span class="ui">Pastel</span>, <span class="ui">Vivid</span>, <span class="ui">Muted</span>, <span class="ui">Japanese colors</span> and <span class="ui">Monotone</span>.</li>
+<li>Add colors you use often to <span class="ui">My</span> with <span class="ui">+ Register this color</span>.</li>
+<li>In a gradient, click the bar to add a color, drag a stop left or right to move it, or pull it down to remove it.</li>
+</ul>
+<div class="demo" id="try-color" data-demo="color"></div>
+
+<h2 id="appearance">Appearance (stacked layers)</h2>
+<figure class="mid"><img src="img/panel_appearance.png" alt="Appearance in the right panel" loading="lazy"><figcaption>Appearance in the right panel</figcaption><ol class="legend"><li>Add a layer: fill, stroke, shadow, extrusion</li><li>Layer list: higher layers are in front. Drag the handle on the left to reorder, the eye to show or hide, ☰ to duplicate or delete</li></ol></figure>
+<p>You can stack as many layers as you like on one piece of text: two fills, three strokes and so on. Outlined lettering is “a thin stroke over a thick stroke, with a fill on top”; 3D lettering uses an “extrusion” layer.</p>
+<div class="demo" id="try-appearance" data-demo="appearance"></div>
+<table>
+<tr><th>Layer</th><th>What it does</th></tr>
+<tr><td>Fill</td><td>The inside of the text. Solid color, gradient (linear or radial) or pattern (dots, stripes, Japanese patterns and more). Gradients can span the whole text or each character</td></tr>
+<tr><td>Stroke</td><td>The outline around the text. Width and corner shape (round or sharp). Stack outlines for double or triple borders</td></tr>
+<tr><td>Shadow</td><td>A copy drawn at an offset. Offset, blur and glow (makes the edges shine)</td></tr>
+<tr><td>Extrusion</td><td>Extends the outline in a direction to make it 3D. Direction (dial) and depth</td></tr>
+</table>
+<p>Press <span class="ui">›</span> to the left of a layer name (such as <span class="ui">Fill</span>) to open its details. Every layer has offset (position), blur, glow, opacity, blend mode and its own filter.</p>
+<div class="tip">When a single character is selected, appearance changes apply to that character only (color, width, visibility).</div>
+<div class="note">Values are based on a text size of 100px. When the text gets bigger, outlines and shadows get thicker in proportion.</div>
+
+<div class="pn"><a href="text-en.html"><small>← Previous</small>Text and fonts</a><a class="nx" href="effects-en.html"><small>Next →</small>Warp, filters and quick adjust</a></div>
+</main></div>
+<footer>deco mojico Help · by higuchidesign · <a href="https://x.com/higuchidesign" target="_blank" rel="noopener">X @higuchidesign</a></footer>
+<script src="search-index-en.js"></script><script src="help.js"></script><script src="../decotext.js"></script><script src="demo-data.js"></script><script src="demo-en.js"></script><script src="demo.js"></script>
+</body></html>
