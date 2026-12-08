@@ -354,4 +354,4 @@ html.dark .mini,html.dark .dth{background:transparent}
 .top .lang a:hover{color:var(--ink)}
 .top .lang a[aria-current]{background:var(--ink);color:var(--panel,#fff);font-weight:700}
 html.emb .top .lang{display:none}
-html.emb,html.emb body{overflow-x:hidden}
+html.emb{overflow-x:hidden}html.emb body{overflow-x:clip}
