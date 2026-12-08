@@ -284,6 +284,10 @@ body.nav-open .navbk{display:block}
 .brt td[rowspan]{font-weight:700;vertical-align:top;white-space:nowrap}
 .brt td.mc{border-bottom:0;padding-bottom:2px}
 .brt tr.bdesc td{padding-top:0;font-size:13px;color:var(--sub);text-align:center}
+.dcodew{margin-top:10px}
+.dcode{margin:0 0 8px;max-height:180px;overflow:auto;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-all;color:var(--ink)}
+pre.code{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-all;margin:10px 0 16px}
+main code{font:.9em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);padding:1px 5px;border-radius:5px}
 .tplg{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px 8px;margin:14px 0 22px}
 .tplg figure{margin:0}
 .tplg img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line);background:var(--soft)}
@@ -329,6 +333,7 @@ textarea.dtext{padding-top:6px}
 html.dark .top{background:color-mix(in srgb,var(--panel) 92%,transparent)}
 html.dark figure,html.dark table,html.dark .gc,html.dark .as,html.dark .cards a,html.dark .pn a,html.dark .srch input,html.dark .hsr,html.dark .menu,html.dark kbd,html.dark .mock .pop,html.dark .sheet{background:var(--panel);color:var(--ink)}
 html.dark td{border-color:var(--line)}
+html.dark th{background:var(--soft);color:var(--sub);border-color:var(--line)}
 html.dark .map span,html.dark .tip,html.dark .dstage figcaption,html.dark .mbar .url,html.dark .pop{background:var(--soft);color:var(--ink);border-color:var(--line)}
 html.dark .demo{background:var(--panel);border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
 html.dark .dgrid button,html.dark .dstyles button,html.dark .dsbar button,html.dark .drnd,html.dark .dtabs button,html.dark .dbtn:not(.pri),html.dark .dtext,html.dark .dly,html.dark .dc4,html.dark .dlink,html.dark .dseg button:not([aria-pressed=true]),html.dark .dcap:not(.on){background:var(--soft);color:var(--ink);border-color:var(--line)}

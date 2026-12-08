@@ -32,6 +32,7 @@ var lsDef=function(t){var L=window.DecoText&&DecoText.util&&DecoText.util.LSD;re
    base()：{kind,text,size,st,shape,bg}
    ctl：grid（ボタン＋小さな見本）／range（スライダー）／layers（層のオン・オフ）／styles（スタイル一覧）／lsp（線の飾りの項目） */
 var DEMOS={
+ lib:{h:200,hint:'文字を書き換えたり、スタイルを選んだりしてみましょう。下のコードをコピーして、自分のサイトの「HTML埋め込み」に貼れます。',base:function(){return{kind:'text',text:'本日のおすすめ',size:64,st:STY('ポップ二重縁')}},ctl:[{t:'styles'},{t:'code'}]},
  style:{h:220,hint:'見本をクリックすると、上の文字にそのスタイルが付きます。文字は自由に書き換えられます。',base:function(){return{kind:'text',text:'デコ文字',size:82,st:STY('ポップ二重縁')}},ctl:[{t:'styles'}]},
  appearance:{h:230,hint:'チェックを外すと、その層が消えます。層を重ねて1つの文字ができていることが分かります（上の層ほど前面）。スタイルを切り替えると、層の組み立ても変わります。',base:function(){return{kind:'text',text:'デコ文字',size:96,st:STY('チョコ')}},ctl:[SB(['チョコ','ポップ二重縁','3D押し出し','ゴールド','ネオン','クリスマス','昭和ポスター','袋文字'],[]),{t:'layers'}]},
  color:{h:220,hint:'塗り（文字の内側）と線（縁取り）の色を選んでみましょう。グラデーションや柄も選べます。',base:function(){return{kind:'text',text:'カラフル',size:96,st:STY('ポップ二重縁')}},ctl:[
@@ -99,6 +100,7 @@ var DEMOS={
   {t:'range',p:'st.ph.v',label:'周辺を暗く',min:0,max:100,k:.01,unit:'%',def:0}]}
 };
 
+var LIBURL='https://decomojico.higuchidesign.workers.dev/decotext.js';
 var TRX=function(t){var E=window.DEMO_EN;return E&&t&&E[t]?E[t]:t};
 if(window.DEMO_EN)Object.keys(DEMOS).forEach(function(k){var S=DEMOS[k],b=S.base;S.base=function(){var m=b.apply(this,arguments);if(m&&m.text)m.text=TRX(m.text);return m}});
 var SHN={};(D.shapes||[]).forEach(function(x){SHN[x[0]]=x[1]});
@@ -168,7 +170,7 @@ function build(root){var id=root.dataset.demo,S=DEMOS[id];if(!S)return;var m0=S.
    DRAG=true;U();refresh.forEach(function(f){f()})});
   var end=function(){if(dr){dr=null;DRAG=false;fitLive()}};af.addEventListener('pointerup',end);af.addEventListener('pointercancel',end)}
  var ft=document.createElement('div');ft.className='dft';root.appendChild(ft);
- var refresh=[],thumbFns=[],tft=0;var DRAG=false;var U=function(){upd(live,m);if(DRAG){requestAnimationFrame(function(){requestAnimationFrame(function(){placeH(lw.__k||1)})})}else fitLive()};var redraw=function(){U();refresh.forEach(function(f){f()})};
+ var refresh=[],thumbFns=[],tft=0;var DRAG=false;var UF=[];var U=function(){upd(live,m);UF.forEach(function(f){f()});if(DRAG){requestAnimationFrame(function(){requestAnimationFrame(function(){placeH(lw.__k||1)})})}else fitLive()};var redraw=function(){U();refresh.forEach(function(f){f()})};
  S.ctl.forEach(function(c){
   if(c.t==='range'){var row=document.createElement('label');row.className='drow';var k=c.k||1,dv=c.def!=null?c.def:0;
    row.innerHTML='<span>'+esc(c.label)+'</span><input type="range" min="'+c.min+'" max="'+c.max+'" step="'+(c.step||1)+'"><output></output>';var inp=row.querySelector('input'),out=row.querySelector('output');
@@ -239,6 +241,13 @@ function build(root){var id=root.dataset.demo,S=DEMOS[id];if(!S)return;var m0=S.
    var show=function(cn){tabs.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.textContent===cn)});sg.innerHTML='';cats[cn].forEach(function(s){var b=document.createElement('button');b.type='button';var mm={kind:'text',text:'あA',size:30,st:s.st};var th=document.createElement('span');th.className='dth';putIn(th,mkEl(mm));b.appendChild(th);b.insertAdjacentHTML('beforeend','<small>'+esc(s.n)+'</small>');b.addEventListener('click',function(){m.st=clone(s.st);U();sg.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)})});sg.appendChild(b)})};
    Object.keys(cats).forEach(function(cn){var b=document.createElement('button');b.type='button';b.textContent=cn;b.addEventListener('click',function(){show(cn)});tabs.appendChild(b)});
    {var rb3=document.createElement('button');rb3.type='button';rb3.className='rnd';rb3.textContent='🎲 ランダム';rb3.title='96種類のスタイルからランダムに選びます';rb3.addEventListener('click',function(){var r=RND();show(r.c);m.st=clone(r.st);U();sg.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.querySelector('small').textContent===r.n)})});tabs.appendChild(rb3)}ctl.appendChild(tabs);ctl.appendChild(sg);show(Object.keys(cats)[0])}
+  else if(c.t==='code'){var w3=document.createElement('div');w3.className='dcodew';var pre=document.createElement('pre');pre.className='dcode';pre.setAttribute('translate','no');var cbt=document.createElement('button');cbt.type='button';cbt.className='dbtn';cbt.textContent='コードをコピー';
+   var eh=function(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};
+   var gen=function(){var st=clone(m.st);delete st.touch;var f=st.font||{},fam=f.family||'',wt=f.weight||400,href='';try{href=fam&&window.DecoText&&DecoText.fontHref?DecoText.fontHref(fam,wt):''}catch(_){}
+    pre.textContent=(href?'<link rel="stylesheet" href="'+href+'">\n':'')+'<script src="'+LIBURL+'"><\/script>\n\n<deco-text font="'+fam+'" weight="'+wt+'" size="'+m.size+'px"\n  data-deco=\''+JSON.stringify(st).replace(/'/g,'&#39;')+'\'>'+eh(m.text)+'</deco-text>'};
+   UF.push(gen);gen();
+   cbt.addEventListener('click',function(){var t=pre.textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('コードをコピーしました')},function(){var r=document.createRange();r.selectNodeContents(pre);var sl=getSelection();sl.removeAllRanges();sl.addRange(r);toast('コードを選択しました。⌘C（Ctrl+C）でコピーしてください')})});
+   w3.appendChild(pre);w3.appendChild(cbt);ctl.appendChild(w3)}
   else if(c.t==='photos'){var w2=document.createElement('div');w2.className='dgrid-w';w2.innerHTML='<span class="dgl">'+esc(c.label)+'</span>';var g2=document.createElement('div');g2.className='dgrid ph';g2.style.setProperty('--cols',5);
    var opts=[{n:'元のまま',st:clone(m0.st),sh:{}}].concat(D.styles.filter(function(s){return s.photo}).slice(0,10).map(function(s){return{n:s.n,st:s.st,sh:s.sh||{}}}));
    opts.forEach(function(o){var b=document.createElement('button');b.type='button';var mm=clone(m0);mm.st=clone(o.st);Object.assign(mm.shape,clone(o.sh));var th=document.createElement('span');th.className='dth';putIn(th,mkEl(mm,{w:60,h:40}),{pad:2});b.appendChild(th);b.insertAdjacentHTML('beforeend','<small>'+esc(o.n)+'</small>');
