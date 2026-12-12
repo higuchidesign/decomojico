@@ -174,14 +174,30 @@ const OG_KEYS = new Set(["kawaii", "cool", "business", "wa", "party", "retro", "
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    // 前のアドレス（workers.dev）は転送せず、そのまま使えるようにする。
-    // 作品や設定はアドレスごとにブラウザへ保存されるため、転送すると前のアドレスで作った作品が開けなくなる。
-    // 検索結果が二重にならないよう、workers.dev のトップには noindex を付ける（index.html の canonical も deco.mojico.ai を指している）
+    // 前のアドレス（workers.dev）：作品と設定はアドレスごとにブラウザへ保存されるので、単純に転送すると前の作品が開けなくなる。
+    // トップ（/）では move.html を出し、このアドレスに残っている作品と設定を持って deco.mojico.ai へ移る（何もなければそのまま移る）。
+    // /index.html はこれまでどおりアプリを開く（このアドレスのまま使いたいとき用）。どちらも検索には載せない。
     const OLD = url.hostname.endsWith(".workers.dev");
     if (OLD && (url.pathname === "/" || url.pathname === "/index.html") && (request.method === "GET" || request.method === "HEAD")) {
-      const res = await env.ASSETS.fetch(new Request(new URL("/", url), request));
-      const h = new Headers(res.headers); h.set("x-robots-tag", "noindex");
+      const res = await env.ASSETS.fetch(new Request(new URL(url.pathname === "/" ? "/move.html" : "/", url), request));
+      const h = new Headers(res.headers); h.set("x-robots-tag", "noindex"); h.set("cache-control", "no-store");
       return new Response(res.body, { status: res.status, headers: h });
+    }
+    // 前のアドレスから送られた作品と設定を受け取り、取り込みページに埋め込んで返す（サーバーには保存しない）。/move だと move.html と重なるので /api/move
+    if (url.pathname === "/api/move") {
+      if (request.method !== "POST") return Response.redirect(new URL("/", url).toString(), 302);
+      const origin = request.headers.get("origin") || "";
+      if (!/^https:\/\/decomojico\.[a-z0-9-]+\.workers\.dev$/.test(origin)) return err("forbidden", 403);
+      if (Number(request.headers.get("content-length") || 0) > 60_000_000) return err("too large", 413);
+      let raw = "";
+      try { const f = await request.formData(); raw = String(f.get("data") || ""); } catch (e) { return err("bad request"); }
+      let d; try { d = JSON.parse(raw); } catch (e) { return err("bad data"); }
+      if (!d || d.from !== origin) return err("bad data");
+      const page = await env.ASSETS.fetch(new Request(new URL("/import.html", url)));
+      const safe = JSON.stringify(d).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
+      const out = new HTMLRewriter().on("head", { element(e) { e.append(`<script id="movedata" type="application/json">${safe}</script>`, { html: true }); } }).transform(page);
+      const h = new Headers(out.headers); h.set("cache-control", "no-store"); h.set("x-robots-tag", "noindex");
+      return new Response(out.body, { status: 200, headers: h });
     }
     // ?og=kawaii などでシェアしたときの画像を切り替える（中身は同じアプリ）
     if ((url.pathname === "/" || url.pathname === "/index.html") && (request.method === "GET" || request.method === "HEAD")) {

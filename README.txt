@@ -33,3 +33,15 @@
         neon pastel wa-modern showa comic soda black-gold chalkboard rainbow space
   画像を足すときは public/og/ に置き、src/worker.js の OG_KEYS に名前を追加します。
   （wrangler.jsonc の run_worker_first で、トップページだけ Worker を先に通しています）
+
+
+■ 前のアドレス（workers.dev）からの引っ越し（v9.71）
+  ・作品と設定はアドレスごとにブラウザへ保存されるため、単純に転送すると前のアドレスで作った作品が開けなくなります。
+  ・そこで workers.dev のトップ（/）では public/move.html を出します。このアドレスに作品や設定が残っていれば、
+    それを持って deco.mojico.ai/api/move へ送り（フォーム送信）、取り込みページ（import.html）が新しいアドレスに保存してからアプリを開きます。
+    何も残っていなければ、そのまま deco.mojico.ai へ移ります。2回目からはすぐ移ります。
+  ・取り込み方：新しいアドレスの作品は消さず、前の作品をタブとして後ろに追加。設定はまだないものだけ。データはサーバーに保存しません。
+  ・/api/move は workers.dev のこのアプリ（decomojico.〜.workers.dev）からの送信だけ受け付けます。
+  ・前のアドレスのまま使いたいときは …workers.dev/index.html を開きます（下のバーからいつでも引っ越せます）。
+  ・Chrome で前のアドレスが直接 deco.mojico.ai に転送されてしまう人は、以前の 301 転送をブラウザが覚えているためです。
+    アドレスの後ろに ?a=1 を付けて開いてもらうと、作品を持って移れます。
