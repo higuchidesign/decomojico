@@ -353,5 +353,6 @@ html.dark .mini,html.dark .dth{background:transparent}
 .top .lang a{font-size:12.5px;text-decoration:none;color:var(--sub);padding:3px 10px;border-radius:99px;line-height:1.4;white-space:nowrap}
 .top .lang a:hover{color:var(--ink)}
 .top .lang a[aria-current]{background:var(--ink);color:var(--panel,#fff);font-weight:700}
+@media (max-width:560px){.top{flex-wrap:wrap;height:auto;gap:8px 8px;padding:8px 12px calc(8px)}.top .sp{flex:1 1 0}.top .tag{display:none}.srch{order:9;flex:1 1 100%;min-width:0}.srch input{font-size:16px;height:38px}.top .menu{flex:none}.top .open{padding:7px 14px;font-size:13px}html.embed .top{cursor:default}}
 html.emb .top .lang{display:none}
 html.emb{overflow-x:hidden}html.emb body{overflow-x:clip}

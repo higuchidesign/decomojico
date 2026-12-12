@@ -169,9 +169,28 @@ export class Book {
   async webSocketClose(ws, code) { try { ws.close(code === 1005 ? 1000 : code, "bye"); } catch (e) {} }
 }
 
+const OG_KEYS = new Set(["kawaii", "cool", "business", "wa", "party", "retro", "luxury", "natural", "neon", "pastel", "wa-modern", "showa", "comic", "soda", "black-gold", "chalkboard", "rainbow", "space"]);
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // 本番のアドレスは deco.mojico.ai。workers.dev で開かれたときはそちらへ移す（検索結果が二重にならないように）
+    if (url.hostname.endsWith(".workers.dev") && !url.pathname.startsWith("/api/") && (request.method === "GET" || request.method === "HEAD")) {
+      return Response.redirect("https://deco.mojico.ai" + url.pathname + url.search, 301);
+    }
+    // ?og=kawaii などでシェアしたときの画像を切り替える（中身は同じアプリ）
+    if ((url.pathname === "/" || url.pathname === "/index.html") && (request.method === "GET" || request.method === "HEAD")) {
+      const res = await env.ASSETS.fetch(new Request(new URL("/", url), request));
+      const k = (url.searchParams.get("og") || "").toLowerCase();
+      if (!OG_KEYS.has(k) || !res.ok) return res;
+      const img = "https://deco.mojico.ai/og/" + k + ".png";
+      const out = new HTMLRewriter()
+        .on('meta[property="og:image"]', { element(e) { e.setAttribute("content", img); } })
+        .on('meta[property="og:url"]', { element(e) { e.setAttribute("content", "https://deco.mojico.ai/?og=" + k); } })
+        .transform(res);
+      const h = new Headers(out.headers); h.set("cache-control", "public, max-age=300");
+      return new Response(out.body, { status: out.status, headers: h });
+    }
     if (url.pathname === "/api/presence") {
       return env.PRESENCE.get(env.PRESENCE.idFromName("global")).fetch(request);
     }

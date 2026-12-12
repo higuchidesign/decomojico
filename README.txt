@@ -25,3 +25,11 @@
 ・管理者キーを設定： npx wrangler secret put ADMIN_KEY
 ・デプロイ： npx wrangler deploy
 ・制限：1IPあたり1時間30枚、1ページ400枚、画像1.5MBまで。
+
+■ シェア用の画像（OGP）の切り替え
+  https://deco.mojico.ai/            … og.png（かわいい盛りだくさん）
+  https://deco.mojico.ai/?og=名前    … public/og/名前.png
+  名前: kawaii cool business wa party retro luxury natural
+        neon pastel wa-modern showa comic soda black-gold chalkboard rainbow space
+  画像を足すときは public/og/ に置き、src/worker.js の OG_KEYS に名前を追加します。
+  （wrangler.jsonc の run_worker_first で、トップページだけ Worker を先に通しています）
