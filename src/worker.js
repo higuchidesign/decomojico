@@ -174,9 +174,14 @@ const OG_KEYS = new Set(["kawaii", "cool", "business", "wa", "party", "retro", "
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    // 本番のアドレスは deco.mojico.ai。workers.dev で開かれたときはそちらへ移す（検索結果が二重にならないように）
-    if (url.hostname.endsWith(".workers.dev") && !url.pathname.startsWith("/api/") && (request.method === "GET" || request.method === "HEAD")) {
-      return Response.redirect("https://deco.mojico.ai" + url.pathname + url.search, 301);
+    // 前のアドレス（workers.dev）は転送せず、そのまま使えるようにする。
+    // 作品や設定はアドレスごとにブラウザへ保存されるため、転送すると前のアドレスで作った作品が開けなくなる。
+    // 検索結果が二重にならないよう、workers.dev のトップには noindex を付ける（index.html の canonical も deco.mojico.ai を指している）
+    const OLD = url.hostname.endsWith(".workers.dev");
+    if (OLD && (url.pathname === "/" || url.pathname === "/index.html") && (request.method === "GET" || request.method === "HEAD")) {
+      const res = await env.ASSETS.fetch(new Request(new URL("/", url), request));
+      const h = new Headers(res.headers); h.set("x-robots-tag", "noindex");
+      return new Response(res.body, { status: res.status, headers: h });
     }
     // ?og=kawaii などでシェアしたときの画像を切り替える（中身は同じアプリ）
     if ((url.pathname === "/" || url.pathname === "/index.html") && (request.method === "GET" || request.method === "HEAD")) {

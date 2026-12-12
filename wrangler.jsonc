@@ -8,7 +8,7 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    // トップページだけは Worker を先に通す（?og=… でシェア用の画像を切り替える／workers.dev からの転送）
+    // トップページだけは Worker を先に通す（?og=… でシェア用の画像を切り替える／workers.dev に noindex を付ける）
     "run_worker_first": ["/", "/index.html"]
   },
   "durable_objects": {
