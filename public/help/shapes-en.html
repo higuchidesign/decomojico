@@ -16,13 +16,13 @@
 <a href="box-en.html">Backing</a>
 <h2>Shapes and images</h2>
 <a href="shapes-en.html" aria-current="page">Shapes and pictograms</a>
-<div class="toc"><a href="#s1">Adding shapes</a><a href="#s2">Adjusting the form</a><a href="#corners">Rectangle corners</a></div>
+<div class="toc"><a href="#s1">Adding shapes</a><a href="#pathedit">Editing paths (anchor points)</a><a href="#s3">Adjusting the form</a><a href="#corners">Rectangle corners</a></div>
 <a href="lines-en.html">Line settings and decoration</a>
 <a href="images-en.html">Images and photos</a>
 <h2>Layout and designs</h2>
 <a href="objects-en.html">Working with objects</a>
 <a href="canvas-en.html">Canvas, background, tabs</a>
-<a href="auto-en.html">Autopilot and templates</a>
+<a href="auto-en.html">Templates and samples</a>
 <h2>Saving and settings</h2>
 <a href="export-en.html">Save, export, print</a>
 <a href="library-en.html">Use on other sites</a>
@@ -64,7 +64,17 @@
 <li><b>Freeform</b>: choose <span class="ui">Freeform</span> at the end of the list and click to place points and draw a shape (drag for freehand). Click the first point, double-click or press <kbd>Enter</kbd> to finish, <kbd>Backspace</kbd> to remove the last point, and <kbd>Esc</kbd> to cancel.</li>
 </ul>
 
-<h2 id="s2">Adjusting the form</h2>
+<h2 id="pathedit">Editing paths (anchor points)</h2>
+<p>Right-click a shape and choose <span class="ui">Edit path</span> to show its anchor points (squares) and handles (circles) so you can reshape it freely. Variable shapes and pictos are converted to free shapes (paths).</p>
+<ul>
+<li><b>Select and move</b>: Click an anchor point to select it (it turns red). Hold <kbd>Shift</kbd> and click to select several (click again to deselect). Drag or use the arrow keys (<kbd>Shift</kbd> for 10px) to move the selected points together.</li>
+<li><b>Delete anchor points</b>: Right-click an anchor point → <span class="ui">Delete anchor point</span>, or select it and press <kbd>Delete</kbd>.</li>
+<li><b>Remove or add handles</b>: Right-click an anchor point → <span class="ui">Remove handles</span> makes it a corner, and <span class="ui">Add handles</span> makes it smooth. With several points selected, they all change together.</li>
+<li><b>Add an anchor point</b>: Right-click where there's no point → <span class="ui">Add anchor point</span> adds a point on the path closest to where you clicked (the shape doesn't change).</li>
+<li>To finish, press <kbd>Esc</kbd>, or right-click → <span class="ui">Finish editing path</span>.</li>
+</ul>
+
+<h2 id="s3">Adjusting the form</h2>
 <p>Select a shape and small sliders appear below it (number of points, indent, corner radius and so on — up to six per shape). You can also drag the yellow diamond handles to change the form.</p>
 <figure class="mid"><img src="img/canvas_nslide.png" alt="The sliders below a shape" loading="lazy"><figcaption>The sliders below a shape</figcaption><ol class="legend"><li>Form settings (here, the number of points and the indent)</li></ol></figure>
 <p>Under <span class="ui">Shape</span> in the right panel you can also change the width and height, the reference point, <span class="ui">Closed path</span> / <span class="ui">Open path</span> (opens both ends of the line) and the settings for each form.</p>

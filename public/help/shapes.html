@@ -16,13 +16,13 @@
 <a href="box.html">座布団</a>
 <h2>図形と画像</h2>
 <a href="shapes.html" aria-current="page">図形とピクト</a>
-<div class="toc"><a href="#s1">図形を追加する</a><a href="#s2">形を調整する</a><a href="#corners">長方形の角</a></div>
+<div class="toc"><a href="#s1">図形を追加する</a><a href="#pathedit">パスの編集（アンカーポイント）</a><a href="#s3">形を調整する</a><a href="#corners">長方形の角</a></div>
 <a href="lines.html">線の設定と線の飾り</a>
 <a href="images.html">画像と写真</a>
 <h2>配置と作品</h2>
 <a href="objects.html">オブジェクトの操作</a>
 <a href="canvas.html">キャンバス・背景・タブ</a>
-<a href="auto.html">オートパイロットとテンプレート</a>
+<a href="auto.html">テンプレートとサンプル</a>
 <h2>保存と設定</h2>
 <a href="export.html">保存・書き出し・印刷</a>
 <a href="library.html">ほかのサイトで使う</a>
@@ -64,7 +64,17 @@
 <li><b>自由図形</b>：一覧の最後の <span class="ui">自由図形</span> を選ぶと、クリックで点を打って形を描けます（ドラッグするとフリーハンド）。最初の点をクリック・ダブルクリック・<kbd>Enter</kbd> で完成、<kbd>Backspace</kbd> で1点戻る、<kbd>Esc</kbd> で中止です。</li>
 </ul>
 
-<h2 id="s2">形を調整する</h2>
+<h2 id="pathedit">パスの編集（アンカーポイント）</h2>
+<p>図形を右クリックして <span class="ui">パスの編集</span> を選ぶと、アンカーポイント（四角い点）とハンドル（丸い点）が出て、形を自由に直せます。可変図形やピクトは、自由図形（パス）に変換されます。</p>
+<ul>
+<li><b>選ぶ・動かす</b>：アンカーポイントをクリックすると選ばれて赤くなります。<kbd>Shift</kbd> を押しながらクリックすると、いくつも選べます（もう一度で外れます）。選んだ点はドラッグや矢印キー（<kbd>Shift</kbd> で10px）でまとめて動かせます。</li>
+<li><b>アンカーポイントの削除</b>：アンカーポイントを右クリック → <span class="ui">アンカーポイントを削除</span>、または選んで <kbd>Delete</kbd>。</li>
+<li><b>ハンドルの削除・追加</b>：アンカーポイントを右クリック → <span class="ui">ハンドルを削除</span> で角に、<span class="ui">ハンドルを追加</span> でなめらかな点になります。複数選んでいるときは、まとめて変わります。</li>
+<li><b>アンカーポイントの追加</b>：点がない場所を右クリック → <span class="ui">アンカーポイントを追加</span> で、クリックした場所に一番近い線の上に点が増えます（形は変わりません）。</li>
+<li>終わるときは <kbd>Esc</kbd>、または右クリック → <span class="ui">パスの編集を終了</span>。</li>
+</ul>
+
+<h2 id="s3">形を調整する</h2>
 <p>図形を選ぶと、図形の下に小さなスライダーが出ます（ギザギザの数・へこみ・角の丸み など、形ごとに最大6つ）。黄色い菱形のハンドルをドラッグしても形を変えられます。</p>
 <figure class="mid"><img src="img/canvas_nslide.png" alt="図形の下に出るスライダー" loading="lazy"><figcaption>図形の下に出るスライダー</figcaption><ol class="legend"><li>形の設定（この例ではギザギザの数とへこみ）</li></ol></figure>
 <p>右パネルの <span class="ui">図形</span> でも、幅・高さ、基準位置、<span class="ui">クローズパス</span>／<span class="ui">オープンパス</span>（線の両端を開く）、形ごとの設定を変えられます。</p>

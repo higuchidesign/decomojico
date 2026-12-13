@@ -410,7 +410,7 @@ function warpPt(W,w,h,px,py){var b=(W.bend||0)/100,f=W.freq||1,cx=w/2,cy=h/2,t=(
  return[px,py]}
 
 /* 線の飾り（切手・スカラップ・ギザギザ・波・玉縁・レース・縄目・筆）：線を「形」に作り直し、線の塗り（単色・グラデーション・パターン）で塗る */
-var LSD={stamp:{per:50,a:60},scallop:{per:50,h:60},zigzag:{per:40,h:60},saw:{per:40,h:60},wave:{per:60,h:50},beads:{per:50,a:70},lace:{per:55,h:55,a:50},rope:{per:40,a:50,g:30},brush:{und:45,fq:40,kas:35,rgh:30,wob:20,tin:30,tout:45,seed:1},film:{per:50,a:50,h:50},mat:{h:60}};
+var LSD={stamp:{per:50,a:60},scallop:{per:50,h:60},zigzag:{per:40,h:60},saw:{per:40,h:60},wave:{per:60,h:50},beads:{per:50,a:70},lace:{per:55,h:55,a:50},rope:{per:40,a:50,g:30},brush:{und:45,fq:40,kas:35,rgh:30,wob:20,tin:30,tout:45,seed:1},film:{per:50,a:50,h:50},mat:{h:60},tape:{per:50,h:50,a:50},pin:{a:50},stand:{h:60,a:50},led:{h:60,a:50},glare:{},band:{i:0,o:100}};
 function lsOn(sh){return!!(sh&&sh.ls&&sh.ls.t&&LSD[sh.ls.t]&&sh.type!=='qr')}
 /* 線の層ごとの飾り：層に ls があればそれを、なければ図形全体の ls を使う */
 function lsEff(sh,Ly){if(!Ly||!Ly.ls)return sh;return Object.assign({},sh,{ls:Ly.ls.t&&Ly.ls.t!=='none'?Ly.ls:null})}
@@ -424,6 +424,27 @@ function lsBuild(sh,d,hw,filled,join){var MIT=join==='miter';var L=Object.assign
  var poly=function(p){if(p.length<2)return'';var o='M'+f2(p[0][0])+' '+f2(p[0][1]);for(var i=1;i<p.length;i++)o+='L'+f2(p[i][0])+' '+f2(p[i][1]);return o+'Z'};
  var orient=function(p,sign){var a=area(p);return(a>0)===(sign>0)?p:p.slice().reverse()};
  var circ=function(cx,cy,r){var cc=[],m=Math.max(10,Math.round(r*1.4));for(var a=0;a<m;a++){var an=a/m*Math.PI*2;cc.push([cx+Math.cos(an)*r,cy+Math.sin(an)*r])}return cc};
+ /* マスキングテープ（上の左右の角に斜めに貼る）・ピン（上の真ん中に刺す）：形を囲む四角を基準に、その上に重ねる飾り */
+ if(t==='tape'||t==='pin'||t==='stand'||t==='led'||t==='glare'||t==='band'){var TX0=1e9,TY0=1e9,TX1=-1e9,TY1=-1e9;allSubs.forEach(function(sb){sb.forEach(function(q){TX0=Math.min(TX0,q[0]);TY0=Math.min(TY0,q[1]);TX1=Math.max(TX1,q[0]);TY1=Math.max(TY1,q[1])})});if(!(TX1>TX0&&TY1>TY0))return d;var TD=Math.min(TX1-TX0,TY1-TY0),tout=[];
+  /* モニターの台：台紙（mat）と同じ太さ・下の余白の下に、首と台座を置く */
+  if(t==='stand'){var sb=hw*(1+K(L.h)*4.5),scx=(TX0+TX1)/2,sy=TY1+sb,sz=.6+K(L.a)*.8,nw=Math.max(4,TD*.09*sz),nh=Math.max(4,TD*.12*sz),bw=Math.max(nw*2,TD*.42*sz),bh=Math.max(3,TD*.035*sz);tout.push(poly([[scx-nw/2,sy-1],[scx+nw/2,sy-1],[scx+nw*.62,sy+nh],[scx-nw*.62,sy+nh]]));var bq=[],bm=24;for(var bi=0;bi<=bm;bi++){var ba=Math.PI*bi/bm;bq.push([scx+Math.cos(ba)*bw/2,sy+nh+bh*.15+Math.sin(ba)*bh])}bq.push([scx-bw/2,sy+nh-bh*.25],[scx+bw/2,sy+nh-bh*.25]);tout.push(poly([[scx-bw/2,sy+nh-bh*.2],[scx+bw/2,sy+nh-bh*.2],[scx+bw/2,sy+nh+bh*.2],[scx-bw/2,sy+nh+bh*.2]]));tout.push(poly(circ(scx-bw/2+bh*.2,sy+nh,bh*.2)));tout.push(poly(circ(scx+bw/2-bh*.2,sy+nh,bh*.2)));return tout.join('')}
+  /* ランプ：台紙（mat）と同じ太さ・下の余白の、下の縁の右寄りに小さな点 */
+  if(t==='led'){var lb=hw*(1+K(L.h)*4.5),lr=Math.max(1.2,lb*(.06+K(L.a)*.08)),lcx=TX1-Math.max(lr*3,lb*.55),lcy=TY1+lb/2;tout.push(poly(circ(lcx,lcy,lr)));return tout.join('')}
+  /* 額の帯：形を囲む四角から外へ、太さ（線の太さ）の i%〜o% の帯。sd が tl なら上と左だけ、br なら下と右だけ（光と影の面を作る） */
+  if(t==='band'){var BT=hw*2,ef=function(f){return BT*(+f||0)/100},bi=ef(L.i==null?0:L.i),bo=ef(L.o==null?100:L.o);if(bo<bi){var bt=bo;bo=bi;bi=bt}
+   var ox0=TX0-bo,oy0=TY0-bo,ox1=TX1+bo,oy1=TY1+bo,ix0=TX0-bi,iy0=TY0-bi,ix1=TX1+bi,iy1=TY1+bi,sd=L.sd||'all';
+   if(sd==='all'){var OR=[[ox0,oy0],[ox1,oy0],[ox1,oy1],[ox0,oy1]],IR=[[ix0,iy0],[ix1,iy0],[ix1,iy1],[ix0,iy1]];tout.push(poly(orient(OR,1)));tout.push(poly(orient(IR,-1)));return tout.join('')}
+   var P4=sd==='tl'?[[[ox0,oy0],[ox1,oy0],[ix1,iy0],[ix0,iy0]],[[ox0,oy0],[ix0,iy0],[ix0,iy1],[ox0,oy1]]]:[[[ox0,oy1],[ix0,iy1],[ix1,iy1],[ox1,oy1]],[[ox1,oy0],[ox1,oy1],[ix1,iy1],[ix1,iy0]]];
+   P4.forEach(function(q){tout.push(poly(orient(q,1)))});return tout.join('')}
+  /* 映り込み：形を囲む四角の左上に、斜めに切った光の面 */
+  if(t==='glare'){var gw=TX1-TX0,gh=TY1-TY0;tout.push(poly([[TX0,TY0],[TX0+gw*.58,TY0],[TX0+gw*.26,TY1],[TX0,TY1]]));return tout.join('')}
+  if(t==='pin'){var pr=Math.max(3,TD*(.035+K(L.a)*.06)),pcx=(TX0+TX1)/2,pcy=TY0+pr*.55;tout.push(poly(L.hl?circ(pcx-pr*.32,pcy-pr*.34,pr*.34):circ(pcx,pcy,pr)));return tout.join('')}
+  var tl=TD*(.2+K(L.per)*.32),tw=Math.max(4,TD*(.06+K(L.h)*.1)),tan=(20+K(L.a)*50)*Math.PI/180,teeth=Math.max(4,Math.round(tw/3.2)),amp=tw*.09;
+  [[TX0,TY0,-1],[TX1,TY0,1]].forEach(function(c,ci){var an=c[2]<0?-tan:tan,ca=Math.cos(an),sa=Math.sin(an),P=[],q,v,u,jit=function(k){var x=Math.sin((k+ci*17)*12.9898)*43758.5453;return(x-Math.floor(x))*2-1};
+   for(q=0;q<=teeth;q++){v=-tw/2+tw*q/teeth;u=tl/2+(q%2?amp:-amp)*(.7+.3*jit(q));P.push([u,v])}
+   for(q=0;q<=teeth;q++){v=tw/2-tw*q/teeth;u=-tl/2+(q%2?-amp:amp)*(.7+.3*jit(q+40));P.push([u,v])}
+   tout.push(poly(P.map(function(z){return[c[0]+z[0]*ca-z[1]*sa,c[1]+z[0]*sa+z[1]*ca]})))});
+  return tout.join('')}
  /* フィルム（35mm：上下の帯に送り穴）・台紙（インスタント写真：下だけ広い白い縁）：形を囲む四角で作る */
  if(t==='film'||t==='mat'){var X0=1e9,Y0=1e9,X1=-1e9,Y1=-1e9;allSubs.forEach(function(sb){sb.forEach(function(q){X0=Math.min(X0,q[0]);Y0=Math.min(Y0,q[1]);X1=Math.max(X1,q[0]);Y1=Math.max(Y1,q[1])})});if(!(X1>X0&&Y1>Y0))return d;
   var rq=function(x0,y0,x1,y1,r){r=Math.max(0,Math.min(r,(x1-x0)/2,(y1-y0)/2));var A=[],C=[[x1-r,y0+r,-90],[x1-r,y1-r,0],[x0+r,y1-r,90],[x0+r,y0+r,180]];C.forEach(function(c){if(r<.05){A.push([c[0],c[1]]);return}for(var q=0;q<=5;q++){var an=(c[2]+q*18)*Math.PI/180;A.push([c[0]+Math.cos(an)*r,c[1]+Math.sin(an)*r])}});return A};
@@ -689,5 +710,5 @@ get shape(){if(this._sh)return this._sh;try{return JSON.parse(this.getAttribute(
 set shape(v){this._sh=v;this.refresh()}
 refresh(){var s=this;this._dirty=1;cancelAnimationFrame(this._raf);this._raf=requestAnimationFrame(function(){s.paint()})}
 paint(){if(!this.isConnected)return;this._dirty=0;this._gen=GEN;var sh=this.shape,w=this.style.width?this.clientWidth:+sh.w,h=this.style.height?this.clientHeight:+sh.h;this._o.style.cssText='width:'+w+'px;height:'+h+'px';var wr=renderShape(this._o,this.decoStyle,sh,w,h);try{r3Apply(wr,this.decoStyle,Math.min(w,h)/2)}catch(e){}this.wrapEl=wr;this.layout=wr.__dt;this.dispatchEvent(new CustomEvent('deco-render'))}})}
-window.DecoText={v:2,setOffline:function(v){v=!!v;if(v===OFFLINE)return;OFFLINE=v;soon()},get offline(){return OFFLINE},famCss:famCss,fbStack:fbStack,fbCat:fbCat,FB:FB,famReady:famReady,version:'9.71',render:render,renderShape:renderShape,fontHref:fontHref,loadFont:loadFont,loadKit:loadKit,fxDef:fxDef,kitFamilies:kitFamilies,patDef:patDef,patThumb:patThumb,PATL:PATL,register:function(n,s){store[n]=s;soon()},styles:store,refreshAll:soon,util:{ringOf:ringOf,fillCov:fillCov,vprof:vprof,lsEff:lsEff,phMat:phMat,phFilter:phFilter,phVig:phVig,lsOn:lsOn,lsPath:lsPath,LSD:LSD,KIN:KIN,kinSet:kinSet,envInv:envInv,envFwd:envFwd,envMargin:envMargin,expandAcross:expandAcross,stAcross:stAcross,colAt:colAt,inkBox:inkBox,gradFit:gradFit,patDef:patDef,patThumb:patThumb,PATL:PATL,PATC:PATC,bezFree:bezFree,boxDs:boxDs,flatPath:flatPath,cornerPath:cornerPath,boxPartSvg:boxPartSvg,warpPt:warpPt,PICTO:PICTO,qrBg:qrBg,qrMat:qrMat,boxParts:boxParts,shapeU:shapeU,shapePath:shapePath,SHD:SHD,dv:dv,isEmo:function(c){try{return new RegExp('\\p{Extended_Pictographic}|\\p{Regional_Indicator}','u').test(c)}catch(e){return false}},hex:hex,shift:shift,col:col,seg:seg,sorted:sorted,mm:mm,inv:inv,ap:ap,Tm:Tm,Rm:Rm,Sm:Sm,chain:chain}};
+window.DecoText={v:2,setOffline:function(v){v=!!v;if(v===OFFLINE)return;OFFLINE=v;soon()},get offline(){return OFFLINE},famCss:famCss,fbStack:fbStack,fbCat:fbCat,FB:FB,famReady:famReady,version:'9.77',render:render,renderShape:renderShape,fontHref:fontHref,loadFont:loadFont,loadKit:loadKit,fxDef:fxDef,kitFamilies:kitFamilies,patDef:patDef,patThumb:patThumb,PATL:PATL,register:function(n,s){store[n]=s;soon()},styles:store,refreshAll:soon,util:{ringOf:ringOf,fillCov:fillCov,vprof:vprof,lsEff:lsEff,phMat:phMat,phFilter:phFilter,phVig:phVig,lsOn:lsOn,lsPath:lsPath,LSD:LSD,KIN:KIN,kinSet:kinSet,envInv:envInv,envFwd:envFwd,envMargin:envMargin,expandAcross:expandAcross,stAcross:stAcross,colAt:colAt,inkBox:inkBox,gradFit:gradFit,patDef:patDef,patThumb:patThumb,PATL:PATL,PATC:PATC,bezFree:bezFree,boxDs:boxDs,flatPath:flatPath,cornerPath:cornerPath,boxPartSvg:boxPartSvg,warpPt:warpPt,PICTO:PICTO,qrBg:qrBg,qrMat:qrMat,boxParts:boxParts,shapeU:shapeU,shapePath:shapePath,SHD:SHD,dv:dv,isEmo:function(c){try{return new RegExp('\\p{Extended_Pictographic}|\\p{Regional_Indicator}','u').test(c)}catch(e){return false}},hex:hex,shift:shift,col:col,seg:seg,sorted:sorted,mm:mm,inv:inv,ap:ap,Tm:Tm,Rm:Rm,Sm:Sm,chain:chain}};
 })();
