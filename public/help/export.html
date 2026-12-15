@@ -59,7 +59,8 @@
 </div>
 <table>
 <tr><th>操作</th><th>内容</th></tr>
-<tr><td>この作品を保存</td><td>今の作品を .decomoji ファイルに保存（<kbd>Ctrl/⌘</kbd> + <kbd>S</kbd>）。あとで「開く」で続きから編集できます</td></tr>
+<tr><td>この作品を保存</td><td>今の作品を .decomoji ファイルに保存（<kbd>Ctrl/⌘</kbd> + <kbd>S</kbd>）。あとで「開く」で続きから編集できます。Chrome・Edge では保存先を選べ、一度保存した作品（または「開く」で開いた作品）は次から同じファイルに上書き保存されます（メニューの表示が <span class="ui">上書き保存</span> に変わります）</td></tr>
+<tr><td>別名で保存…</td><td>Chrome・Edge で、別のファイルとして保存します（<kbd>Ctrl/⌘</kbd> + <kbd>Alt</kbd> + <kbd>S</kbd>）。ほかのブラウザでは、保存するたびに新しいファイルとしてダウンロードされます</td></tr>
 <tr><td>開いている作品をすべて保存</td><td>タブの作品をまとめて .decomojiproj（プロジェクト）に保存（<kbd>Ctrl/⌘</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>）</td></tr>
 <tr><td>作品・プロジェクトを開く</td><td>.decomoji・.decomojiproj を開きます（<kbd>Ctrl/⌘</kbd> + <kbd>O</kbd>）。ファイルを画面にドラッグしても開けます</td></tr>
 <tr><td>SVGから読み込む</td><td>Illustratorなどで作ったSVGを読み込みます（下記）</td></tr>
@@ -75,11 +76,11 @@
 <tr><td>埋め込みコード</td><td>Webページに貼れるコード（JavaScriptで描画）</td></tr>
 <tr><td>静的HTML（JSなし）</td><td>スクリプトが使えない環境向けのHTML</td></tr>
 <tr><td>ライブラリ本体・スタイルJSON</td><td>自分のサイトで deco mojico の文字を使うためのファイル</td></tr>
-<tr><td>SVG（Illustrator用）</td><td>Illustratorで開けるSVG。文字をアウトライン化するか、テキストのまま残すかを選べます</td></tr>
+<tr><td>SVG（Illustrator用）</td><td>Illustratorで開けるSVG。文字をアウトライン化するか、テキストのまま残すかを選べます。貼った画像はファイルの中に埋め込まれます</td></tr>
 </table>
 
 <h2 id="s3">画像コピー</h2>
-<p><span class="ui">画像コピー ▾</span> で、作品を画像としてクリップボードにコピーし、SNSやチャット、ほかのアプリにそのまま貼り付けられます（背景あり・背景なし・選択部分のみ）。右の <span class="ui">2倍</span> などで倍率を選べます。</p>
+<p><span class="ui">画像コピー ▾</span> で、作品を画像としてクリップボードにコピーし、SNSやチャット、ほかのアプリにそのまま貼り付けられます（背景あり・背景なし・選択部分のみ）。メニューの右側の <span class="ui">画像の倍率</span> で倍率を選べます。<br><span class="ui">選択部分のみSVGにコピー</span> は、選んでいるものをSVGのコードとしてコピーします。Illustrator などのアートボードにそのまま貼り付けられます。<span class="ui">選択部分のみSVGにコピー（文字をアウトライン化）</span> は、文字を輪郭（パス）にしてコピーするので、フォントがないPCでも同じ形になります。</p>
 <figure class="mid"><img src="img/menu_copy.png" alt="「画像コピー」メニュー" loading="lazy"><figcaption>「画像コピー」メニュー</figcaption></figure>
 
 <h2 id="s4">印刷</h2>
