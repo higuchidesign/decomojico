@@ -4835,7 +4835,7 @@ async function specBuild(sp){const warn=[],W0=sp.canvas||{};let w=+W0.width||0,h
    let f=specFont(it.font);if(it.font&&!f)warn.push(`${nm}：フォント「${it.font}」はありません。スタイルのフォントのままにしました`);
    if(/[가-힯]/.test(text)){const cf=f||specFont(st.font.family);if(!cf||cf[2]!=='ko'){f=FONTS.find(x=>x[2]==='ko');if(!it.font)warn.push(`${nm}：ハングルが入っているので、フォントを「${f[0]}」にしました`)}}
    if(f){st.font.family=f[0];st.font.weight=specWeight(f,it.weight||st.font.weight)}else if(it.weight){const cf=specFont(st.font.family);if(cf)st.font.weight=specWeight(cf,it.weight)}
-   if(it.vertical)st.font.vert=true;
+   if(it.vertical)st.font.vert=true;if(it.box){const bx=it.box===true?{}:it.box,ol=bx.outline||null;st.box={on:true,r:clamp(bx.radius??1,0,1),ct:['round','notch','bevel','concave'].includes(bx.shape)?bx.shape:'round',px:clamp(+(bx.paddingX??.6),0,3),py:clamp(+(bx.paddingY??.3),0,3),fo:bx.color!=='none',fc:specCol(bx.color,'#e2462c'),so:!!ol,sc:specCol(ol&&ol.color,'#ffffff'),sw:clamp(+(ol&&ol.width)||0,0,40)}}
    const fc=specCol(it.color,null);if(fc){const L=st.layers||[],i2=L.map(x=>x.t||'fill').lastIndexOf('fill');if(i2>=0)L[i2].paint={kind:'solid',c:fc}}
    const lines=text.split('\n'),len=Math.max(...lines.map(l=>[...l].reduce((a,c)=>a+(/[\x00-\x7f]/.test(c)?.6:1),0)),1);
    const size=it.size?clamp(+it.size,6,1200):Math.round(clamp(Math.min(w*.8/len,h*.28/lines.length),14,400));
@@ -5312,6 +5312,7 @@ const TEMPLATES=[
  const SH=(type,x,y,w,h,c,o)=>{const r=tpS(type,x,y,w,h,c,o);if(o&&o.st)Object.assign(r.st,o.st);if(o&&o.grp)r.grp=o.grp;return r};
  const GLOW=(c,r)=>({r:r||10,c,n:2});
  const TX=(st,text,x,y,size,fr,ex)=>{const o=tpT(st,text,x,y,size,fr);if(ex)Object.assign(o,ex);return o};
+ var ZB=globalThis.ZB=(st,b)=>{st.box=Object.assign({on:true,r:1,ct:'round',px:.6,py:.25,fo:true,fc:'#e2462c',so:false,sc:'#ffffff',sw:0},b||{});return st};
  const SAMPLES=[
  /* 1. ネオンのイベントポスター：ワープ・光彩・ギザギザ・玉縁・座布団・自動フィット */
  {id:'s_neon',cat:'サンプル作品',name:'ネオンのイベントポスター',size:'1080×1350',w:1080,h:1350,bg:'#0b0614',bx:{gt:'radial',gs:[{c:'#2a0d4a',p:0},{c:'#0b0614',p:100}]},o:()=>{const g='gneon';return[
@@ -5366,8 +5367,7 @@ const TEMPLATES=[
   SH('burst',540,500,880,880,'#e2462c',{sh:{n:24,inner:.84,ls:{t:'zigzag',per:40,h:60}},st:{fx:{t:'halftone',a:.18,s:1.4},layers:[{t:'stroke',c:'#ffffff',w:8},{t:'fill',paint:{kind:'solid',c:'#e2462c'}}]}}),
   TX(PS('ポップ3D'),'50%',540,470,250),
   TX(WP(PS('ふち太'),'arc',-20),'OFF',540,660,120),
-  SH('ribbon',540,880,760,140,'#1d3557',{sh:{rn:.3}}),
-  TX(ST('#ffffff','Dela Gothic One',400,1.2),'週末限定 WEEKEND SALE',540,870,40),
+  TX(ZB(ST('#ffffff','Dela Gothic One',400,1.2),{r:0.3,ct:'notch',px:1.4,py:0.9,fc:'#1d3557'}),'週末限定 WEEKEND SALE',540,880.0,40),
   TX(ST('#1d3557','M PLUS Rounded 1c',800,1.1),'12/20 SAT – 12/22 MON\n全品対象・店頭とオンラインで',540,995,30,{w:560,al:'center',fit:1}),
   tpP('cart',140,140,110,'#1d3557'),tpP('gift',940,140,110,'#1d3557'),
  ]},
@@ -5448,8 +5448,7 @@ const TEMPLATES=[
  {id:'k_howto',cat:'ポップ＆手書き',name:'かわいいデザインのつくりかた',size:'1080×1080',w:1080,h:1080,bg:'#f6a9bb',o:()=>[
   SH('rect',810,540,540,1080,'#b8bdf0',{sh:{rr:0}}),
   SH('rect',540,540,950,950,null,{sc:'#ffffff',sw:3,sh:{rr:0}}),
-  SH('pill',540,330,540,92,null,{sc:'#ffffff',sw:3}),
-  TX(ST('#ffffff',HM,400,1.2),'はじめてでも かんたん！',540,332,38),
+  TX(ZB(ST('#ffffff',HM,400,1.2),{r:1,ct:'round',px:1.38,py:0.69,fo:false,so:true,sc:'#ffffff',sw:3.0}),'はじめてでも かんたん！',540,330.0,38),
   TX(ST('#ffffff',HM,400,1.1,{layers:[F(sol('#ffffff'),{dx:0,dy:4,blur:8,op:.18,name:'影'}),F(sol('#ffffff'))]}),'かわいいデザイン',540,505,108),
   TX(ST('#ffffff',HM,400,1.1),'の',285,672,58),
   TX(ST('#ffffff',HM,400,1.1),'つくりかた。',590,655,100),
@@ -5473,7 +5472,7 @@ const TEMPLATES=[
   TX(ST('#ffffff',MP,400,1),'→',395,1222,56),
   TX(ST('#9ff7e6',MP,400,1),'7.10',535,1222,92),TX(ST('#9ff7e6',FR,700,1),'MON',682,1252,30),
   TX(ST('#ffffff',ZM2,700,1.2),'デコ百貨店 7F',900,1195,34),
-  SH('pill',900,1258,250,52,null,{sc:'#ffffff',sw:2.5}),TX(ST('#ffffff',ZM2,700,1.2),'10:00 – 19:30',900,1260,26),
+  TX(ZB(ST('#ffffff',ZM2,700,1.2),{r:1,ct:'round',px:1.06,py:0.47,fo:false,so:true,sc:'#ffffff',sw:2.5}),'10:00 – 19:30',900,1258.0,26),
  ]}},
  /* 3. 推しのうちわ文字：大きな字と小さなかなを組み合わせ、パステルのふちでひとかたまりに */
  {id:'k_uchiwa',cat:'ポップ＆手書き',name:'推しのうちわ文字',size:'1080×1080',w:1080,h:1080,bg:'#fff0f4',o:()=>[
@@ -5502,8 +5501,7 @@ const TEMPLATES=[
   TX(ST('#ffffff',HM,400,1.2,L([S('#ff6fa6',16,{join:'round'}),F(sol('#ffffff'))],HM)),'世界で一番',540,415,70),
   TX(ST('#ffffff',MP,400,1,L([F(sol('#e0457f'),{dy:9,name:'影',op:.45}),S('#ff6fa6',22,{join:'round',name:'外ふち'}),S('#ffffff',9,{join:'round',name:'白ふち'}),F(lin(180,[st('#ffffff',1,0),st('#ffe3ef',1,100)]))],MP)),'お姫様',540,625,230),
   SH('heart',870,560,92,84,'#ff6fa6',{rot:14,sc:'#ffffff',sw:6}),SH('heart',930,470,46,42,'#ffffff',{rot:-8}),
-  SH('pill',540,820,560,70,'#ff6fa6'),
-  TX(ST('#ffffff',FR,700,1,{font:{family:FR,weight:700,lh:1,track:180}}),'YOU ARE MY PRINCESS',540,822,30),
+  TX(ZB(ST('#ffffff',FR,700,1,{font:{family:FR,weight:700,lh:1,track:180}}),{r:1,ct:'round',px:1.31,py:0.64,fc:'#ff6fa6'}),'YOU ARE MY PRINCESS',540,820.0,30),
   SH('heart',245,822,34,31,'#ffffff'),SH('heart',835,822,34,31,'#ffffff'),
   SH('sparkle',175,330,70,70,'#ffffff'),SH('sparkle',905,240,56,56,'#ffffff'),SH('sparkle',150,700,44,44,'#ffffff'),
  ]},
@@ -5538,7 +5536,7 @@ const TEMPLATES=[
   PK('icecream',165,175,150,'#ff9ec0',{sc:'#ffffff',sw:10,rot:-14}),PK('cupcake',905,170,150,'#b89bff',{sc:'#ffffff',sw:10,rot:12}),
   PK('donut',150,905,140,'#ffcf6b',{sc:'#ffffff',sw:10,rot:10}),PK('candy',920,915,150,'#7fd8c4',{sc:'#ffffff',sw:10,rot:-12}),PK('cherry',780,830,96,'#ff6f8f',{sc:'#ffffff',sw:8}),
   SH('sparkle',320,250,60,60,'#ffffff'),SH('sparkle',760,250,44,44,'#ffffff'),SH('heart',300,800,58,52,'#ff6fa6',{rot:-12,sc:'#ffffff',sw:5}),
-  SH('pill',540,980,520,70,'#7a3b52'),TX(ST('#ffffff',FR,700,1,{font:{family:FR,weight:700,lh:1,track:120}}),'SAT 2.14  14:00',540,982,32),
+  TX(ZB(ST('#ffffff',FR,700,1,{font:{family:FR,weight:700,lh:1,track:120}}),{r:1,ct:'round',px:1.2,py:0.57,fc:'#7a3b52'}),'SAT 2.14  14:00',540,980.0,32),
  ]},
  /* 2. おたんじょうび：紙吹雪の地・風船・筆記体＋丸文字 */
  {id:'k_bday',cat:'ポップ＆手書き',name:'Happy Birthday（風船）',size:'1080×1080',w:1080,h:1080,bg:'#fff6dd',o:()=>[
@@ -5635,7 +5633,7 @@ const TEMPLATES=[
   TX(ST('#c0392b',RO,400,1.05,L([S('#ffffff',16,{join:'round'}),S('#c0392b',6,{dx:6,dy:6,join:'round',name:'影'}),F(sol('#c0392b'))],RO)),'クリーム',540,610,150),
   TX(ST('#c0392b',RO,400,1.05,L([S('#ffffff',16,{join:'round'}),S('#c0392b',6,{dx:6,dy:6,join:'round',name:'影'}),F(sol('#c0392b'))],RO)),'ソーダ',540,790,170),
   TX(ST('#2e7d6b',PC,400,1.2),'Cream Soda',540,960,70),
-  SH('pill',540,1110,560,92,'#c0392b'),TX(ST('#ffffff',MP,400,1),'1杯 ¥650',540,1112,52),
+  TX(ZB(ST('#ffffff',MP,400,1),{r:1,ct:'round',px:0.89,py:0.36,fc:'#c0392b'}),'1杯 ¥650',540,1110.0,52),
   TX(ST('#6b4226',ZM2,700,1.3),'純喫茶 まるまる　昭和48年から',540,1240,34),
   SH('sparkle',230,300,54,54,'#ffffff'),SH('sparkle',860,360,40,40,'#ffffff'),PK('cherry',880,870,120,'#e2463c',{sc:'#ffffff',sw:8,rot:12}),
  ]},
@@ -5691,7 +5689,7 @@ const TEMPLATES=[
   TX(ST('#ffe14d',DG2,400,1.05,L([S('#1b1b1b',26,{join:'round',name:'ふち'}),S('#ffffff',9,{join:'round',name:'白ふち'}),F(lin(180,[st('#fff27a',1,0),st('#ffc21a',1,100)]))],DG2)),'絶景',270,250,200,{rot:-4}),
   TX(ST('#ffffff',DG2,400,1.05,L([S('#1b1b1b',22,{join:'round'}),F(sol('#ffffff'))],DG2)),'ブルーの海',300,440,118,{rot:-4}),
   SH('burst',1110,140,230,230,'#ff3b6b',{sh:{n:14,inner:.75},sc:'#ffffff',sw:8}),TX(ST('#ffffff',MP,400,1,L([F(sol('#ffffff'))],MP)),'透明度\nMAX!',1110,140,42,{rot:8}),
-  SH('pill',290,610,480,76,'#ff3b6b',{sc:'#ffffff',sw:5}),TX(ST('#ffffff',MP,400,1),'沖縄 vlog #12',290,612,40),
+  TX(ZB(ST('#ffffff',MP,400,1),{r:1,ct:'round',px:0.99,py:0.42,fc:'#ff3b6b',so:true,sc:'#ffffff',sw:5.0}),'沖縄 vlog #12',290,610.0,40),
  ]},
  /* 16. マガジン表紙：写真を全面に・大きな英字の誌名 */
  {id:'p_magazine',cat:'写真コラージュ',name:'マガジンの表紙',size:'1080×1350',w:1080,h:1350,bg:'#9ab',o:()=>[
@@ -5743,7 +5741,7 @@ const TEMPLATES=[
   TX(STK('#7a4fb6',HM,20),'わたしの',540,170,90,{rot:-3}),
   TX(POP('#ffd34d','#7a4fb6',MP,18),'好きな景色',540,300,120,{rot:-3}),
   TX(ST('#7a4fb6',HM,400,1.3),'緑の山と、くねくねの道',540,1050,48),
-  SH('pill',540,1190,520,80,'#7a4fb6'),TX(ST('#ffffff',MP,400,1),'#mojico写真部',540,1192,42),
+  TX(ZB(ST('#ffffff',MP,400,1),{r:1,ct:'round',px:0.99,py:0.43,fc:'#7a4fb6'}),'#mojico写真部',540,1190.0,42),
   SH('sparkle',150,560,60,60,'#ffd34d'),SH('sparkle',940,760,70,70,'#ffffff'),SH('heart',940,200,70,64,'#ff9ed6',{rot:12,sc:'#ffffff',sw:6}),
  ]},
  /* 21〜26. ハングルの作例 */
@@ -5752,7 +5750,7 @@ const TEMPLATES=[
   SH('heart',540,560,900,820,'#ffffff',{sc:'#ff6fa6',sw:12}),
   TX(POP(lin(180,[st('#ff9ec4',1,0),st('#ff4f8b',1,100)]),'#8a2a52','Jua',22),'사랑해',540,520,240,{rot:-4}),
   TX(STK('#ff6fa6','Gaegu',16,700),'오늘도 너를 생각해',540,720,64,{rot:-4}),
-  SH('pill',540,880,420,74,'#ff6fa6'),TX(ST('#ffffff',FR,700,1,{font:{family:FR,weight:700,lh:1,track:200}}),'LOVE YOU',540,882,36),
+  TX(ZB(ST('#ffffff',FR,700,1,{font:{family:FR,weight:700,lh:1,track:200}}),{r:1,ct:'round',px:1.1,py:0.5,fc:'#ff6fa6'}),'LOVE YOU',540,880.0,36),
   SH('heart',160,170,90,82,'#ff6fa6',{rot:-14,sc:'#ffffff',sw:6}),SH('heart',930,190,60,54,'#ffffff',{rot:12}),SH('sparkle',920,900,70,70,'#ffffff'),SH('sparkle',150,900,52,52,'#ff6fa6'),
  ]},
  {id:'ko_bday',cat:'ポップ＆手書き',name:'생일 축하해（ハングル）',size:'1080×1080',w:1080,h:1080,bg:'#e6f4ff',o:()=>[
@@ -5786,7 +5784,7 @@ const TEMPLATES=[
   TX(ST('#8a5a3b','Do Hyeon',400,1.05,L([S('#ffd9a8',16,{join:'round'}),F(sol('#8a5a3b'))],'Do Hyeon')),'달고나 라떼',540,420,150),
   PK('coffee',540,680,300,'#c98a5a',{sc:'#ffffff',sw:12}),
   TX(ST('#8a5a3b','Gaegu',700,1.3),'달콤하고 쌉싸름한\n추억의 맛',540,920,58),
-  SH('pill',540,1110,420,90,'#ff7a59'),TX(ST('#ffffff','Jua',400,1),'₩ 5,500',540,1112,56),
+  TX(ZB(ST('#ffffff','Jua',400,1),{r:1,ct:'round',px:0.77,py:0.28,fc:'#ff7a59'}),'₩ 5,500',540,1110.0,56),
   SH('sparkle',220,560,56,56,'#ffd34d'),SH('sparkle',870,600,44,44,'#ff7a59'),SH('heart',860,330,56,50,'#ff7a59',{rot:12,sc:'#ffffff',sw:5}),
  ]},
  {id:'ko_trip',cat:'写真コラージュ',name:'여름 바다（ハングル・写真）',size:'1080×1350',w:1080,h:1350,bg:'#dff4ff',o:()=>[
@@ -5813,7 +5811,7 @@ const TEMPLATES=[
   PK('hina',540,330,240,'#ff7aa0',{sc:'#ffffff',sw:12}),
   TX(POP(lin(180,[st('#ffd6e2',1,0),st('#ff7aa0',1,100)]),'#8a2f4f',DR,22),'ひなまつり',540,560,150,{rot:-3}),
   TX(ST('#8a2f4f',HM,400,1.2),'すくすく元気にそだってね',540,720,50),
-  SH('pill',540,840,420,72,'#7fc8a9'),TX(ST('#ffffff',MP,400,1),'3月3日',540,842,42),
+  TX(ZB(ST('#ffffff',MP,400,1),{r:1,ct:'round',px:0.85,py:0.33,fc:'#7fc8a9'}),'3月3日',540,840.0,42),
   PK('ume',170,170,120,'#ff9eb8',{sc:'#ffffff',sw:8}),PK('ume',910,900,130,'#ff9eb8',{sc:'#ffffff',sw:8}),PK('sakura2',910,180,100,'#ffc4d6',{sc:'#ffffff',sw:6}),PK('temari',170,900,130,'#ffd34d',{sc:'#ffffff',sw:8}),
  ]},
  {id:'k_tanabata',cat:'ポップ＆手書き',name:'七夕のねがいごと',size:'1080×1350',w:1080,h:1350,bg:'#1f2a5c',o:()=>[
@@ -5850,7 +5848,7 @@ const TEMPLATES=[
   TX(POP(lin(180,[st('#b8f0cf',1,0),st('#43c47c',1,100)]),'#1f5c3a',MP,20),'本日',540,520,190,{rot:-3}),
   TX(POP(lin(180,[st('#b8f0cf',1,0),st('#43c47c',1,100)]),'#1f5c3a',MP,20),'オープン',540,720,150,{rot:-3}),
   TX(ST('#1f5c3a',HM,400,1.3),'ちいさなお花とコーヒーのお店',540,900,44),
-  SH('pill',540,1200,560,90,'#2e8b57'),TX(ST('#ffffff',MP,400,1),'10:00 – 18:00',540,1202,50),
+  TX(ZB(ST('#ffffff',MP,400,1),{r:1,ct:'round',px:0.91,py:0.38,fc:'#2e8b57'}),'10:00 – 18:00',540,1200.0,50),
   PK('coffee',200,1060,140,'#c98a5a',{sc:'#ffffff',sw:8}),PK('tulip',880,1060,150,'#ff7a9a',{sc:'#ffffff',sw:8}),SH('sparkle',170,300,60,60,'#ffd34d'),SH('sparkle',920,340,50,50,'#ff7a59'),
  ]},
  {id:'k_graduation',cat:'ポップ＆手書き',name:'卒業おめでとう',size:'1080×1080',w:1080,h:1080,bg:'#fff0f5',o:()=>[
@@ -5877,7 +5875,7 @@ const TEMPLATES=[
   TX(ST('#ffffff',DG2,400,1,L([S('#1b1b1b',28,{dx:8,dy:10,join:'round',name:'影'}),S('#1b1b1b',28,{join:'round'}),S('#ffd21a',10,{join:'round'}),F(sol('#ffffff'))],DG2)),'特製',540,540,210,{rot:-4}),
   TX(ST('#ffffff',DG2,400,1,L([S('#1b1b1b',24,{join:'round'}),S('#ffd21a',9,{join:'round'}),F(sol('#ffffff'))],DG2)),'みそラーメン',540,740,120,{rot:-4}),
   PK('ramen',540,960,220,'#ffffff',{sc:'#1b1b1b',sw:8}),
-  SH('pill',540,1210,480,96,'#1b1b1b'),TX(ST('#ffe14d',MP,400,1),'¥980（税込）',540,1212,54),
+  TX(ZB(ST('#ffe14d',MP,400,1),{r:1,ct:'round',px:0.9,py:0.36,fc:'#1b1b1b'}),'¥980（税込）',540,1210.0,54),
  ]},
  {id:'k_cafe_menu',cat:'ポップ＆手書き',name:'ゆるかわカフェメニュー',size:'1080×1350',w:1080,h:1350,bg:'#fbf3e6',o:()=>[
   BG(1080,1350,'dotss','#f0dfc4','#fbf3e6',1.8),
@@ -5943,7 +5941,7 @@ const TEMPLATES=[
   SH('rect',540,170,1080,340,null,{st:{layers:[{t:'fill',paint:{kind:'linear',angle:180,stops:[{c:'#ffffff',a:.85,p:0},{c:'#ffffff',a:0,p:100}],span:'whole'}}]}}),
   TX(POP(lin(180,[st('#ffe3ee',1,0),st('#ff7aa8',1,100)]),'#a3345c',MP,22),'お花見',420,170,180,{rot:-5}),
   TX(STK('#a3345c',HM,18),'しよう！',800,260,100,{rot:-5}),
-  SH('pill',540,980,520,80,'#ff7aa8',{sc:'#ffffff',sw:6}),TX(ST('#ffffff',MP,400,1),'4/5（日）11:00〜',540,982,44),
+  TX(ZB(ST('#ffffff',MP,400,1),{r:1,ct:'round',px:0.93,py:0.38,fc:'#ff7aa8',so:true,sc:'#ffffff',sw:6.0}),'4/5（日）11:00〜',540,980.0,44),
   PK('sakura',120,860,120,'#ffb8cf',{sc:'#ffffff',sw:8,rot:-12}),PK('dango',960,860,130,'#ff9ec0',{sc:'#ffffff',sw:8,rot:10}),SH('sparkle',960,120,56,56,'#ffffff'),
  ]},
  ];
@@ -5987,7 +5985,7 @@ const TEMPLATES=[
   TT(STK('#c0392b',PC,8),'Café Mori',112,60,34,{rot:-4}),
   PK('coffee',272,62,62,'#6f4518',{sc:'#ffffff',sw:5,rot:8}),SH('sparkle',230,34,16,16,'#ffb02e'),
   TT(WT('#3b2416',ZM2,900,40,1),'森 さくら',112,108,20),
-  SH('pill',112,132,120,18,'#c0392b'),TT(WT('#ffffff',FR,700,120,1),'BARISTA',112,133,9),
+  TT(ZB(WT('#ffffff',FR,700,120,1),{r:1,ct:'round',px:1.06,py:0.47,fc:'#c0392b'}),'BARISTA',112,132.0,9),
   TT(WT('#5a3d2b',ZM2,600,0,1.5),'東京都世田谷区○○2-4-6\nOPEN 8:00–18:00（水曜定休）\n@cafe_mori',230,160,8,{w:150,al:'left'})]},
  {id:'card5',cat:'名刺',name:'名刺（ミニマル英字）',size:'91×55mm',w:344,h:208,bg:'#f2f2ef',o:()=>[
   SH('ellipse',290,150,190,190,'#e2462c'),SH('ellipse',250,190,90,90,'#1a1a1a'),
@@ -6006,7 +6004,7 @@ const TEMPLATES=[
   SH('ellipse',1180,620,120,120,'#e2462c'),TT(WT('#ffffff',FR,700,100,1),'2027',1180,620,28)]},
  {id:'seminar',cat:'ビジネス',name:'セミナー告知',size:'A4縦',w:794,h:1123,bg:'#ffffff',o:()=>[
   SH('rect',397,250,794,500,'#000000',{g:['#1f3a5f','#3a6ea5',135]}),SH('rect',397,250,794,500,null,PAT('grid','#2c5288','none',1.4)),
-  SH('pill',397,90,240,46,'#ffd23f'),TT(WT('#1f3a5f',FR,700,200,1),'FREE SEMINAR',397,91,20),
+  TT(ZB(WT('#1f3a5f',FR,700,200,1),{r:1,ct:'round',px:1.29,py:0.62,fc:'#ffd23f'}),'FREE SEMINAR',397,90.0,20),
   TT(OUT('#ffffff','#0f2340',ZM2,10,900),'はじめての\n生成AI活用講座',397,250,64),
   TT(WT('#cfe0f5',ZM2,700,20,1),'明日から使える、業務効率化のコツ',397,410,22),
   PK('bulb',110,420,90,'#ffd23f',{sc:'#ffffff',sw:6,rot:-10}),PK('star',690,430,70,'#ffd23f',{sc:'#ffffff',sw:6}),
@@ -6037,7 +6035,7 @@ const TEMPLATES=[
   CARD(397,740,680,260,'#ffffff',{sc:'#3a2a20',sw:3}),
   TT(WT('#3a2a20',ZM2,700,0,1.9),'職種　　ホールスタッフ・キッチンスタッフ\n時給　　1,200円〜（研修期間あり）\n時間　　10:00〜22:00の間で週2日〜\n待遇　　交通費支給・まかない付き',397,740,21,{w:580,al:'left'}),
   TT(WT('#5a4a3a',ZM2,500,0,1.8),'明るく元気な仲間と一緒に働きませんか？学生さん・主婦（夫）の方も活躍中です。シフトは相談に応じますので、お気軽にお問い合わせください。',397,935,16,{w:640,al:'left'}),
-  SH('pill',397,1050,600,64,'#3a2a20'),TT(WT('#ffffff',ZM2,800,0,1),'お問い合わせ　0120-000-000（担当：佐藤）',397,1051,20)]},
+  TT(ZB(WT('#ffffff',ZM2,800,0,1),{r:1,ct:'round',px:1.4,py:0.9,fc:'#3a2a20'}),'お問い合わせ　0120-000-000（担当：佐藤）',397,1050.0,20)]},
  {id:'award',cat:'ビジネス',name:'賞状',size:'A4横',w:1123,h:794,bg:'#fffdf5',o:()=>[
   SH('rect',561,397,1063,734,null,{sc:'#b8923a',sw:3,sh:{rr:.01,ls:{t:'lace',per:40,h:40,a:40}}}),
   SH('rect',561,397,990,660,null,{sc:'#d9c08a',sw:1.5,sh:{rr:0}}),
@@ -6077,8 +6075,7 @@ const TEMPLATES=[
  /* ---- お店・掲示 ---- */
  {id:'notice',cat:'お店・掲示',name:'お知らせ（掲示）',size:'A4縦',w:794,h:1123,bg:'#fbfaf7',o:()=>[
   BG(794,1123,'grid','#ece7dc','#fbfaf7',1.4),
-  SH('rect',397,150,640,140,'#2f4f3a',{sh:{rr:.15}}),
-  TT(ST('#ffffff',ZM2,900,1,{font:{family:ZM2,weight:900,lh:1,track:400}}),'お知らせ',397,152,64),
+  TT(ZB(ST('#ffffff',ZM2,900,1,{font:{family:ZM2,weight:900,lh:1,track:400}}),{r:0.3,ct:'round',px:1.2,py:0.57,fc:'#2f4f3a'}),'お知らせ',397,150.0,64),
   PK('bell',110,150,70,'#ffd23f',{sc:'#ffffff',sw:5,rot:-12}),
   TT(WT('#333333',ZM2,600,0,2),'平素より格別のご愛顧を賜り、誠にありがとうございます。誠に勝手ながら、下記の期間を店内改装のため休業とさせていただきます。お客様にはご不便をおかけいたしますが、何卒ご理解賜りますようお願い申し上げます。',397,400,21,{w:620,al:'left'}),
   CARD(397,640,620,170,'#ffffff',{sc:'#2f4f3a',sw:3}),
@@ -6090,7 +6087,7 @@ const TEMPLATES=[
  {id:'hours',cat:'お店・掲示',name:'営業時間のご案内',size:'横長',w:900,h:600,bg:'#2f4f3a',o:()=>[
   BG(900,600,'check','#365a43','#2f4f3a',1.6),
   SH('rect',450,300,820,520,null,{sc:'#d9c08a',sw:2,sh:{rr:.04}}),
-  SH('ribbon',450,110,420,80,'#d9c08a',{sh:{}}),TT(WT('#2f4f3a',FR,700,400,1),'OPEN',450,108,34),
+  TT(ZB(WT('#2f4f3a',FR,700,400,1),{r:0.3,ct:'notch',px:1.33,py:0.65,fc:'#d9c08a'}),'OPEN',450,110.0,34),
   TT(OUT('#ffffff','#1e3326',ZM2,8,900),'営業時間のご案内',450,200,44),
   TT(WT('#f4efe4',ZM2,700,0,1.9),'平日　　11:00 〜 20:00\n土日祝　10:00 〜 19:00\n定休日　毎週水曜日',450,340,30,{w:460,al:'left'}),
   PK('coffee',130,420,90,'#d9c08a',{rot:-8}),PK('cake',780,420,90,'#d9c08a',{rot:8}),
@@ -6100,10 +6097,10 @@ const TEMPLATES=[
   CARD(397,561,700,1030,'#fffaf3'),
   PH('マスキングテープ',397,200,520,260,-2,PCF),
   TT(STK('#6b4a35',PC,14),'Café Menu',397,390,72,{rot:-4}),
-  SH('pill',230,480,180,44,'#6b4a35'),TT(WT('#ffffff',FR,700,200,1),'DRINK',230,481,20),
+  TT(ZB(WT('#ffffff',FR,700,200,1),{r:1,ct:'round',px:1.21,py:0.57,fc:'#6b4a35'}),'DRINK',230,480.0,20),
   TT(WT('#3b2416',ZM2,700,0,2.1),'ブレンドコーヒー\nカフェラテ\nほうじ茶ラテ\n自家製レモネード',300,600,22,{w:360,al:'left'}),
   TT(WT('#3b2416',FR,600,0,2.1),'¥480\n¥550\n¥580\n¥600',600,600,22,{w:140,al:'right'}),
-  SH('pill',230,750,180,44,'#c0392b'),TT(WT('#ffffff',FR,700,200,1),'SWEETS',230,751,20),
+  TT(ZB(WT('#ffffff',FR,700,200,1),{r:1,ct:'round',px:1.21,py:0.57,fc:'#c0392b'}),'SWEETS',230,750.0,20),
   TT(WT('#3b2416',ZM2,700,0,2.1),'ベイクドチーズケーキ\n季節のタルト\nバスクチーズケーキ',300,860,22,{w:360,al:'left'}),
   TT(WT('#3b2416',FR,600,0,2.1),'¥520\n¥600\n¥580',600,860,22,{w:140,al:'right'}),
   PK('coffee',640,480,80,'#6f4518',{sc:'#ffffff',sw:6,rot:10}),PK('cupcake',650,1010,80,'#ff9ec0',{sc:'#ffffff',sw:6,rot:-8}),
@@ -6114,7 +6111,7 @@ const TEMPLATES=[
   TT(STK('#ffe14d',LG,20),'SUMMER',540,250,110,{rot:-5}),
   TT(POP('#ffffff','#7a1a10',DG2,18),'SALE',540,440,230,{rot:-5}),
   TT(SHD('#ffe14d','#7a1a10',DG2,8),'最大50%OFF',540,640,110,{rot:-5}),
-  SH('pill',540,880,640,90,'#1a1a1a'),TT(WT('#ffffff',ZM2,900,0,1),'7/20（土）〜 7/31（水）',540,882,46),
+  TT(ZB(WT('#ffffff',ZM2,900,0,1),{r:1,ct:'round',px:1.03,py:0.45,fc:'#1a1a1a'}),'7/20（土）〜 7/31（水）',540,880.0,46),
   PK('bag',150,880,130,'#ff6b35',{sc:'#ffffff',sw:8,rot:-12}),PK('gift',930,880,130,'#7ec8ff',{sc:'#ffffff',sw:8,rot:12}),
   SH('sparkle',140,170,70,70,'#ffffff'),SH('star',950,180,90,90,'#ffffff',{rot:12})]},
  {id:'coupon',cat:'お店・掲示',name:'クーポン券',size:'横長',w:640,h:300,bg:'#fff6d8',o:()=>[
@@ -6133,12 +6130,12 @@ const TEMPLATES=[
   TT(STK('#3a2a20',MP,10),'イチオシ！',300,235,44,{rot:-6}),
   PK('strawberry',300,450,220,'#ff5c7a',{sc:'#ffffff',sw:10}),
   TT(STK('#e2462c',DG2,12),'あまおう大福',300,620,56),
-  SH('pill',300,720,300,64,'#e2462c'),TT(WT('#ffffff',FR,700,0,1),'¥380',300,722,40),
+  TT(ZB(WT('#ffffff',FR,700,0,1),{r:1,ct:'round',px:0.76,py:0.28,fc:'#e2462c'}),'¥380',300,720.0,40),
   SH('sparkle',120,420,40,40,'#ffb02e'),SH('sparkle',490,520,30,30,'#ffb02e')]},
  {id:'closed',cat:'お店・掲示',name:'臨時休業のお知らせ',size:'A4横',w:1123,h:794,bg:'#ffffff',o:()=>[
   BG(1123,794,'stripe','#fff0e0','#ffffff',1.6,45),
   CARD(561,397,1000,660,'#ffffff',{sc:'#3a2a20',sw:3}),
-  SH('ribbon',561,150,560,100,'#e2462c',{sh:{}}),TT(WT('#ffffff',ZM2,900,300,1),'臨時休業',561,146,54),
+  TT(ZB(WT('#ffffff',ZM2,900,300,1),{r:0.3,ct:'notch',px:0.95,py:0.4,fc:'#e2462c'}),'臨時休業',561,150.0,54),
   TT(WT('#1a1a1a',ZM2,900,0,1.5),'4月12日（月）は店内設備点検のため\nお休みさせていただきます',561,340,38),
   TT(WT('#555555',ZM2,600,0,1.8),'ご不便をおかけしますが、何卒ご了承ください。\n4月13日（火）より通常営業いたします。',561,500,24),
   PK('calendar',190,600,110,'#e2462c',{sc:'#ffffff',sw:6,rot:-10}),
@@ -6150,13 +6147,13 @@ const TEMPLATES=[
   TT(STK('#ffd23f',LG,18),'GRAND OPEN',540,220,100,{rot:-4}),
   TT(POP(lin(180,[st('#ffffff',1,0),st('#ffe48a',1,100)]),'#e2462c',DG2,20),'4.1',540,480,260,{rot:-4}),
   TT(STK('#e2462c',DG2,18),'OPEN',540,680,140,{rot:-4}),
-  SH('ribbon',540,880,760,100,'#e2462c',{sh:{}}),TT(WT('#ffffff',ZM2,900,0,1),'オープン記念　先着100名様にプレゼント',540,876,34),
+  TT(ZB(WT('#ffffff',ZM2,900,0,1),{r:.15,ct:'notch',px:1.1,py:.75}),'オープン記念　先着100名様にプレゼント',540,880,34),
   PK('balloon',150,330,170,'#ff7aa8',{sc:'#ffffff',sw:8,rot:-10}),PK('balloon',930,330,170,'#7ec8ff',{sc:'#ffffff',sw:8,rot:10}),PK('gift',150,700,120,'#ffd23f',{sc:'#ffffff',sw:8,rot:-8}),
   SH('sparkle',900,620,70,70,'#ffd23f'),SH('star',190,150,60,60,'#ffd23f')]},
  {id:'lunch',cat:'お店・掲示',name:'ランチメニュー',size:'A4縦',w:794,h:1123,bg:'#fbf6ec',o:()=>[
   BG(794,1123,'check','#f1e6cf','#fbf6ec',1.4),
   TT(STK('#e2462c',PC,14),'Lunch',397,120,110,{rot:-4}),
-  SH('pill',397,220,280,46,'#3a2a20'),TT(WT('#ffffff',FR,700,100,1),'11:00 – 14:30',397,221,22),
+  TT(ZB(WT('#ffffff',FR,700,100,1),{r:1,ct:'round',px:1.13,py:0.52,fc:'#3a2a20'}),'11:00 – 14:30',397,220.0,22),
   ...[['日替わり定食','¥980','ramen',PTS],['季節のパスタ','¥1,100','tree',PPA],['とろとろオムライス','¥1,050','cake',POM]].flatMap(([n,p,pk,ph],i)=>[
    CARD(397,400+i*230,680,200,'#ffffff'),PHB(170,400+i*230,200,170,.1,0,0,ph),
    TT(WT('#3a2a20',ZM2,900,0,1.2),n,470,370+i*230,32,{w:360,al:'left'}),
@@ -6181,11 +6178,11 @@ const TEMPLATES=[
   PK('sakura',160,260,110,'#ffb8cf',{sc:'#ffffff',sw:6,rot:-10}),PK('sakura',920,700,100,'#ffb8cf',{sc:'#ffffff',sw:6,rot:12}),SH('sparkle',900,240,60,60,'#ffd34d')]},
  {id:'story',cat:'SNS・Web',name:'ストーリーズ',size:'1080×1920',w:1080,h:1920,bg:'#0f1b2d',o:()=>[
   SH('rect',540,960,1080,1920,'#000000',{g:['#1a1040','#0f1b2d',180]}),SH('rect',540,960,1080,1920,null,PAT('star','#2b3a6a','none',2.4)),
-  SH('pill',540,420,420,90,'#ff3b5c'),TT(WT('#ffffff',FR,700,300,1),'● LIVE EVENT',540,422,40),
+  TT(ZB(WT('#ffffff',FR,700,300,1),{r:1,ct:'round',px:1.25,py:0.6,fc:'#ff3b5c'}),'● LIVE EVENT',540,420.0,40),
   TT(ST('#ffffff',DG2,400,1.05,L([S('#8fb3ff',18,{join:'round',glow:{r:30,c:'#8fb3ff',n:1}}),F(sol('#ffffff'))],DG2)),'今夜\n21:00',540,780,200),
   TT(WT('#dfe7ff',ZM2,800,0,1.6),'インスタライブで\n新商品をご紹介します',540,1180,52),
   PK('mic',220,1400,150,'#8fb3ff',{sc:'#ffffff',sw:6,rot:-10}),PK('gift',860,1400,150,'#ffd23f',{sc:'#ffffff',sw:6,rot:10}),
-  SH('pill',540,1620,560,120,'#ffffff'),TT(WT('#0f1b2d',ZM2,900,0,1),'リマインダー設定',540,1622,44),
+  TT(ZB(WT('#0f1b2d',ZM2,900,0,1),{r:1,ct:'round',px:1.4,py:0.84,fc:'#ffffff'}),'リマインダー設定',540,1620.0,44),
   SH('sparkle',880,300,80,80,'#ffd23f'),SH('sparkle',200,1000,60,60,'#8fb3ff')]},
  {id:'yt',cat:'SNS・Web',name:'YouTubeサムネイル',size:'1280×720',w:1280,h:720,bg:'#ffd23f',o:()=>[
   BG(1280,720,'zigzag','#ffc61a','#ffd23f',2),
@@ -6198,7 +6195,7 @@ const TEMPLATES=[
  {id:'ogp',cat:'SNS・Web',name:'Webバナー（OGP）',size:'1200×630',w:1200,h:630,bg:'#e6f1fb',o:()=>[
   BG(1200,630,'grid','#d2e4f6','#e6f1fb',1.6),
   PH('ピン留め',900,320,440,360,4,PPK),
-  SH('pill',190,120,190,56,'#3a6ea5'),TT(WT('#ffffff',FR,700,300,1),'BLOG',190,121,26),
+  TT(ZB(WT('#ffffff',FR,700,300,1),{r:1,ct:'round',px:1.18,py:0.55,fc:'#3a6ea5'}),'BLOG',190,120.0,26),
   TT(WT('#1a2a40',ZM2,900,0,1.35),'チームの生産性を上げる\n5つの習慣',360,300,52,{w:620,al:'left'}),
   SH('rect',110,400,140,6,'#ffd23f',{sh:{rr:1}}),
   TT(WT('#3a6ea5',FR,600,0,1),'sample-company.jp',230,520,24,{w:300,al:'left'}),
@@ -6213,7 +6210,7 @@ const TEMPLATES=[
   TT(WT('#8a7a64',KM,500,300,1),'今日のことば',540,810,26),PK('clover',800,800,50,'#7aa36a')]},
  {id:'matome',cat:'SNS・Web',name:'保存版まとめ（縦長）',size:'1080×1350',w:1080,h:1350,bg:'#fff8e7',o:()=>[
   BG(1080,1350,'dots','#ffeab8','#fff8e7',1.8),
-  SH('ribbon',540,120,560,110,'#e2462c',{sh:{}}),TT(WT('#ffffff',ZM2,900,300,1),'保存版',540,116,56),
+  TT(ZB(WT('#ffffff',ZM2,900,300,1),{r:0.3,ct:'notch',px:1.04,py:0.46,fc:'#e2462c'}),'保存版',540,120.0,56),
   TT(POP('#ffd23f','#3a2a20',MP,14),'朝がラクになる',540,280,84,{rot:-2}),
   TT(STK('#3a2a20',MP,12),'5つの習慣',540,390,74,{rot:-2}),
   ...[['前の晩に服を決める','gift'],['カーテンを開けて光を浴びる','bulb'],['コップ1杯の水を飲む','juice'],['5分だけストレッチ','star'],['今日の予定を3つだけ書く','calendar']].flatMap(([t,pk],i)=>[
@@ -6228,7 +6225,7 @@ const TEMPLATES=[
   PK('headphones',930,110,70,'#7aa2ff',{rot:10}),PK('camera',150,400,60,'#ff9ec0',{rot:-10}),SH('sparkle',950,400,40,40,'#ffd23f')]},
  {id:'live',cat:'SNS・Web',name:'配信告知サムネイル',size:'1280×720',w:1280,h:720,bg:'#140a24',o:()=>[
   SH('rect',640,360,1280,720,'#000000',{g:['#2a0f4a','#140a24',135]}),SH('rect',640,360,1280,720,null,PAT('sparkle','#3a1f66','none',2)),
-  SH('pill',200,110,240,70,'#ff3b5c'),TT(WT('#ffffff',FR,700,200,1),'● LIVE',200,112,36),
+  TT(ZB(WT('#ffffff',FR,700,200,1),{r:1,ct:'round',px:1.02,py:0.45,fc:'#ff3b5c'}),'● LIVE',200,110.0,36),
   TT(ST('#ffffff',RA,400,1,L([S('#ff5ce1',14,{join:'round',glow:{r:28,c:'#ff5ce1',n:1}}),F(sol('#ffffff'))],RA)),'雑談配信',520,330,160),
   TT(WT('#ffe6fb',ZM2,800,0,1.4),'毎週金曜 21:00〜　みんなの質問に答えます！',520,530,34),
   PK('mic',1080,380,240,'#ff5ce1',{sc:'#ffffff',sw:8,rot:10}),
@@ -6266,11 +6263,11 @@ const TEMPLATES=[
   TT(POP('#ff8a2a','#1a0e2a',LG,20),'HALLOWEEN',540,420,150,{rot:-4}),
   TT(STK('#a35cff',MP,16),'ハロウィンパーティー',540,580,70,{rot:-4}),
   PK('pumpkin',200,800,220,'#ff8a2a',{sc:'#ffffff',sw:10,rot:-8}),PK('ghost',880,780,200,'#ffffff',{sc:'#a35cff',sw:8,rot:10}),PK('candy',540,820,120,'#ff70a6',{sc:'#ffffff',sw:8}),
-  SH('pill',540,980,600,80,'#ff8a2a'),TT(WT('#1a0e2a',ZM2,900,0,1),'10/31（金）18:00〜　仮装大歓迎',540,982,34)]},
+  TT(ZB(WT('#1a0e2a',ZM2,900,0,1),{r:1,ct:'round',px:1.33,py:0.65,fc:'#ff8a2a'}),'10/31（金）18:00〜　仮装大歓迎',540,980.0,34)]},
  {id:'workshop',cat:'イベント',name:'ワークショップ',size:'A4横',w:1123,h:794,bg:'#fffaf0',o:()=>[
   BG(1123,794,'dots','#ffe9c8','#fffaf0',1.6),
   PH('筆の額',830,400,480,560,3,PFG),
-  SH('pill',230,120,260,56,'#2a9d8f'),TT(WT('#ffffff',FR,700,300,1),'WORKSHOP',230,121,26),
+  TT(ZB(WT('#ffffff',FR,700,300,1),{r:1,ct:'round',px:1.18,py:0.55,fc:'#2a9d8f'}),'WORKSHOP',230,120.0,26),
   TT(POP('#ffd23f','#3a2a20',MP,12),'親子で楽しむ',330,260,62,{rot:-3}),
   TT(STK('#2a9d8f',MP,14),'水彩画教室',330,370,80,{rot:-3}),
   CARD(330,580,520,260,'#ffffff',{sc:'#2a9d8f',sw:3}),
@@ -6305,7 +6302,7 @@ const TEMPLATES=[
   SH('rect',189,90,378,180,'#eaf6fb',{sh:{rr:0}}),SH('wave',189,180,378,50,'#eaf6fb',{sh:{n:3,amp:.35}}),
   TT(ST('#1e6fb8',KM,700,1.3,{font:{family:KM,weight:700,lh:1.3,track:200}}),'暑中お見舞い\n申し上げます',189,95,26),
   PK('furin',330,230,50,'#7ec8ff',{rot:8}),PK('suika',60,500,56,'#ff6f6f',{sc:'#ffffff',sw:3,rot:-10}),PK('kakigori',320,500,56,'#ff9ec0',{sc:'#ffffff',sw:3,rot:10}),
-  SH('pill',189,530,150,26,'#ffffff',{op:.9}),TT(WT('#1e6fb8',KM,700,100,1),'令和九年　盛夏',189,530,12)]},
+  TT(ZB(WT('#1e6fb8',KM,700,100,1),{r:1,ct:'round',px:1.19,py:0.56,fc:'#ffffff'}),'令和九年　盛夏',189,530.0,12)]},
  {id:'moving',cat:'はがき・カード',name:'引っ越しのお知らせ',size:'はがき',w:378,h:559,bg:'#ffffff',o:()=>[
   BG(378,559,'grid','#eef2f7','#ffffff',.7),
   PH('マスキングテープ',189,140,260,180,-3,PRB),
@@ -6323,7 +6320,7 @@ const TEMPLATES=[
   PHB(250,400,380,260,.06,0,0,PPK),
   TT(STK('#2a9d8f',MP,8),'運動会、\nよくがんばりました！',590,330,28),
   TT(WT('#333333',ZM2,600,0,1.9),'先日の運動会では、たくさんの応援をありがとうございました。リレーでは最後まであきらめずに走りぬき、クラスの心がひとつになった一日でした。',590,460,15,{w:300,al:'left'}),
-  SH('ribbon',397,640,360,70,'#2a9d8f',{sh:{}}),TT(WT('#ffffff',ZM2,900,100,1),'今月の予定',397,637,26),
+  TT(ZB(WT('#ffffff',ZM2,900,100,1),{r:0.3,ct:'notch',px:1.4,py:0.82,fc:'#2a9d8f'}),'今月の予定',397,640.0,26),
   CARD(397,800,660,220,'#ffffff',{sc:'#2a9d8f',sw:2}),
   TT(WT('#333333',ZM2,700,0,2),'6/10（火）　プール開き\n6/18（水）　社会科見学\n6/27（金）　授業参観・懇談会',397,800,22,{w:560,al:'left'}),
   PK('medal',120,1010,90,'#ffd23f',{sc:'#ffffff',sw:5,rot:-10}),PK('star',680,1010,70,'#ff8a2a',{sc:'#ffffff',sw:5}),PK('fish',400,1020,70,'#7ec8ff',{sc:'#ffffff',sw:4})]},
@@ -6339,15 +6336,15 @@ const TEMPLATES=[
   SH('pill',300,120,570,210,'#ffffff',{sc:'#ff9ec0',sw:6}),
   PK('bear',90,120,110,'#c98a4b',{sc:'#ffffff',sw:5}),
   TT(STK('#ff6f91',MP,8),'やまだ はなこ',340,100,48),
-  SH('pill',340,175,200,40,'#ffd23f'),TT(WT('#7a4a00',ZM2,800,0,1),'ひまわり組',340,176,20),
+  TT(ZB(WT('#7a4a00',ZM2,800,0,1),{r:1,ct:'round',px:1.06,py:0.47,fc:'#ffd23f'}),'ひまわり組',340,175.0,20),
   SH('sparkle',530,60,24,24,'#ffd23f'),SH('heart',540,185,24,22,'#ff9ec0')]},
  {id:'recipe',cat:'暮らし・学校',name:'レシピカード',size:'はがき横',w:559,h:378,bg:'#fffaf2',o:()=>[
   BG(559,378,'gingham','#ffe2c4','#fffaf2',.8),
   CARD(280,189,520,340,'#ffffff'),
   TT(STK('#e2462c',MP,6),'かんたん！ふわとろ親子丼',280,55,22),
-  SH('pill',110,100,110,26,'#ffb02e'),TT(WT('#ffffff',ZM2,800,0,1),'材料（2人分）',110,101,11),
+  TT(ZB(WT('#ffffff',ZM2,800,0,1),{r:1,ct:'round',px:1.34,py:0.66,fc:'#ffb02e'}),'材料（2人分）',110,100.0,11),
   TT(WT('#3a2a20',ZM2,600,0,1.65),'鶏もも肉　200g\n玉ねぎ　1/2個\n卵　3個\nめんつゆ　大さじ3\nごはん　2杯',120,200,11,{w:170,al:'left'}),
-  SH('pill',360,100,90,26,'#e2462c'),TT(WT('#ffffff',ZM2,800,0,1),'作り方',360,101,11),
+  TT(ZB(WT('#ffffff',ZM2,800,0,1),{r:1,ct:'round',px:1.34,py:0.66,fc:'#e2462c'}),'作り方',360,100.0,11),
   TT(WT('#3a2a20',ZM2,600,0,1.65),'① 鶏肉と玉ねぎを切る\n② めんつゆと水で煮る\n③ 溶き卵を2回に分けて入れる\n④ 半熟でごはんにのせる',390,190,10.5,{w:240,al:'left'}),
   PK('ramen',480,310,50,'#ffb02e',{sc:'#ffffff',sw:3,rot:10})]},
  /* ---- 写真入りのフライヤー（新規） ---- */
@@ -6355,20 +6352,20 @@ const TEMPLATES=[
   BG(794,1123,'check','#efe2cf','#f7efe4',1.4),
   PHB(397,330,794,660,0,0,0,PCF),
   SH('wave',397,650,794,90,'#f7efe4',{sh:{n:3,amp:.3}}),
-  SH('pill',397,80,300,56,'#ffffff'),TT(WT('#6b4a35',FR,700,300,1),'NEW OPEN',397,81,26),
+  TT(ZB(WT('#6b4a35',FR,700,300,1),{r:1,ct:'round',px:1.18,py:0.55,fc:'#ffffff'}),'NEW OPEN',397,80.0,26),
   TT(STK('#6b4a35',PC,16),'Café mojico',397,560,100,{rot:-4}),
   TT(WT('#6b4a35',HM,400,0,1),'街角の小さなカフェ',397,700,30),
   PH('ピン留め',170,860,240,200,-6,PLT),PH('ピン留め',624,860,240,200,5,PCA),
   CARD(397,850,280,220,'#ffffff',{sc:'#c0392b',sw:3}),
   TT(WT('#3b2416',ZM2,700,0,1.9),'コーヒー ¥480\nレモネード ¥550\n季節のタルト ¥600',397,850,17),
-  SH('ribbon',397,1040,620,80,'#c0392b',{sh:{}}),TT(WT('#ffffff',ZM2,800,0,1),'OPEN 9:00–18:00 ／ 火曜定休',397,1036,22),
+  TT(ZB(WT('#ffffff',ZM2,800,0,1),{r:0.3,ct:'notch',px:1.4,py:0.9,fc:'#c0392b'}),'OPEN 9:00–18:00 ／ 火曜定休',397,1040.0,22),
   PK('coffee',110,700,80,'#6f4518',{sc:'#ffffff',sw:6,rot:-10}),PK('cupcake',690,700,80,'#ff9ec0',{sc:'#ffffff',sw:6,rot:10}),SH('sparkle',650,560,40,40,'#ffb02e')]},
  {id:'p_flower_market',cat:'写真コラージュ',name:'花の市（マルシェ）',size:'1080×1350',w:1080,h:1350,bg:'#fff4f7',o:()=>[
   BG(1080,1350,'flower','#ffdde8','#fff4f7',2),
   PH('絵画の額縁',540,600,800,620,0,PFG),
   TT(POP(lin(180,[st('#fff0f5',1,0),st('#ff7aa8',1,100)]),'#8a2f55',MP,18),'花のマルシェ',540,130,104,{rot:-3}),
   TT(STK('#5a8f6a',PC,14),'Flower Market',540,980,80,{rot:-3}),
-  SH('pill',540,1110,640,90,'#8a2f55'),TT(WT('#ffffff',ZM2,900,0,1),'5/18（日）10:00〜16:00',540,1112,44),
+  TT(ZB(WT('#ffffff',ZM2,900,0,1),{r:1,ct:'round',px:1.1,py:0.5,fc:'#8a2f55'}),'5/18（日）10:00〜16:00',540,1110.0,44),
   TT(WT('#8a2f55',ZM2,700,0,1.5),'港の広場　入場無料・雨天決行',540,1220,32),
   PK('tulip',140,1000,130,'#ff7aa8',{sc:'#ffffff',sw:8,rot:-10}),PK('rose',940,1000,130,'#ff9ec0',{sc:'#ffffff',sw:8,rot:10}),PK('butterfly',920,260,100,'#a991ff',{sc:'#ffffff',sw:6,rot:12}),SH('sparkle',160,280,60,60,'#ffd34d')]},
  {id:'p_harbor_event',cat:'写真コラージュ',name:'港の朝市',size:'1080×1080',w:1080,h:1080,bg:'#e4f3fb',o:()=>[
@@ -6377,7 +6374,7 @@ const TEMPLATES=[
   TT(STK('#1e6fb8',FR,16,700),'MORNING MARKET',540,110,56),
   TT(OUT('#ffffff','#1e6fb8',DG2,18),'港の朝市',540,250,150,{rot:-3}),
   SH('burst',890,520,230,230,'#ffd23f',{sh:{n:16,inner:.8},sc:'#ffffff',sw:8}),TT(WT('#1e6fb8',ZM2,900,0,1.1),'とれたて\n直送！',890,520,38,{rot:10}),
-  SH('pill',540,920,640,90,'#ffffff'),TT(WT('#1e6fb8',ZM2,900,0,1),'毎週日曜 6:00〜9:00',540,922,44),
+  TT(ZB(WT('#1e6fb8',ZM2,900,0,1),{r:1,ct:'round',px:1.1,py:0.5,fc:'#ffffff'}),'毎週日曜 6:00〜9:00',540,920.0,44),
   TT(WT('#ffffff',ZM2,700,0,1),'サンプル漁港 第2埠頭',540,1010,30),
   PK('fish',150,520,130,'#7ec8ff',{sc:'#ffffff',sw:8,rot:-12}),PK('ship',170,800,120,'#ffffff',{sc:'#1e6fb8',sw:5}),SH('sun',950,140,140,140,'#ffd23f',{sc:'#ffffff',sw:5})]},
  {id:'p_travel_plan',cat:'写真コラージュ',name:'旅のしおり（表紙）',size:'A4縦',w:794,h:1123,bg:'#fdf8ee',o:()=>[
@@ -6408,13 +6405,13 @@ const TEMPLATES=[
   SH('rect',540,540,1080,1080,null,{st:{layers:[{t:'fill',paint:{kind:'linear',angle:180,stops:[{c:'#0b2a52',a:.6,p:0},{c:'#0b2a52',a:0,p:38},{c:'#0b2a52',a:0,p:70},{c:'#ffffff',a:.0,p:100}],span:'whole'}}]}}),
   TT(SHD('#ffffff','#b3202a',PC,6,400),'Merry Christmas',540,150,96,{rot:-4}),
   TT(WT('#ffffff',ZM2,800,300,1),'CHRISTMAS PARTY 2026',540,270,30),
-  SH('pill',540,980,620,96,'#b3202a',{sc:'#ffffff',sw:6}),TT(WT('#ffffff',ZM2,900,0,1),'12.24 THU  18:00〜',540,982,44),
+  TT(ZB(WT('#ffffff',ZM2,900,0,1),{r:1,ct:'round',px:1.2,py:0.57,fc:'#b3202a',so:true,sc:'#ffffff',sw:6.0}),'12.24 THU  18:00〜',540,980.0,44),
   PK('snowman',120,860,130,'#ffffff',{sc:'#123a6b',sw:5,rot:-8}),PK('bell',960,860,100,'#ffd23f',{sc:'#ffffff',sw:5,rot:10})]},
  {id:'p_halloween_night',cat:'写真コラージュ',name:'ハロウィン（写真）',size:'1080×1080',w:1080,h:1080,bg:'#2a1840',o:()=>[
   PHB(540,540,1080,1080,0,0,0,PHL),
   SH('rect',540,540,1080,1080,null,{st:{layers:[{t:'fill',paint:{kind:'linear',angle:180,stops:[{c:'#1a0f2e',a:.75,p:0},{c:'#1a0f2e',a:0,p:36},{c:'#1a0f2e',a:0,p:66},{c:'#1a0f2e',a:.8,p:100}],span:'whole'}}]}}),
   TT(OUT('#ff8a1f','#3a1a5c',DG2,18),'HAPPY',540,110,110,{rot:-3}),TT(OUT('#ffd23f','#3a1a5c',DG2,18),'HALLOWEEN',540,235,112,{rot:-3}),
-  SH('pill',540,980,700,96,'#ff8a1f',{sc:'#3a1a5c',sw:6}),TT(WT('#3a1a5c',ZM2,900,0,1),'10/31（土）仮装パーティー',540,982,44),
+  TT(ZB(WT('#3a1a5c',ZM2,900,0,1),{r:1,ct:'round',px:1.2,py:0.57,fc:'#ff8a1f',so:true,sc:'#3a1a5c',sw:6.0}),'10/31（土）仮装パーティー',540,980.0,44),
   PK('ghost',140,880,120,'#ffffff',{sc:'#3a1a5c',sw:5,rot:-10}),PK('pumpkin',940,880,120,'#ff8a1f',{sc:'#3a1a5c',sw:5,rot:8})]},
  {id:'p_newyear_kagami',cat:'写真コラージュ',name:'お正月（鏡もち・写真）',size:'1080×1080',w:1080,h:1080,bg:'#b3202a',o:()=>[
   PHB(540,540,1080,1080,0,0,0,PKG),
@@ -6754,7 +6751,7 @@ async function rasterObj(o,S,only){const D=o.el&&o.el.layout;if(!D)return null;c
     if(!fs){const bx=p.span!=='char'?DecoText.util.inkBox(D.m,fpx,W,H):[g.l-PD,g.t-PD,g.w+2*PD,g.h+2*PD];let gr;if(p.kind==='radial'){const cx=bx[0]+bx[2]/2,cy=bx[1]+bx[3]*.35;gr=tx.createRadialGradient(cx,cy,0,cx,cy,Math.hypot(bx[2]/2,bx[3]*.65))}else{const q=gradXY(p.angle||0,...bx);gr=tx.createLinearGradient(q[0],q[1],q[2],q[3])}U.sorted(p).forEach(s2=>gr.addColorStop(clamp(s2.p/100,0,1),U.col(s2.c,s2.a,hue)));fs=gr}
     tx.fillStyle=fs;tx.fillRect(-1e5,-1e5,2e5,2e5);c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(tc,0,0);c.restore();return}
    if(isS){const col=oc2||U.col(L.c,1,hue),w=(L.t==='stroke'?Math.max(.5,ov&&ov.w!=null?+ov.w:+L.w||0):(ov&&ov.w!=null?+ov.w:+L.w||0))*u*mL;c.lineJoin=L.join==='miter'?'miter':'round';c.miterLimit=4;c.lineWidth=(RW?4:2)*w;c.strokeStyle=col;c.fillStyle=col;
-    const draw=(ex,ey)=>{setT(ex,ey);if(w>0)c.strokeText(g.c,X,Y);if(RM){if(mk){mk.font=c.font;mk.setTransform(c.getTransform());mk.fillText(g.c,X,Y)}}else c.fillText(g.c,X,Y)};
+    const draw=(ex,ey)=>{setT(ex,ey);if(w>0)c.strokeText(g.c,X,Y);if(w>2&&RM!=='inside'&&c.lineJoin==='round'){/* 太い線で文字の穴（Oの中など）に点が残らないよう、線の内側を塗り重ねる */for(const[f,n]of[[.72,16],[.4,8]])for(let k=0;k<n;k++){const q=k/n*2*Math.PI;setT(ex+Math.cos(q)*w*f,ey+Math.sin(q)*w*f);c.fillText(g.c,X,Y)}setT(ex,ey)}if(RM){if(mk){mk.font=c.font;mk.setTransform(c.getTransform());mk.fillText(g.c,X,Y)}}else c.fillText(g.c,X,Y)};
     if(L.t==='extrude'&&+L.depth){const Dp=+L.depth*u*mD,a=(L.ang??90)*Math.PI/180;for(let k=Dp;k>0;k-=1)draw(Math.cos(a)*k,Math.sin(a)*k)}draw(0,0)}
    else{let fill;setT(0,0);const off=(+L.off||0)*u*mL;if(oc2)fill=oc2;else if(p.kind==='solid')fill=U.col(p.c,1,hue);else if(p.kind==='pattern'&&PIM.get(p))fill=patFill(c,PIM.get(p),S);else{const bx=p.span!=='char'?DecoText.util.inkBox(D.m,fpx,W,H):[g.l-PD,g.t-PD,g.w+2*PD,g.h+2*PD];let gr;if(p.kind==='radial'){const cx=bx[0]+bx[2]/2,cy=bx[1]+bx[3]*.35;gr=c.createRadialGradient(cx,cy,0,cx,cy,Math.hypot(bx[2]/2,bx[3]*.65))}else{const q=gradXY(p.angle||0,...bx);gr=c.createLinearGradient(q[0],q[1],q[2],q[3])}U.sorted(p).forEach(s=>gr.addColorStop(clamp(s.p/100,0,1),U.col(s.c,s.a,hue)));fill=gr}c.fillStyle=fill;c.fillText(g.c,X,Y);if(off>0){c.lineJoin='round';c.lineWidth=2*off;c.strokeStyle=fill;c.strokeText(g.c,X,Y)}else if(off<0){c.save();c.globalCompositeOperation='destination-out';c.lineJoin='round';c.lineWidth=-2*off;c.strokeStyle='#000';c.strokeText(g.c,X,Y);c.restore()}}});
   if(mk){c.save();c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation=RM==='inside'?'destination-in':'destination-out';c.drawImage(mk.canvas,0,0);c.restore()}
