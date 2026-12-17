@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>アニメーション ｜ deco mojico ヘルプ</title><meta name="description" content="文字・図形・画像に、登場・強調・退場の動きを付けます。動きは選ぶだけで、時間や順番もあとから変えられます。">
+<link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="help.css"><script>(function(){try{if(window.parent===window)return;var r=document.documentElement;r.classList.add('emb');var v=JSON.parse(localStorage.getItem('decomojico.helptheme')||'null');if(!v)return;['acc','ink','sub','line','bg','panel','soft','code'].forEach(function(k){if(v[k])r.style.setProperty('--'+k,v[k])});if(v.dark){r.classList.add('dark');r.style.colorScheme='dark'}r.style.background=v.bg||v.panel||''}catch(e){}})()</script></head>
+<body>
+<header class="top"><button class="menu" type="button" aria-label="目次">☰ 目次</button><div class="lang" translate="no"><a href="anim.html" aria-current="true" lang="ja">日本語</a><a href="anim-en.html" lang="en">English</a></div><span class="tag">ヘルプ</span><span class="sp"></span><div class="srch" role="search"><input type="search" placeholder="ヘルプを検索（例：縦書き、透過、ワープ）" aria-label="ヘルプを検索" autocomplete="off"><div class="hsr" hidden></div></div><a class="open" href="../index.html" target="_blank" rel="noopener">ツールを開く</a></header>
+<div class="wrap">
+<div class="navbk"></div><nav class="side" aria-label="ヘルプの目次">
+<h2>はじめに</h2>
+<a href="index.html">ヘルプのトップ</a>
+<a href="start.html">はじめての作品づくり</a>
+<a href="whatsnew.html">バージョン10の新しいこと</a>
+<h2>文字をつくる</h2>
+<a href="text.html">文字の入力とフォント</a>
+<a href="style.html">スタイルとアピアランス</a>
+<a href="effects.html">ワープ・フィルター・調整</a>
+<a href="box.html">座布団</a>
+<h2>図形と画像</h2>
+<a href="shapes.html">図形とピクト</a>
+<a href="lines.html">線の設定と線の飾り</a>
+<a href="images.html">画像と写真</a>
+<h2>配置と作品</h2>
+<a href="objects.html">オブジェクトの操作</a>
+<a href="canvas.html">キャンバス・背景・タブ</a>
+<a href="auto.html">テンプレートとサンプル</a>
+<h2>動きと動画</h2>
+<a href="anim.html" aria-current="page">アニメーション</a>
+<div class="toc"><a href="#s1">アニメーションの画面を開く</a><a href="#s2">動きを付ける</a><a href="#s3">順番と時間</a><a href="#s4">効果音</a><a href="#s5">再生して確かめる</a><a href="#s6">テンプレートから動き付きで始める</a></div>
+<a href="pages.html">ページ・トランジション・音楽</a>
+<a href="video.html">動画・GIF・LINEスタンプの書き出し</a>
+<a href="ai.html">AI と MCP</a>
+<h2>保存と設定</h2>
+<a href="export.html">保存・書き出し・印刷</a>
+<a href="library.html">ほかのサイトで使う</a>
+<a href="settings.html">環境設定・言語・オフライン</a>
+<a href="shortcuts.html">キーボードショートカット</a>
+<a href="faq.html">よくある質問・利用規約</a>
+<a href="changes.html">更新履歴</a>
+<h2>試してみよう</h2><div class="trylist">
+<a href="text.html#try-type">字間・行送り・縦組み</a>
+<a href="style.html#try-style">グラフィックスタイル</a>
+<a href="style.html#try-color">塗りと線の色</a>
+<a href="style.html#try-appearance">アピアランス（層）</a>
+<a href="effects.html#try-warp">ワープ</a>
+<a href="effects.html#try-fx">フィルター（質感）</a>
+<a href="effects.html#try-quick">クイック調整・奥行き回転</a>
+<a href="box.html#try-box">座布団・引き出し線</a>
+<a href="shapes.html#try-shape">図形の形を調整</a>
+<a href="shapes.html#try-corner">長方形の角</a>
+<a href="lines.html#try-line">線のタイプ・矢印</a>
+<a href="lines.html#try-ls">線の飾り</a>
+<a href="images.html#try-photo">写真の色調・写真のスタイル</a>
+<a href="library.html#try-lib">サイトで使うコード</a>
+</div>
+</nav>
+<main>
+<div class="crumb"><a href="index.html">ヘルプ</a> ／ 動きと動画</div>
+<h1>アニメーション</h1>
+<p class="lead">文字・図形・画像に、登場・強調・退場の動きを付けます。動きは選ぶだけで、時間や順番もあとから変えられます。</p>
+
+<h2 id="s1">アニメーションの画面を開く</h2>
+<p>キャンバスの下のバーにある <span class="ui">アニメーション</span> を押すと、右側がアニメーションの設定に切り替わります。終わるときは <span class="ui">完了</span> を押して、ふつうの編集に戻ります。アニメーションの画面のままでも、オブジェクトを動かしたり大きさを変えたりできます。</p>
+<h2 id="s2">動きを付ける</h2>
+<ol>
+<li>動かしたいオブジェクトを選びます。</li>
+<li>右の一覧から、<b>イン</b>（登場）・<b>強調</b>・<b>アウト</b>（退場）の動きを選びます。動きは <span class="ui">基本</span>・<span class="ui">ダイナミック</span>・<span class="ui">視覚効果</span>・<span class="ui">視覚効果2</span> のタブに分かれています。</li>
+<li>動きのタイルにマウスを乗せると、選んだオブジェクトでその場で試せます。</li>
+</ol>
+<p>文字は1文字ずつ動かすこともできます。文字の間隔（ずらす時間）や、出てくる順番（前から・後ろから・ランダムなど）を選べます。</p>
+<div class="tip"><b>迷ったら <span class="ui">✨ 自動で動きを追加</span></b>文字の内容や大きさに合わせて、全体に動きを付けます。押すたびに別の組み合わせを提案するので、気に入るまで押してみてください。</div>
+<h2 id="s3">順番と時間</h2>
+<p>付けた動きは <span class="ui">順番</span> のリストに並びます。ドラッグで並べ替えられ、それぞれの動きについて次のことを変えられます。</p>
+<ul>
+<li><b>始まり方：</b>クリック（クリックで進む）・直後（前の動きのあと）・同時（前の動きと一緒）</li>
+<li><b>時間：</b>動きの長さ</li>
+<li><b>遅れ：</b>始まるまでの待ち時間</li>
+</ul>
+<p>動きは右クリック、または <kbd>⌘</kbd> + <kbd>C</kbd>・<kbd>⌘</kbd> + <kbd>V</kbd> でコピーして、ほかのオブジェクトに貼り付けられます。すべて消すときは <span class="ui">全ての動きを消去</span> を押します。</p>
+<h2 id="s4">効果音</h2>
+<p>動きには、それぞれに合った効果音が付いています（シュッ・キラキラ・ドン など28種類）。順番のリストのスピーカーのボタンで、動きごとに鳴らす・鳴らさないを切り替えられます。別の効果音に変えたり、自分の音声ファイルを読み込んだりもできます。パネル上の <span class="ui">効果音</span> をオフにすると、全部の効果音が鳴らなくなります。</p>
+<h2 id="s5">再生して確かめる</h2>
+<p>キャンバスの下の再生バーで、再生・一時停止・くり返しができます。「クリック」で始まる動きは、画面をクリックすると進みます。</p>
+<h2 id="s6">テンプレートから動き付きで始める</h2>
+<p>テンプレートの一覧で <b>▶ 動き</b> のマークが付いているものは、開くと動きも付きます。マウスを乗せると動きを確かめられます。動きを付けたくないときは、一覧の上の <span class="ui">動きも付ける</span> のチェックを外します。</p>
+
+<div class="pn"><a href="auto.html"><small>← 前へ</small>テンプレートとサンプル</a><a class="nx" href="pages.html"><small>次へ →</small>ページ・トランジション・音楽</a></div>
+</main></div>
+<footer>deco mojico ヘルプ ・ by higuchidesign ・ <a href="https://x.com/higuchidesign" target="_blank" rel="noopener">X @higuchidesign</a></footer>
+<script src="search-index.js"></script><script src="help.js"></script>
+</body></html>

@@ -173,6 +173,8 @@ const OG_KEYS = new Set(["kawaii", "cool", "business", "wa", "party", "retro", "
 
 export default {
   async fetch(request, env) {
+    // 旧バージョン（/v9/）のページからの /v9/api/…（シールブック・人数）は、/api/… と同じに扱う
+    { const u0 = new URL(request.url); if (u0.pathname.startsWith("/v9/api/")) { u0.pathname = u0.pathname.slice(3); request = new Request(u0, request); } }
     const url = new URL(request.url);
     // 前のアドレス（workers.dev）：作品と設定はアドレスごとにブラウザへ保存されるので、単純に転送すると前の作品が開けなくなる。
     // トップ（/）では move.html を出し、このアドレスに残っている作品と設定を持って deco.mojico.ai へ移る（何もなければそのまま移る）。

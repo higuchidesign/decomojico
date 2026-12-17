@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>deco mojico ヘルプ</title><meta name="description" content="deco mojico（デコモジコ）は、ブラウザだけで飾り文字・POP・SNS画像・チラシなどが作れる無料のデザインツールです。このヘルプでは、画面の見方から書き出しまで、機能を順番に説明します。">
+<link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="help.css"><script>(function(){try{if(window.parent===window)return;var r=document.documentElement;r.classList.add('emb');var v=JSON.parse(localStorage.getItem('decomojico.helptheme')||'null');if(!v)return;['acc','ink','sub','line','bg','panel','soft','code'].forEach(function(k){if(v[k])r.style.setProperty('--'+k,v[k])});if(v.dark){r.classList.add('dark');r.style.colorScheme='dark'}r.style.background=v.bg||v.panel||''}catch(e){}})()</script></head>
+<body>
+<header class="top"><button class="menu" type="button" aria-label="目次">☰ 目次</button><div class="lang" translate="no"><a href="index.html" aria-current="true" lang="ja">日本語</a><a href="index-en.html" lang="en">English</a></div><span class="tag">ヘルプ</span><span class="sp"></span><div class="srch" role="search"><input type="search" placeholder="ヘルプを検索（例：縦書き、透過、ワープ）" aria-label="ヘルプを検索" autocomplete="off"><div class="hsr" hidden></div></div><a class="open" href="../index.html" target="_blank" rel="noopener">ツールを開く</a></header>
+<div class="wrap">
+<div class="navbk"></div><nav class="side" aria-label="ヘルプの目次">
+<h2>はじめに</h2>
+<a href="index.html" aria-current="page">ヘルプのトップ</a>
+<div class="toc"><a href="#s1">こんなものが作れます</a><a href="#s2">画面の見方</a><a href="#s3">目次</a></div>
+<a href="start.html">はじめての作品づくり</a>
+<h2>文字をつくる</h2>
+<a href="text.html">文字の入力とフォント</a>
+<a href="style.html">スタイルとアピアランス</a>
+<a href="effects.html">ワープ・フィルター・調整</a>
+<a href="box.html">座布団</a>
+<h2>図形と画像</h2>
+<a href="shapes.html">図形とピクト</a>
+<a href="lines.html">線の設定と線の飾り</a>
+<a href="images.html">画像と写真</a>
+<h2>配置と作品</h2>
+<a href="objects.html">オブジェクトの操作</a>
+<a href="canvas.html">キャンバス・背景・タブ</a>
+<a href="auto.html">テンプレートとサンプル</a>
+<h2>保存と設定</h2>
+<a href="export.html">保存・書き出し・印刷</a>
+<a href="library.html">ほかのサイトで使う</a>
+<a href="settings.html">環境設定・言語・オフライン</a>
+<a href="shortcuts.html">キーボードショートカット</a>
+<a href="faq.html">よくある質問・利用規約</a>
+<a href="changes.html">更新履歴</a>
+<h2>試してみよう</h2><div class="trylist">
+<a href="text.html#try-type">字間・行送り・縦組み</a>
+<a href="style.html#try-style">グラフィックスタイル</a>
+<a href="style.html#try-color">塗りと線の色</a>
+<a href="style.html#try-appearance">アピアランス（層）</a>
+<a href="effects.html#try-warp">ワープ</a>
+<a href="effects.html#try-fx">フィルター（質感）</a>
+<a href="effects.html#try-quick">クイック調整・奥行き回転</a>
+<a href="box.html#try-box">座布団・引き出し線</a>
+<a href="shapes.html#try-shape">図形の形を調整</a>
+<a href="shapes.html#try-corner">長方形の角</a>
+<a href="lines.html#try-line">線のタイプ・矢印</a>
+<a href="lines.html#try-ls">線の飾り</a>
+<a href="images.html#try-photo">写真の色調・写真のスタイル</a>
+<a href="library.html#try-lib">サイトで使うコード</a>
+</div>
+</nav>
+<main>
+
+<h1>deco mojico ヘルプ</h1>
+<p class="lead">deco mojico（デコモジコ）は、ブラウザだけで飾り文字・POP・SNS画像・チラシなどが作れる無料のデザインツールです。このヘルプでは、画面の見方から書き出しまで、機能を順番に説明します。</p>
+
+<div class="tip"><b>このヘルプは「さわって分かる」ヘルプです。</b>オレンジの枠の <b>試してみよう</b> では、ボタンやスライダーをその場で動かして、文字や写真がどう変わるかを確かめられます。気に入ったものができたら <b>コピーして deco mojico に貼る</b> を押し、deco mojico の画面で <kbd>⌘</kbd>+<kbd>V</kbd>（<kbd>Ctrl</kbd>+<kbd>V</kbd>）を押すと、そのまま作品に貼り付けられます。</div>
+<div class="demo" id="try-style0" data-demo="style"></div>
+<h2 id="s1">こんなものが作れます</h2>
+<p>下の6つは、テンプレートの <span class="ui">サンプル作品</span> に入っている見本です。<span class="ui">新規 ▾</span> → <span class="ui">テンプレートから選ぶ…</span> → <span class="ui">サンプル作品</span> から開いて、文字を書き換えたり、使われている機能を確かめたりできます。名前をクリックすると、作品ファイル（.decomoji）をダウンロードできます。ツールの <span class="ui">開く</span> で開いてください。</p>
+<div class="gallery">
+<figure><img src="img/sample_neon.png" alt="ネオンのイベントポスター" loading="lazy"><figcaption><a href="samples/sample_neon.decomoji" download>ネオンのイベントポスター</a><br>ワープ・光彩・玉縁・座布団・自動フィット</figcaption></figure>
+<figure><img src="img/sample_bakery.png" alt="パン屋さんの店頭POP" loading="lazy"><figcaption><a href="samples/sample_bakery.decomoji" download>パン屋さんの店頭POP</a><br>写真の色調・切手・縦組み・4つの角・矢印</figcaption></figure>
+<figure><img src="img/sample_nenga.png" alt="年賀状" loading="lazy"><figcaption><a href="samples/sample_nenga.decomoji" download>年賀状（縦書き）</a><br>縦組み・レース飾り・ピクト</figcaption></figure>
+<figure><img src="img/sample_cafe.png" alt="カフェのメニューボード" loading="lazy"><figcaption><a href="samples/sample_cafe.decomoji" download>カフェのメニューボード</a><br>縄目飾り・点線・線幅の変化・矢印</figcaption></figure>
+<figure><img src="img/sample_sale.png" alt="セールのSNS投稿" loading="lazy"><figcaption><a href="samples/sample_sale.decomoji" download>セールのSNS投稿</a><br>3D押し出し・網点フィルター・ギザギザ</figcaption></figure>
+<figure><img src="img/sample_hello.png" alt="多言語のあいさつカード" loading="lazy"><figcaption><a href="samples/sample_hello.decomoji" download>多言語のあいさつカード</a><br>英・中・韓・日のフォント・吹き出し・グループ</figcaption></figure>
+</div>
+
+<h2 id="s2">画面の見方</h2>
+<p>画面は、下の11の場所に分かれています。どこで何をするかを最初に覚えておくと、あとの説明が読みやすくなります。</p>
+<figure><img src="img/overview.png" alt="deco mojico の画面全体" loading="lazy"><figcaption>deco mojico の画面全体</figcaption><ol class="legend"><li><b>ファイルメニュー</b>：新規・開く・保存・画像コピー・印刷</li><li><b>作品タブ</b>：開いている作品の切り替え。＋で新しい作品</li><li><b>ツールボックス</b>：文字・座布団・図形・画像の追加、元に戻す など</li><li><b>キャンバス</b>：デザインする場所。クリックで選択、ドラッグで移動</li><li><b>グラフィックスタイル</b>：クリックするだけで文字の装飾が変わる見本</li><li><b>オブジェクトバー</b>：回転・自動選択・グループ</li><li><b>テキストとフォント</b>：文字の入力、フォント・太さ・サイズ・組み方</li><li><b>画面バー</b>：キャンバスのサイズと背景</li><li><b>右パネル</b>：文字詳細・ワープ・フィルター・線・アピアランス など細かい設定</li><li><b>ズーム</b>：拡大・縮小、100%、全体表示</li><li><b>ネットワーク・環境設定・言語・ヘルプ</b></li></ol></figure>
+
+<h2 id="s3">目次</h2>
+<div class="cards">
+<a href="start.html"><b><span class="n">1</span>はじめての作品づくり</b><span>文字を入れて、飾って、保存するまでの基本の流れ</span></a>
+<a href="text.html"><b><span class="n">2</span>文字の入力とフォント</b><span>フォント選び、縦組み、字間、テキストボックス、自動フィット</span></a>
+<a href="style.html"><b><span class="n">3</span>スタイルとアピアランス</b><span>グラフィックスタイル、色、塗り・線・影・押し出しの層</span></a>
+<a href="effects.html"><b><span class="n">4</span>ワープ・フィルター・調整</b><span>文字を曲げる、質感を付ける、まとめて調整する</span></a>
+<a href="box.html"><b><span class="n">5</span>座布団（文字の後ろの箱）</b><span>文字に合わせて伸び縮みする箱と引き出し線</span></a>
+<a href="shapes.html"><b><span class="n">6</span>図形とピクト</b><span>可変図形、ピクト、角の丸み、図形のハンドル</span></a>
+<a href="lines.html"><b><span class="n">7</span>線の設定と線の飾り</b><span>破線、矢印、線の飾り、線幅の変化</span></a>
+<a href="images.html"><b><span class="n">8</span>画像と写真</b><span>画像の追加・差し替え、図形の中の写真、色調</span></a>
+<a href="objects.html"><b><span class="n">9</span>オブジェクトの操作</b><span>選択・移動・重なり順・グループ・ロック</span></a>
+<a href="canvas.html"><b><span class="n">10</span>キャンバス・背景・タブ</b><span>サイズ、背景、複数の作品、自動保存</span></a>
+<a href="auto.html"><b><span class="n">11</span>テンプレートとサンプル</b><span>デザイン済みの作品から始める</span></a>
+<a href="export.html"><b><span class="n">12</span>保存・書き出し・印刷</b><span>ファイル保存、PNG・SVG・PDF、印刷、Illustrator</span></a>
+<a href="library.html"><b><span class="n">13</span>ほかのサイトで使う</b><span>デコ文字ライブラリ、埋め込みコード、Studio・Wix・WordPress</span></a>
+<a href="settings.html"><b><span class="n">14</span>環境設定・言語・オフライン</b><span>UIの色、言語、Apple Pencil、アプリとして使う</span></a>
+<a href="shortcuts.html"><b><span class="n">15</span>キーボードショートカット</b><span>よく使う操作をキーで</span></a>
+<a href="faq.html"><b><span class="n">16</span>よくある質問・利用規約</b><span>困ったとき、商用利用、データの扱い</span></a>
+</div>
+
+<div class="pn"><span></span><a class="nx" href="start.html"><small>次へ →</small>はじめての作品づくり</a></div>
+</main></div>
+<footer>deco mojico ヘルプ ・ by higuchidesign ・ <a href="https://x.com/higuchidesign" target="_blank" rel="noopener">X @higuchidesign</a></footer>
+<script src="search-index.js"></script><script src="help.js"></script><script src="../decotext.js"></script><script src="demo-data.js"></script><script src="demo.js"></script>
+</body></html>

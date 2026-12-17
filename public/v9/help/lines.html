@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>線の設定と線の飾り ｜ deco mojico ヘルプ</title><meta name="description" content="図形の縁取りや線に、破線・矢印・切手のギザギザ・レース・縄目などの飾りを付けられます。オープンパスにすると、矢印や区切り線として使えます。">
+<link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="help.css"><script>(function(){try{if(window.parent===window)return;var r=document.documentElement;r.classList.add('emb');var v=JSON.parse(localStorage.getItem('decomojico.helptheme')||'null');if(!v)return;['acc','ink','sub','line','bg','panel','soft','code'].forEach(function(k){if(v[k])r.style.setProperty('--'+k,v[k])});if(v.dark){r.classList.add('dark');r.style.colorScheme='dark'}r.style.background=v.bg||v.panel||''}catch(e){}})()</script></head>
+<body>
+<header class="top"><button class="menu" type="button" aria-label="目次">☰ 目次</button><div class="lang" translate="no"><a href="lines.html" aria-current="true" lang="ja">日本語</a><a href="lines-en.html" lang="en">English</a></div><span class="tag">ヘルプ</span><span class="sp"></span><div class="srch" role="search"><input type="search" placeholder="ヘルプを検索（例：縦書き、透過、ワープ）" aria-label="ヘルプを検索" autocomplete="off"><div class="hsr" hidden></div></div><a class="open" href="../index.html" target="_blank" rel="noopener">ツールを開く</a></header>
+<div class="wrap">
+<div class="navbk"></div><nav class="side" aria-label="ヘルプの目次">
+<h2>はじめに</h2>
+<a href="index.html">ヘルプのトップ</a>
+<a href="start.html">はじめての作品づくり</a>
+<h2>文字をつくる</h2>
+<a href="text.html">文字の入力とフォント</a>
+<a href="style.html">スタイルとアピアランス</a>
+<a href="effects.html">ワープ・フィルター・調整</a>
+<a href="box.html">座布団</a>
+<h2>図形と画像</h2>
+<a href="shapes.html">図形とピクト</a>
+<a href="lines.html" aria-current="page">線の設定と線の飾り</a>
+<div class="toc"><a href="#s1">線の設定</a><a href="#s2">線の飾り</a></div>
+<a href="images.html">画像と写真</a>
+<h2>配置と作品</h2>
+<a href="objects.html">オブジェクトの操作</a>
+<a href="canvas.html">キャンバス・背景・タブ</a>
+<a href="auto.html">テンプレートとサンプル</a>
+<h2>保存と設定</h2>
+<a href="export.html">保存・書き出し・印刷</a>
+<a href="library.html">ほかのサイトで使う</a>
+<a href="settings.html">環境設定・言語・オフライン</a>
+<a href="shortcuts.html">キーボードショートカット</a>
+<a href="faq.html">よくある質問・利用規約</a>
+<a href="changes.html">更新履歴</a>
+<h2>試してみよう</h2><div class="trylist">
+<a href="text.html#try-type">字間・行送り・縦組み</a>
+<a href="style.html#try-style">グラフィックスタイル</a>
+<a href="style.html#try-color">塗りと線の色</a>
+<a href="style.html#try-appearance">アピアランス（層）</a>
+<a href="effects.html#try-warp">ワープ</a>
+<a href="effects.html#try-fx">フィルター（質感）</a>
+<a href="effects.html#try-quick">クイック調整・奥行き回転</a>
+<a href="box.html#try-box">座布団・引き出し線</a>
+<a href="shapes.html#try-shape">図形の形を調整</a>
+<a href="shapes.html#try-corner">長方形の角</a>
+<a href="lines.html#try-line">線のタイプ・矢印</a>
+<a href="lines.html#try-ls">線の飾り</a>
+<a href="images.html#try-photo">写真の色調・写真のスタイル</a>
+<a href="library.html#try-lib">サイトで使うコード</a>
+</div>
+</nav>
+<main>
+<div class="crumb"><a href="index.html">ヘルプ</a> ／ 図形と画像</div>
+<h1>線の設定と線の飾り</h1>
+<p class="lead">図形の縁取りや線に、破線・矢印・切手のギザギザ・レース・縄目などの飾りを付けられます。オープンパスにすると、矢印や区切り線として使えます。</p>
+
+<h2 id="s1">線の設定</h2>
+<p>図形を選んで、右パネルの <span class="ui">図形</span> の中の <span class="ui">線の設定</span> を開きます。設定はアピアランスの「線」の層に反映されます（線の層が複数あるときは、上の <span class="ui">対象</span> でどの線に付けるかを選べます）。</p>
+<div class="two">
+<figure><img src="img/panel_line_open.png" alt="オープンパスの線の設定" loading="lazy"><figcaption>オープンパスの線の設定</figcaption><ol class="legend"><li>線のタイプ（線の飾りが「なし」のとき）</li><li>始点・終点の形</li><li>先端の形</li></ol></figure>
+<div>
+<table>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>線の太さ</td><td>線の太さ（px）</td></tr>
+<tr><td>角の形</td><td>丸／シャープ</td></tr>
+<tr><td>先端の形</td><td>オープンパスの両端：丸形・四角・平ら</td></tr>
+<tr><td>線のタイプ</td><td>実線・破線・長い破線・長短の破線・丸い破線・点線・一点鎖線・二点鎖線。線の長さと間隔、空白の色も設定できます。一点鎖線・二点鎖線は <span class="ui">線の長さをランダムにする</span> も</td></tr>
+<tr><td>始点・終点</td><td>なし・矢印・線の矢印・丸・白丸・四角・ひし形・縦線。大きさも変えられます</td></tr>
+<tr><td>線幅の変化</td><td>両端を細く・始点を細く・終点を細く・中央を細く・波打つ・ふくらみの連続・手描き風</td></tr>
+</table>
+</div></div>
+<div class="demo" id="try-line" data-demo="line"></div>
+
+<h2 id="s2">線の飾り</h2>
+<figure class="mid"><img src="img/panel_line.png" alt="線の飾り（写真のふちを「切手」にした例）" loading="lazy"><figcaption>線の飾り（写真のふちを「切手」にした例）</figcaption><ol class="legend"><li>線の飾りの種類</li></ol></figure>
+<table>
+<tr><th>飾り</th><th>見本</th><th>見た目・使いどころ</th></tr>
+<tr><td>切手</td><td class="mc"><span class="mini" data-mini="ls|ls=stamp" data-w="84" data-h="54" data-size="28"></span></td><td>切手のようなミシン目。写真やクーポンの枠に</td></tr>
+<tr><td>スカラップ</td><td class="mc"><span class="mini" data-mini="ls|ls=scallop" data-w="84" data-h="54" data-size="28"></span></td><td>半円が連なる波形のふち</td></tr>
+<tr><td>ギザギザ</td><td class="mc"><span class="mini" data-mini="ls|ls=zigzag" data-w="84" data-h="54" data-size="28"></span></td><td>山形のふち</td></tr>
+<tr><td>のこぎり</td><td class="mc"><span class="mini" data-mini="ls|ls=saw" data-w="84" data-h="54" data-size="28"></span></td><td>片側に傾いた山が並ぶふち</td></tr>
+<tr><td>波</td><td class="mc"><span class="mini" data-mini="ls|ls=wave" data-w="84" data-h="54" data-size="28"></span></td><td>なめらかな波線</td></tr>
+<tr><td>玉縁</td><td class="mc"><span class="mini" data-mini="ls|ls=beads" data-w="84" data-h="54" data-size="28"></span></td><td>丸い玉を並べた線。イルミネーションにも</td></tr>
+<tr><td>レース</td><td class="mc"><span class="mini" data-mini="ls|ls=lace" data-w="84" data-h="54" data-size="28"></span></td><td>レース模様のふち。招待状やカードに</td></tr>
+<tr><td>縄目</td><td class="mc"><span class="mini" data-mini="ls|ls=rope" data-w="84" data-h="54" data-size="28"></span></td><td>縄のようによじれた線</td></tr>
+<tr><td>筆</td><td class="mc"><span class="mini" data-mini="ls|ls=brush" data-w="84" data-h="54" data-size="28"></span></td><td>筆で描いたような線。下の「筆の項目」も参照</td></tr>
+<tr><td>フィルム</td><td class="mc"><span class="mini" data-mini="ls|ls=film" data-w="84" data-h="54" data-size="28"></span></td><td>フィルムの穴が並んだ枠</td></tr>
+<tr><td>台紙</td><td class="mc"><span class="mini" data-mini="ls|ls=mat" data-w="84" data-h="54" data-size="28"></span></td><td>写真を貼る台紙（インスタントカメラ風など）</td></tr>
+<tr><td>マスキングテープ</td><td class="mc"><span class="mini" data-mini="ls|ls=tape" data-w="84" data-h="54" data-size="28"></span></td><td>上の左右の角に斜めに貼ったテープ。線の層を写真の上に置くと、写真に貼ったように見えます</td></tr>
+<tr><td>ピン</td><td class="mc"><span class="mini" data-mini="ls|ls=pin" data-w="84" data-h="54" data-size="28"></span></td><td>上の真ん中に刺したピンの頭</td></tr>
+<tr><td>ランプ</td><td class="mc"><span class="mini" data-mini="ls|ls=led" data-w="84" data-h="54" data-size="28"></span></td><td>下の縁の右寄りに小さな点。「台紙」と同じ太さ・下の余白にすると、台紙の下の縁に収まります</td></tr>
+<tr><td>映り込み</td><td class="mc"><span class="mini" data-mini="ls|ls=glare" data-w="84" data-h="54" data-size="28"></span></td><td>左上に斜めに切った光の面。半透明の白にして塗りより上に置くと、画面の映り込みになります</td></tr>
+<tr><td>額の帯</td><td class="mc"><span class="mini" data-mini="ls|ls=band" data-w="84" data-h="54" data-size="28"></span></td><td>形のまわりの四角い帯。内側・外側で帯の位置を決め、何層か重ねると額縁の段や溝が作れます</td></tr>
+<tr><td>ビス</td><td class="mc"><span class="mini" data-mini="ls|ls=screw" data-w="84" data-h="54" data-size="28"></span></td><td>形のまわりの四隅に付けるビス（ねじ）の頭。線の太さの余白の真ん中に置かれます</td></tr>
+</table>
+<p>飾りごとに、下に間隔・高さ・大きさなどのスライダーが出ます。飾りは1色の形で作られ、色・グラデーション・パターンはスウォッチ（アピアランスの線の色）で付けます。</p>
+<div class="demo" id="try-ls" data-demo="ls"></div>
+<h3>筆の項目</h3>
+<p>線の飾りを <span class="ui">筆</span> にすると、筆のタッチを細かく調整できます。左が小さくしたとき、右が大きくしたときです。</p>
+<table class="brt">
+<tr><th>項目</th><th>小さい</th><th>大きい</th></tr>
+<tr><td rowspan="2">太さのうねり</td><td class="mc"><span class="mini" data-mini="line|ls=brush|st.layers.0.w=16|shape.cap.s=none|shape.cap.e=none|shape.ls.und=0" data-w="120" data-h="30" data-size="28"></span></td><td class="mc"><span class="mini" data-mini="line|ls=brush|st.layers.0.w=16|shape.cap.s=none|shape.cap.e=none|shape.ls.und=95" data-w="120" data-h="30" data-size="28"></span></td></tr><tr class="bdesc"><td colspan="2">線の太さが場所によって変わる量</td></tr>
+<tr><td rowspan="2">うねりの細かさ</td><td class="mc"><span class="mini" data-mini="line|ls=brush|st.layers.0.w=16|shape.cap.s=none|shape.cap.e=none|shape.ls.fq=5" data-w="120" data-h="30" data-size="28"></span></td><td class="mc"><span class="mini" data-mini="line|ls=brush|st.layers.0.w=16|shape.cap.s=none|shape.cap.e=none|shape.ls.fq=95" data-w="120" data-h="30" data-size="28"></span></td></tr><tr class="bdesc"><td colspan="2">太さが変わる周期。大きいほど細かく変わります</td></tr>
+<tr><td rowspan="2">かすれ</td><td class="mc"><span class="mini" data-mini="line|ls=brush|st.layers.0.w=16|shape.cap.s=none|shape.cap.e=none|shape.ls.kas=0" data-w="120" data-h="30" data-size="28"></span></td><td class="mc"><span class="mini" data-mini="line|ls=brush|st.layers.0.w=16|shape.cap.s=none|shape.cap.e=none|shape.ls.kas=95" data-w="120" data-h="30" data-size="28"></span></td></tr><tr class="bdesc"><td colspan="2">線の中に入る、筆のかすれ（白いすき間）</td></tr>
+<tr><td rowspan="2">ふちのざらつき</td><td class="mc"><span class="mini" data-mini="line|ls=brush|st.layers.0.w=16|shape.cap.s=none|shape.cap.e=none|shape.ls.rgh=0" data-w="120" data-h="30" data-size="28"></span></td><td class="mc"><span class="mini" data-mini="line|ls=brush|st.layers.0.w=16|shape.cap.s=none|shape.cap.e=none|shape.ls.rgh=95" data-w="120" data-h="30" data-size="28"></span></td></tr><tr class="bdesc"><td colspan="2">線のふちのギザギザ</td></tr>
+<tr><td rowspan="2">線のぶれ</td><td class="mc"><span class="mini" data-mini="line|ls=brush|st.layers.0.w=16|shape.cap.s=none|shape.cap.e=none|shape.ls.wob=0" data-w="120" data-h="30" data-size="28"></span></td><td class="mc"><span class="mini" data-mini="line|ls=brush|st.layers.0.w=16|shape.cap.s=none|shape.cap.e=none|shape.ls.wob=95" data-w="120" data-h="30" data-size="28"></span></td></tr><tr class="bdesc"><td colspan="2">線そのものの揺れ</td></tr>
+<tr><td rowspan="2">入り</td><td class="mc"><span class="mini" data-mini="line|ls=brush|st.layers.0.w=16|shape.cap.s=none|shape.cap.e=none|shape.ls.tin=0" data-w="120" data-h="30" data-size="28"></span></td><td class="mc"><span class="mini" data-mini="line|ls=brush|st.layers.0.w=16|shape.cap.s=none|shape.cap.e=none|shape.ls.tin=95" data-w="120" data-h="30" data-size="28"></span></td></tr><tr class="bdesc"><td colspan="2">描き始めを細くする長さ</td></tr>
+<tr><td rowspan="2">抜き</td><td class="mc"><span class="mini" data-mini="line|ls=brush|st.layers.0.w=16|shape.cap.s=none|shape.cap.e=none|shape.ls.tout=0" data-w="120" data-h="30" data-size="28"></span></td><td class="mc"><span class="mini" data-mini="line|ls=brush|st.layers.0.w=16|shape.cap.s=none|shape.cap.e=none|shape.ls.tout=95" data-w="120" data-h="30" data-size="28"></span></td></tr><tr class="bdesc"><td colspan="2">描き終わりを細く払う長さ</td></tr>
+</table>
+<div class="tip">線の飾りは、線の層ごとにも付けられます。1本目は切手、2本目は細い実線…のように重ねると、凝った枠が作れます。</div>
+
+<div class="pn"><a href="shapes.html"><small>← 前へ</small>図形とピクト</a><a class="nx" href="images.html"><small>次へ →</small>画像と写真</a></div>
+</main></div>
+<footer>deco mojico ヘルプ ・ by higuchidesign ・ <a href="https://x.com/higuchidesign" target="_blank" rel="noopener">X @higuchidesign</a></footer>
+<script src="search-index.js"></script><script src="help.js"></script><script src="../decotext.js"></script><script src="demo-data.js"></script><script src="demo.js"></script>
+</body></html>
