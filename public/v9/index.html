@@ -967,6 +967,11 @@ var FXN=0;function fxDef(t,a,sc,sd,u,X){X=X||{};a=Math.max(0,Math.min(1,+a));sc=
   if(ps!=='sq'){var W=2*hz,c=hz,k=hz*.94,sh=ps==='circle'?'<circle cx="'+f(c)+'" cy="'+f(c)+'" r="'+f(k)+'"/>':ps==='diamond'?'<path d="M'+f(c)+' '+f(c-k*1.04)+'L'+f(c+k*1.04)+' '+f(c)+'L'+f(c)+' '+f(c+k*1.04)+'L'+f(c-k*1.04)+' '+f(c)+'Z"/>':ps==='hex'?'<path d="'+[0,1,2,3,4,5].map(function(q){var an=Math.PI/3*q;return(q?'L':'M')+f(c+k*Math.cos(an))+' '+f(c+k*Math.sin(an))}).join('')+'Z"/>':ps==='tri'?'<path d="M'+f(c)+' '+f(c-k)+'L'+f(c+k)+' '+f(c+k*.8)+'L'+f(c-k)+' '+f(c+k*.8)+'Z"/>':'<path transform="translate('+f(c)+' '+f(c+k*.08)+') scale('+f(k/10)+')" d="M0 9C-6 4.5-10 1-10-3.5-10-7-7.3-9.5-4.6-9.5-2.6-9.5-.9-8.4 0-6.7.9-8.4 2.6-9.5 4.6-9.5 7.3-9.5 10-7 10-3.5 10 1 6 4.5 0 9Z"/>',
    svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+f(W)+'" height="'+f(W)+'">'+sh+'</svg>';
    r+='<feImage href="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'" width="'+f(W)+'" height="'+f(W)+'" result="sm0"/><feTile in="sm0" result="sm"/><feComposite in="px" in2="sm" operator="in"/>'}}
+ else if(t==='drip'){/* とろける：ところどころ下へ垂れて、先が丸くなる（はちみつ・チョコ・溶けたロウなど） */
+  var DL=(6+34*a)*S,DN=9,dm='<feColorMatrix in="dn" type="matrix" values="0 0 0 0 .5 -1.6 0 0 0 '+f(.5+1.6*.52)+' 0 0 0 0 .5 0 0 0 0 1" result="dm0"/><feComponentTransfer in="dm0" result="dm"><feFuncG type="table" tableValues="0 .5 .5"/></feComponentTransfer>';
+  r=T+'baseFrequency="'+f(.035/S)+' 0.0001" numOctaves="1" result="dn"/>'+dm;var mg='';
+  for(var dk=1;dk<=DN;dk++){r+='<feDisplacementMap in="SourceGraphic" in2="dm" scale="'+f(2*DL*dk/DN)+'" xChannelSelector="R" yChannelSelector="G" result="dd'+dk+'"/>';mg+='<feMergeNode in="dd'+dk+'"/>'}
+  r+='<feMerge result="dmg">'+mg+'<feMergeNode in="SourceGraphic"/></feMerge><feGaussianBlur in="dmg" stdDeviation="'+f(2.2*S)+'" result="db"/><feComponentTransfer in="db" result="dg"><feFuncA type="linear" slope="7" intercept="-2.6"/></feComponentTransfer><feMerge><feMergeNode in="dg"/><feMergeNode in="SourceGraphic"/></feMerge>'}
  else if(t==='wobble')r=T+'baseFrequency="'+f(.012/S)+' '+f(.02/S)+'" numOctaves="1" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="'+f(16*u*a*sc)+'" xChannelSelector="R" yChannelSelector="G"/>';
  else if(t==='glitter')r=T+'baseFrequency="'+f(.9/S)+'" numOctaves="1" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 30 0 0 0 '+f(-30*(.7-.16*a))+'" result="sp"/><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feGaussianBlur in="sp2" stdDeviation="'+f(.5*u)+'" result="sp3"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sp3"/><feMergeNode in="sp2"/></feMerge>';
  return r}
@@ -1201,7 +1206,7 @@ var EMO=null;try{EMO=new RegExp('\\p{Extended_Pictographic}|\\p{Regional_Indicat
 var emoDeco=F.emoji==='deco',chosen=-1;(st.layers||[]).forEach(function(L,i){if(L.on!==false&&(L.t||'fill')==='fill'&&(!L.blend||L.blend==='normal'))chosen=i});
 function emoRing(w,c){var o=['0 0 0 '+c];if(w>0){for(var r=w;r>.3;r-=Math.max(1,w/4)){var n=Math.min(72,Math.max(12,Math.ceil(2*P*r/1.4)));for(var i=0;i<n;i++){var a=i/n*2*P;o.push((Math.cos(a)*r).toFixed(2)+'px '+(Math.sin(a)*r).toFixed(2)+'px 0 '+c)}}}return o.join(',')}
 var lastFT=-1;(st.layers||[]).forEach(function(L2,k){if(L2.on!==false&&(L2.t||'fill')==='fill')lastFT=k});
-(st.layers||[]).forEach(function(Ly,li){if(Ly.on===false)return;var css='position:absolute;inset:0;padding:'+padS+';box-sizing:border-box;pointer-events:none;',t=Ly.t||'fill',isS=t==='stroke'||t==='extrude';var RM=ringOf(Ly,li,lastFT,false,fillCov(st.layers,li));
+(st.layers||[]).forEach(function(Ly,li){if(Ly.on===false)return;var css='position:absolute;inset:0;padding:'+padS+';box-sizing:border-box;pointer-events:none;',t=Ly.t||'fill',isS=t==='stroke'||t==='extrude';var RM=ringOf(Ly,li,lastFT,false,fillCov(st.layers,li));if(t==='stroke'&&Ly.dash&&+Ly.dash.len>0&&!F.vert)RM=null;
 var ovs=m.map(function(_,i){var tc=touch[i];return tc&&tc.ov&&Ly.id&&tc.ov[Ly.id]||null}),anyOv=ovs.some(Boolean);
 var dx=(+Ly.dx||0)*u*mD,dy=(+Ly.dy||0)*u*mD;if(dx||dy)css+='transform:translate('+dx.toFixed(2)+'px,'+dy.toFixed(2)+'px);';
 var c0=isS?col(Ly.c,1,hue):null,w0=(t==='stroke'?Math.max(.5,+Ly.w||0):(+Ly.w||0))*u*mL;
@@ -1210,6 +1215,7 @@ function filters(ec){var f=[];if(RM)f.push(ringFx(box,RM,w0,ec));if(MU)f.push(MU
 if(RM)css+='color:'+c0+';-webkit-text-stroke:0;text-shadow:none;';else if(isS)css+=strokeCss(c0,w0,Ly.join);
 var p=Ly.paint||{kind:'solid',c:'#000'};if(t==='fill'&&p.kind==='solid')css+='color:'+col(p.c,1,hue)+';';
 var fl=filters(c0),lfu=fxUrl(box,Ly.fx,u);if(!anyOv){var ff=[fl,lfu].filter(Boolean).join(' ');if(ff)css+='filter:'+ff+';'}else if(lfu)css+='filter:'+lfu+';';if(Ly.op!=null&&+Ly.op<1)css+='opacity:'+Ly.op+';';if(Ly.blend&&Ly.blend!=='normal')css+='mix-blend-mode:'+Ly.blend+';';
+var DSH=t==='stroke'&&!F.vert&&Ly.dash&&+Ly.dash.len>0?[+Ly.dash.len,+Ly.dash.gap>0?+Ly.dash.gap:+Ly.dash.len]:null;
 var L=layer(css),gs=t==='fill'&&p.kind!=='solid'?(p.kind==='pattern'?patCss(p,u,hue,W,H):p.span!=='char'?gradFit(p,hue,W,H,inkBox(m,fpx,W,H)):grad(p,hue)):null;
 /* グラデーションは各文字の箱の中でしか塗られないため、字間を詰める・行送りを狭めると字形がはみ出して欠ける。
    箱を余白(PD)で広げ、同じ幅の負のマージンで相殺してレイアウトは変えずに塗れる範囲だけを広げる */
@@ -1218,6 +1224,8 @@ L.querySelectorAll('span').forEach(function(s,i){var o=ovs[i],oc=o&&o.c?col(o.c,
  if(gs&&!oc){var whole=p.span!=='char'||p.kind==='pattern',M=chain(Tm(PD,PD),m[i].M,Tm(-PD,-PD));s.style.cssText+=';padding:'+PD+'px;margin:-'+PD+'px '+((kern[i]||0)-PD)+'px -'+PD+'px -'+PD+'px;transform:matrix('+M.map(fx4).join(',')+');color:transparent;-webkit-text-fill-color:transparent;background:'+gs+';background-size:'+(whole?W+'px '+H+'px':'100% 100%')+';background-position:'+(whole?(PD-m[i].l)+'px '+(PD-m[i].t)+'px':'0 0')+';-webkit-background-clip:text;background-clip:text'}
  else s.style.transform=m[i].tr;
  if(anyOv&&fl&&!o)s.style.filter=fl;
+ /* 文字の線の破線（ステッチなど）：線を透明にして、同じ字形の SVG 文字に stroke-dasharray をかけて重ねる */
+ if(DSH&&!(o&&o.on===false)&&m[i].c.trim()&&!(EMO&&EMO.test(m[i].c))){var dc=o&&o.c?col(o.c,1,hue):c0,dw=o&&o.w!=null?+o.w*u*mL:w0;s.style.cssText+=';color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:0;text-shadow:none';var sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('width',m[i].w);sv.setAttribute('height',m[i].h);sv.setAttribute('style','position:absolute;left:0;top:0;overflow:visible;pointer-events:none');var tx=document.createElementNS('http://www.w3.org/2000/svg','text');tx.setAttribute('x','0');tx.setAttribute('y',(m[i].bl-m[i].t).toFixed(2));tx.setAttribute('fill','none');tx.setAttribute('stroke',dc);tx.setAttribute('stroke-width',(2*dw).toFixed(2));tx.setAttribute('stroke-dasharray',DSH.map(function(v){return(v*u*mL).toFixed(2)}).join(' '));tx.setAttribute('stroke-linecap',Ly.dash.cap||'round');tx.setAttribute('stroke-linejoin','round');tx.setAttribute('style','font:inherit;letter-spacing:0;-webkit-text-fill-color:initial;-webkit-text-stroke:0');tx.textContent=m[i].c;sv.appendChild(tx);s.style.position='relative';s.appendChild(sv)}
  if(o){if(o.on===false){s.style.visibility='hidden';return}
  if(isS){var sc=oc||c0;s.style.cssText+=';'+(RM?'color:'+sc+';-webkit-text-stroke:0;text-shadow:none':strokeCss(sc,o.w!=null?+o.w*u*mL:w0,Ly.join));var f2=filters(sc);if(f2)s.style.filter=f2}
  else{if(oc)s.style.color=oc;if(fl)s.style.filter=fl}}
@@ -2334,8 +2342,206 @@ PRESETS.push(
  base('モニター','#e6eaf0',{family:'Zen Kaku Gothic New',weight:700},[S('#000000',13,{dy:10,blur:14,op:.35,name:'影',ls:{t:'mat',h:22}}),S('#5b6069',13,{name:'ふち',paint:lin(135,[st('#9aa0aa',1,0),st('#3a3e45',1,50),st('#6b717b',1,100)]),ls:{t:'mat',h:22}}),S('#1a1b1f',12,{name:'フレーム',paint:lin(180,[st('#34363c',1,0),st('#16171a',1,45),st('#0b0b0d',1,100)]),ls:{t:'mat',h:22}}),S('#ffffff',12,{name:'光沢',paint:lin(160,[st('#ffffff',.22,0),st('#ffffff',.06,30),st('#ffffff',0,50)]),ls:{t:'mat',h:22}}),S('#000000',2.5,{join:'miter',name:'画面のふち'}),F(sol('#ffffff')),S('#ffffff',1,{name:'画面の映り込み',paint:lin(120,[st('#ffffff',.18,0),st('#ffffff',.05,100)]),ls:{t:'glare'}}),S('#3df27f',12,{name:'ランプ',glow:{r:4,c:'#3df27f',n:1},ls:{t:'led',h:22,a:50}})],{cat:'フォト',photo:1,lsx:null,ph:{s:1.12,c:1.06,b:1.03}}),
  base('筆の額','#f4efe4',{family:'Zen Old Mincho',weight:700},[S('#1d1d20',6,{ls:{t:'brush',und:40,fq:35,kas:30,rgh:30,wob:15,tin:0,tout:0,seed:3}}),F(sol('#ffffff'))],{cat:'フォト',photo:1,lsx:null,ph:{s:.85,sp:.25,c:1.05}})
 );
+/* v10.07 リアル：線と塗りを何層も重ね、エンボスの光と影で本物っぽく（金ピカ・ネオン管・ガラス・ぷっくりプラ・ストーン・大理石） */
+{const CG_R=lin(180,[st('#fffef2',1,0),st('#ffe9a6',1,12),st('#e0b246',1,30),st('#8a5c10',1,45),st('#2e1c02',1,50),st('#7a4e0c',1,54),st('#e6b84c',1,66),st('#fff3c0',1,80),st('#ffffff',1,86),st('#d9a83e',1,100)],'char');const CGR_R=lin(180,[st('#5a3a08',1,0),st('#e8c060',1,30),st('#fff4c4',1,48),st('#8a5e16',1,52),st('#d8aa44',1,80),st('#5a3a08',1,100)]);const PT_R=(pt,c1,c2,ps,pa,x)=>Object.assign({kind:'pattern',pt,c1,c2,ps,pa:pa||0,k1:'on',k2:c2?'on':'off'},x||{});const GD_R=lin(180,[st('#fffbd0',1,0),st('#ffe24a',1,18),st('#f2b400',1,36),st('#8a5200',1,50),st('#e8a800',1,60),st('#fff09a',1,78),st('#c98600',1,100)],'char');const GR_R=lin(180,[st('#fff4b0',1,0),st('#d79a10',1,45),st('#4a2a00',1,100)]);
+PRESETS.push(
+ /* リアルの並び：金 → 錆びた鉄 → 食べ物 → そのほかの素材 */
+ base('金ピカ','#0b0906',{family:'Dela Gothic One',weight:400},[
+ S('#000000',6,{dx:1,dy:6,blur:8,op:.3,name:'影'}),
+ E('#4a2800',3,6,90,{name:'厚み'}),
+ S('#241200',3.6,{name:'外のふち'}),
+ S('#d9a020',2.6,{paint:GR_R,name:'金のふち'}),
+ F(GD_R,{name:'金'}),
+ F(sol('#ffffff'),{op:.9,blend:'overlay',fx:{t:'emboss',a:.9,w:2.8,ee:42},name:'ふくらみ'}),
+ F(sol('#000000'),{op:.8,blend:'screen',fx:{t:'emboss',a:1,w:2.8,ee:12},name:'つや'}),
+ F(sol('#000000'),{op:.8,blend:'screen',fx:{t:'glitter',a:.25},name:'きらめき'})
+],{cat:'リアル'}),
+ base('純金','#0b0906',{family:'Shippori Mincho B1',weight:800},[
+ S('#000000',6,{dx:1,dy:6,blur:8,op:.3,name:'影'}),
+ E('#5a3200',2,10,90,{name:'厚み'}),
+ S('#2a1400',3,{name:'外のふち'}),
+ S('#d9a020',2.2,{paint:GR_R,name:'金のふち'}),
+ F(GD_R,{name:'金'}),
+ F(sol('#ffffff'),{op:.95,blend:'overlay',fx:{t:'emboss',a:1,n:2,w:2,ee:40},name:'面取り'}),
+ F(sol('#000000'),{op:.7,blend:'screen',fx:{t:'emboss',a:1,n:2,w:2,ee:12},name:'つや'})
+],{cat:'リアル'}),
+ base('金箔','#0b0906',{family:'Shippori Mincho B1',weight:800},[
+ S('#000000',6,{dx:1,dy:6,blur:8,op:.3,name:'影'}),
+ S('#2a1400',3,{name:'外のふち'}),
+ S('#d9a020',1.8,{paint:GR_R,name:'金のふち'}),
+ F(sol('#7a4600'),{name:'しわ'}),
+ F(GD_R,{fx:{t:'crack',a:.7,seed:6},name:'金箔'}),
+ F(sol('#ffffff'),{op:.6,blend:'overlay',fx:{t:'emboss',a:.8,w:1.6,ee:40},name:'光と影'}),
+ F(sol('#000000'),{op:.7,blend:'screen',fx:{t:'emboss',a:1,w:1.6,ee:12},name:'つや'}),
+ F(sol('#000000'),{blend:'screen',fx:{t:'glitter',a:.5},name:'きらめき'})
+],{cat:'リアル'}),
+ base('錆びた鉄','#1f2326',{family:'Dela Gothic One',weight:400},[
+ S('#000000',5,{dx:3,dy:7,blur:7,op:.3,name:'影'}),
+ S('#2a2520',3,{name:'ふち',fx:{t:'rough',a:.35}}),
+ F(lin(160,[st('#8b8f92',1,0),st('#5d6266',1,55),st('#44484c',1,100)],'char'),{fx:{t:'grain',a:.6},name:'鉄'}),
+ F(sol('#4e2410'),{op:.9,fx:{t:'grunge',a:1,seed:4},name:'濃い錆'}),
+ F(sol('#b4531a'),{op:.85,fx:{t:'grunge',a:1,seed:9},name:'錆'}),
+ F(sol('#d99040'),{op:.6,fx:{t:'grunge',a:1,seed:17},name:'明るい錆'}),
+ F(sol('#2a1408'),{op:.45,blend:'multiply',fx:{t:'grain',a:1},name:'腐食'}),
+ F(sol('#ffffff'),{op:.45,blend:'overlay',fx:{t:'emboss',a:.7,w:1.8,ee:40},name:'光と影'})
+],{cat:'リアル'}),
+ base('チョコレート','#efe2d2',{family:'Dela Gothic One',weight:400},[
+ S('#1e0b03',4,{dx:2,dy:9,blur:9,op:.25,name:'影'}),
+ S('#1f0c04',2.2,{name:'チョコのふち'}),
+ F(sol('#c98d68'),{name:'ふちの照り'}),
+ F(lin(180,[st('#3a1708',1,0),st('#220c03',1,60),st('#160602',1,100)],'char'),{dx:.6,dy:.9,off:-.5,name:'チョコ'}),
+ F(sol('#ffffff'),{op:.3,blend:'overlay',fx:{t:'emboss',a:1,w:2.2,ee:48},name:'光と影'}),
+ F(sol('#000000'),{blend:'screen',fx:{t:'emboss',a:1,w:2.6,ee:4},name:'つや'}),
+ F(sol('#ffe8d8'),{off:-3,dx:-.6,dy:-1.8,blur:1.6,op:.16,blend:'screen',name:'映り込み'}),
+],{cat:'リアル'}),
+ base('はちみつ','#fff6dc',{family:'M PLUS Rounded 1c',weight:900},[
+ S('#b86a00',4,{dx:1,dy:6,blur:7,op:.08,name:'影'}),
+ S('#d06a00',2.6,{fx:{t:'drip',a:1,seed:3},name:'垂れ'}),
+ F(sol('#ff9800'),{dx:2,dy:8,blur:7,op:.4,name:'光の透け'}),
+ F(lin(180,[st('#ffb51f',.93,0),st('#f58a00',.93,55),st('#d46a00',.95,100)],'char'),{fx:{t:'drip',a:1,seed:3},name:'はちみつ'}),
+ F(sol('#ffffff'),{op:.35,blend:'overlay',fx:{t:'emboss',a:.9,w:3,ee:55},name:'光と影'}),
+ F(sol('#fffbe8'),{off:-3.4,dx:-.6,dy:-1.6,blur:1,op:.35,name:'つや'})
+],{cat:'リアル'}),
+ base('ドーナツ','#ffeef2',{family:'M PLUS Rounded 1c',weight:900},[
+ S('#7a4318',5,{dx:2,dy:12,blur:10,op:.17,name:'影'}),
+ E('#a8652a',7,8,90,{name:'厚み',fx:{t:'grain',a:.4}}),
+ S('#d99048',7,{fx:{t:'grain',a:.35},name:'生地'}),
+ S('#ffffff',7,{op:.6,blend:'overlay',fx:{t:'emboss',a:.8,w:2.8,ee:45},name:'生地の丸み'}),
+ S('#000000',7,{op:.55,blend:'screen',fx:{t:'emboss',a:1,w:2.8,ee:14},name:'生地の照り'}),
+ F(lin(180,[st('#5a2c14',1,0),st('#3a1a0a',1,100)],'char'),{off:1.4,name:'チョコがけ'}),
+ F(sol('#ffffff'),{off:1.4,op:.6,blend:'overlay',fx:{t:'emboss',a:.9,w:2,ee:50},name:'光と影'}),
+ F(sol('#000000'),{off:1.4,op:.8,blend:'screen',fx:{t:'emboss',a:1,w:2,ee:12},name:'つや'}),
+ F(PT_R('confetti','#ff6fa0',null,2,15),{name:'カラースプレー'})
+],{cat:'リアル'}),
+ base('マシュマロ','#f6d6dc',{family:'M PLUS Rounded 1c',weight:900},[
+ S('#9a5a64',5,{dx:2,dy:11,blur:9,op:.15,name:'影'}),
+ E('#e9d8cc',3,7,90,{name:'厚み'}),
+ S('#fffaf4',3,{name:'ふち'}),
+ F(lin(180,[st('#ffffff',1,0),st('#fbf3ea',1,100)],'char'),{name:'クリーム'}),
+ F(sol('#ffffff'),{op:.55,blend:'multiply',fx:{t:'emboss',a:.1,w:3.4,ee:55},name:'ふくらみ'}),
+ F(sol('#ffffff'),{off:-2.4,blur:1.2,op:.7,name:'つや'})
+],{cat:'リアル'}),
+ base('クッキー','#fff3e2',{family:'M PLUS Rounded 1c',weight:900},[
+ S('#5a3415',4,{dy:6,blur:7,op:.17,name:'影'}),
+ S('#a8692f',3.5,{name:'焼き色',fx:{t:'emboss',a:.5,w:1.2}}),
+ F(lin(180,[st('#f0c88a',1,0),st('#dca162',1,100)],'char'),{fx:{t:'grain',a:.35},name:'生地'}),
+ F(sol('#8a4a18'),{op:.4,fx:{t:'grunge',a:.55,seed:2},name:'焼きむら'}),
+ F(sol('#ffffff'),{op:.45,blend:'overlay',fx:{t:'emboss',a:.6,w:2.6,ee:50},name:'光と影'})
+],{cat:'リアル'}),
+ base('ケーキ','#fbe9ee',{family:'M PLUS Rounded 1c',weight:900},[
+ S('#7a3c22',9,{dx:2,dy:12,blur:10,op:.15,name:'影'}),
+ E('#c89650',9,9,90,{name:'厚み',fx:{t:'grain',a:.5}}),
+ S('#e8bf72',9,{fx:{t:'grain',a:.55},name:'スポンジ'}),
+ S('#ffffff',9,{op:.45,blend:'overlay',fx:{t:'emboss',a:.6,w:2.4},name:'スポンジの丸み'}),
+ S('#e23a58',4,{name:'いちごジャム'}),
+ S('#fffaf2',2.6,{name:'クリームのふち'}),
+ F(sol('#fffaf3'),{name:'クリーム'}),
+ F(sol('#f7e0d0'),{op:.28,blend:'multiply',fx:{t:'emboss',a:.1,w:3.6,ee:58},name:'クリームの丸み'}),
+ F(sol('#000000'),{op:.25,blend:'screen',fx:{t:'emboss',a:1,w:3.6,ee:14},name:'つや'})
+],{cat:'リアル'}),
+ base('抹茶パウダー','#f4efe2',{family:'M PLUS Rounded 1c',weight:900},[
+ S('#2f3d12',4,{dx:2,dy:7,blur:8,op:.17,name:'影'}),
+ S('#3f5a1a',2.6,{fx:{t:'rough',a:.7},name:'ふち'}),
+ F(lin(180,[st('#86a23c',1,0),st('#6a852a',1,100)],'char'),{fx:{t:'rough',a:.6},name:'抹茶'}),
+ F(sol('#5c7a22'),{op:.7,fx:{t:'kasure',a:.6,seed:4},name:'かすれ'}),
+ F(sol('#ffffff'),{op:.45,blend:'overlay',fx:{t:'emboss',a:.6,w:2.2,ee:50},name:'光と影'}),
+ F(sol('#d6e6a0'),{op:.4,fx:{t:'grain',a:1},blend:'screen',name:'粉'})
+],{cat:'リアル'}),
+ base('ネオン管','#151312',{family:'M PLUS Rounded 1c',weight:900},[
+ S('#000000',2,{dx:5,dy:12,blur:4,op:.30,name:'管の影'}),
+ S('#ff2a7f',3,{dy:8,blur:18,op:.3,name:'壁の照り返し'}),
+ S('#ff2d8a',2,{glow:{r:6,c:'#ff1f7a',n:2},op:.85,name:'光'}),
+ S('#ff3d8f',2,{fx:{t:'emboss',a:.8,w:.6,ee:55},name:'管'}),
+ S('#ffd6e8',.7,{blur:.3,name:'芯'})
+],{cat:'リアル'}),
+ base('ガラス','#2f7fa6',{family:'Dela Gothic One',weight:400},[
+ S('#00141f',4,{dx:7,dy:13,blur:10,op:.15,name:'影'}),
+ F(sol('#e6fbff'),{dx:6,dy:11,blur:6,op:.5,name:'光の透け'}),
+ S('#0b4f6e',2.2,{op:.55,name:'厚み'}),
+ F(lin(160,[st('#ffffff',.45,0),st('#cdefff',.08,45),st('#ffffff',.22,100)],'char'),{fx:{t:'glass',a:.7},name:'ガラス'}),
+ F(sol('#ffffff'),{op:.35,blend:'overlay',fx:{t:'emboss',a:1,w:1.6,ee:40},name:'光と影'}),
+ S('#ffffff',.9,{op:.9,name:'ふち'})
+],{cat:'リアル'}),
+ base('ぷっくりプラ','#ffe7ef',{family:'M PLUS Rounded 1c',weight:900},[
+ S('#7a1030',4,{dx:2,dy:14,blur:12,op:.15,name:'影'}),
+ E('#b0154a',2,9,90,{name:'厚み'}),
+ S('#b0154a',2,{name:'ふち'}),
+ F(lin(180,[st('#ffa8c6',1,0),st('#ff5e95',1,50),st('#f0386f',1,100)],'char'),{fx:{t:'emboss',a:.6,w:2.6,ee:58},name:'プラ'}),
+ F(lin(180,[st('#ffffff',.55,0),st('#ffffff',.1,38),st('#ffffff',0,48)],'char'),{name:'つや'})
+],{cat:'リアル'}),
+ base('ストーン','#d8d2c6',{family:'Dela Gothic One',weight:400},[
+ S('#2b2620',5,{dx:3,dy:7,blur:7,op:.23,name:'影'}),
+ S('#5c564d',3.4,{name:'石のふち',fx:{t:'rough',a:.5}}),
+ F(lin(160,[st('#a9a398',1,0),st('#8a847a',1,55),st('#77726a',1,100)],'char'),{fx:{t:'grain',a:.9},name:'石'}),
+ F(sol('#5f5a52'),{op:.7,fx:{t:'grunge',a:1,seed:5},name:'まだら'}),
+ F(sol('#d2ccc0'),{op:.55,fx:{t:'grunge',a:1,seed:11},name:'明るいまだら'}),
+ F(sol('#8a7a66'),{op:.4,fx:{t:'watercolor',a:.6,seed:3},name:'石の色むら'}),
+ F(sol('#ffffff'),{op:.5,blend:'overlay',fx:{t:'emboss',a:.7,w:2.2,ee:40},name:'光と影'})
+],{cat:'リアル'}),
+ base('大理石','#3a3631',{family:'Shippori Mincho B1',weight:800},[
+ S('#000000',4,{dx:2,dy:6,blur:7,op:.15,name:'影'}),
+ E('#a39b8d',1.6,7,90,{name:'厚み'}),
+ S('#8d8577',2,{name:'ふち'}),
+ F(sol('#8f877a'),{name:'石目'}),
+ F(lin(160,[st('#fbf8f2',1,0),st('#e9e3d8',1,60),st('#d9d1c3',1,100)],'char'),{fx:{t:'crack',a:.15,seed:3},name:'大理石'}),
+ F(sol('#ffffff'),{op:.7,blend:'overlay',fx:{t:'emboss',a:.9,w:2.4,ee:40},name:'光と影'}),
+ F(sol('#000000'),{op:.5,blend:'screen',fx:{t:'emboss',a:1,w:2.4,ee:12},name:'つや'})
+],{cat:'リアル'}),
+ base('木彫り','#e9dcc6',{family:'Dela Gothic One',weight:400},[
+ S('#2a1608',5,{dx:3,dy:9,blur:8,op:.23,name:'影'}),
+ E('#3a1f0a',2.4,7,90,{name:'厚み'}),
+ S('#4a2a12',3.2,{name:'木のふち',fx:{t:'emboss',a:.6,w:1}}),
+ F(sol('#6b3a17'),{name:'木目の地'}),
+ F(lin(180,[st('#cc965a',1,0),st('#a8703a',1,100)],'char'),{fx:{t:'kasure',a:.45,seed:7},name:'木目'}),
+ F(sol('#4a240c'),{op:.6,fx:{t:'kasure',a:1,seed:13},name:'細い木目'}),
+ F(sol('#7a4a20'),{op:.5,blend:'multiply',fx:{t:'grain',a:1},name:'導管'}),
+ F(sol('#ffffff'),{op:.6,blend:'overlay',fx:{t:'emboss',a:.8,w:2.6,ee:40},name:'光と影'})
+],{cat:'リアル'}),
+ base('刺しゅうワッペン','#2f4a6d',{family:'M PLUS Rounded 1c',weight:900},[
+ S('#000000',11,{dx:2,dy:5,blur:5,op:.25,name:'影'}),
+ S('#7d0d1f',11,{name:'ふちの下'}),
+ S('#e03344',11,{dash:{len:.9,gap:.55,cap:'butt'},fx:{t:'chalk',a:.6,ca:0},name:'ふちの糸'}),
+ S('#3a0610',6.2,{op:.55,blur:.6,name:'縫い目の影'}),
+ S('#efe6d2',6,{fx:{t:'grain',a:.5},name:'地'}),
+ S('#000000',1.2,{op:.35,blur:.8,name:'糸の影'}),
+ F(sol('#c98a00'),{name:'糸の下'}),
+ F(sol('#ffd23a'),{fx:{t:'chalk',a:.9,ca:45},name:'糸'}),
+ F(sol('#ffffff'),{op:.5,blend:'overlay',fx:{t:'emboss',a:.7,w:1.4,ee:45},name:'ふくらみ'})
+],{cat:'リアル'}),
+ base('デニム','#efe9df',{family:'Dela Gothic One',weight:400},[
+ S('#0d1a2e',7,{dx:2,dy:6,blur:6,op:.20,name:'影'}),
+ S('#183260',7,{name:'デニムのふち'}),
+ F(sol('#1f3d70'),{name:'デニムの地'}),
+ F(sol('#6f92c6'),{op:.35,fx:{t:'chalk',a:.4,ca:45},name:'色落ち'}),
+ F(sol('#ffffff'),{op:.35,blend:'overlay',fx:{t:'emboss',a:.5,w:1.6,ee:50},name:'光と影'}),
+ S('#e8962f',.8,{dash:{len:3,gap:2,cap:'butt'},name:'ステッチ'})
+],{cat:'リアル'}),
+ base('段ボール','#ece6da',{family:'Dela Gothic One',weight:400},[
+ S('#3a2a14',4,{dx:3,dy:8,blur:8,op:.17,name:'影'}),
+ E('#6e4c20',2.4,11,90,{name:'厚み'}),
+ S('#6e4c20',4.2,{fx:{t:'rough',a:.3},name:'切り口'}),
+ S('#d4a466',4.2,{dash:{len:1.4,gap:1.1,cap:'butt'},name:'段の波'}),
+ F(lin(180,[st('#d6aa6c',1,0),st('#bf8f52',1,100)],'char'),{fx:{t:'grain',a:.45},name:'クラフト紙'}),
+ F(sol('#ffffff'),{op:.6,blend:'overlay',fx:{t:'emboss',a:.7,w:2.2,ee:45},name:'光と影'})
+],{cat:'リアル'}),
+ base('レザー','#e9e1d6',{family:'Dela Gothic One',weight:400},[
+ S('#1e0f06',6,{dx:2,dy:7,blur:7,op:.23,name:'影'}),
+ S('#5a2f14',6,{fx:{t:'grain',a:.6},name:'革のふち'}),
+ F(lin(180,[st('#8a4a22',1,0),st('#6a3415',1,100)],'char'),{fx:{t:'grain',a:.75},name:'革'}),
+ F(sol('#ffffff'),{op:.45,blend:'overlay',fx:{t:'emboss',a:.7,w:1.8,ee:45},name:'光と影'}),
+ S('#f1dfb8',.8,{dash:{len:3,gap:2,cap:'butt'},name:'ステッチ'})
+],{cat:'リアル'}),
+ base('氷','#1f4f7a',{family:'Dela Gothic One',weight:400},[
+ S('#001a33',4,{dx:4,dy:10,blur:9,op:.20,name:'影'}),
+ F(sol('#bfefff'),{dx:3,dy:7,blur:6,op:.4,name:'光の透け'}),
+ S('#e8fbff',2,{op:.85,blur:.4,name:'霜のふち'}),
+ F(lin(160,[st('#ffffff',.85,0),st('#bdeeff',.55,50),st('#8fd8f5',.6,100)],'char'),{fx:{t:'glass',a:.5},name:'氷'}),
+ F(sol('#ffffff'),{op:.7,fx:{t:'crack',a:.9,seed:5},blend:'screen',name:'ひび'}),
+ F(sol('#ffffff'),{op:.4,blend:'overlay',fx:{t:'emboss',a:.8,w:1.6,ee:45},name:'光と影'})
+],{cat:'リアル'})
+)}
 PRESETS.forEach(p=>{p.cat=p.cat||CATOF[p.name]||'その他'});
-const CATS=['すべて','ポップ','かわいい','光','高級','和','レトロ','質感','シンプル','フォト','マイスタイル'];let catSel='すべて';
+const CATS=['すべて','ポップ','かわいい','光','高級','リアル','和','レトロ','質感','シンプル','フォト','マイスタイル'];let catSel='すべて';
 const LS='decotype.styles.v1',$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const clone=o=>JSON.parse(JSON.stringify(o));
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
@@ -3357,7 +3563,7 @@ function gradEditor(L,i){const p=L.paint,b=`layers.${i}.paint`,k=Math.min(selSto
  <div style="text-align:right"><button type="button" class="btn sm" data-act="delstop" data-i="${i}" data-k="${k}"${p.stops.length<3?' disabled':''} data-tip="選択中の色をグラデーションから削除します（3色以上のとき）">${IC.del}この色を削除</button></div></div></div>
  ${p.kind==='linear'&&!(L.t==='stroke'&&p.span==='across')?DIAL('向き',`${b}.angle`,'grad','ドラッグでグラデーションの向きを変えます（Shiftで15°刻み）'):''}
  ${L.t==='fill'?SEGR('かける範囲',`${b}.span`,[['whole','文字全体','テキスト全体に1つのグラデーションをかけます',IC.whole],['char','1文字ずつ','1文字ごとに同じグラデーションを繰り返します',IC.char]],p.span):L.t==='stroke'&&p.kind!=='pattern'?SEGR('線への適用',`${b}.span`,[['whole','線内','線内：線全体に、角度の向きで1つのグラデーションをかけます',IC.whole],['across','パスに交差','文字のふち（左端の色）から線の外側（右端の色）へ、線の太さの中で色を変えます',IC.across]],p.span==='across'?'across':'whole'):''}`}
-const FXOPTS=[['none','なし'],['grunge','グランジ'],['kasure','カスレ'],['sumi','墨だまり'],['nijimi','にじみ'],['rough','ラフ（ガタガタ）'],['stamp','スタンプ（版画）'],['grain','ざらざら'],['zure','版ズレ'],['halftone','網点'],['lines','線の網'],['emboss','エンボス'],['pixel','モザイク'],['wobble','ゆらゆら'],['glitter','ラメ'],['splash','水しぶき'],['crack','ひび割れ'],['chalk','チョーク'],['watercolor','水彩'],['glass','ガラス']].map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
+const FXOPTS=[['none','なし'],['grunge','グランジ'],['kasure','カスレ'],['sumi','墨だまり'],['nijimi','にじみ'],['rough','ラフ（ガタガタ）'],['stamp','スタンプ（版画）'],['grain','ざらざら'],['zure','版ズレ'],['halftone','網点'],['lines','線の網'],['emboss','エンボス'],['pixel','モザイク'],['wobble','ゆらゆら'],['drip','とろける'],['glitter','ラメ'],['splash','水しぶき'],['crack','ひび割れ'],['chalk','チョーク'],['watercolor','水彩'],['glass','ガラス']].map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
 /* 色の種類：単色 ／ グラデーション・パターン（線形・円形・パターンを切り替え） */
 function kindSeg(pp,p,c0,gs){const k=p&&p.kind||'solid',gk=k!=='solid'?k:(p&&p.lk)||'linear',cs=(gs||[]).map(s=>s.c);
  const top=SEG(`${pp}.kind`,[['solid','単色','1色で塗ります',`<span class="sv" style="background:${esc(c0||'#888')}"></span>`],[gk,'グラデーション・パターン','色を変化させたり、模様で塗ったりします',`<span class="sv" style="background:linear-gradient(90deg,${cs.join(',')||'#f66,#66f'})"></span>`]],k==='solid'?'solid':gk);
@@ -4833,7 +5039,7 @@ async function openFiles(files){let n=0,bad=0,first=-1;for(const f of files){let
  if(first>=0&&first!==ti)switchTab(first);autosave(snap());touchUI();drawOv();tabsUI();thumbSoon();toast(n?`${n}個の作品を開きました`+(bad?`（${bad}個は読み取れませんでした）`:''):'deco mojicoのファイルではないようです')}
 function loadProject(text){openFiles([new File([text],'x.json')])}
 /* ---- 設計図（deco-spec）：AI などが「名前」で書いたデザインを、この画面で組み立てる。形式の説明は spec/README ---- */
-const SPEC_STYLE={"網点コミック":"halftone-comic","かすれ筆":"dry-brush","にじみインク":"bleeding-ink","ざら紙プリント":"rough-paper-print","ラフエッジ":"rough-edge","赤スタンプ":"red-stamp","青海波":"seigaiha","市松":"ichimatsu","水玉ポップ":"polka-pop","ギンガム":"gingham","ハート柄":"hearts","星くず":"stardust","切手風":"postage-stamp","白黒写真":"photo-black-and-white","インスタントカメラ":"photo-instant-camera","昔の写真":"photo-old","フィルム":"photo-film","ビビッド":"photo-vivid","トイカメラ":"photo-toy-camera","筆の額":"photo-brush-frame","ネオン": "neon", "ネオン管（塗り）": "neon-tube-filled", "チョコ": "chocolate", "ポップ二重縁": "pop-double-outline", "レインボー": "rainbow", "ゴールド": "gold", "キャンディ": "candy", "3D押し出し": "3d-extrude", "レトロ看板": "retro-sign", "ゆめかわ": "dreamy-pastel", "アイス": "ice", "レトロゲーム": "retro-game", "墨文字": "sumi-ink", "桜": "sakura", "いちごミルク": "strawberry-milk", "抹茶": "matcha", "クリスマス": "christmas", "ソーダ": "soda", "アメコミ": "comic", "ステッカー": "sticker", "ポップ3D": "pop-3d", "ハロウィン": "halloween", "夕焼け": "sunset", "炎": "fire", "グリッチ": "glitch", "宇宙": "space", "クローム": "chrome", "ローズゴールド": "rose-gold", "朱と金": "vermilion-and-gold", "金の筆": "gold-brush", "黒板チョーク": "chalkboard", "ストライプ": "stripes", "スタンプ": "stamp", "袋文字": "outlined", "白抜き": "knockout", "シンプル影": "simple-shadow", "マカロン": "macaron", "オーロラ": "aurora", "プラチナ": "platinum", "藍染": "indigo-dye", "昭和ポスター": "showa-poster", "アウトライン": "outline", "ビタミン": "vitamin", "ポップコーン": "popcorn", "サイダー": "soda-pop", "ミルクティー": "milk-tea", "ハチミツ": "honey", "わたあめ": "cotton-candy", "いちごチョコ": "strawberry-choco", "サイバー": "cyber", "ホログラム": "hologram", "夜桜ネオン": "night-sakura-neon", "ブラックゴールド": "black-gold", "シャンパン": "champagne", "エメラルド": "emerald", "祭り": "festival", "和モダン": "wa-modern", "桜餅": "sakura-mochi", "ネオ昭和": "neo-showa", "喫茶店": "retro-cafe", "アメリカン": "american", "ふち太": "bold-outline", "グレー立体": "gray-3d", "ざらざらポップ": "grainy-pop", "クレヨン": "crayon", "シルクスクリーン": "silkscreen", "トロピカル": "tropical", "ブラックライト": "blacklight", "ロイヤルパープル": "royal-purple", "サファイア": "sapphire", "ルビー": "ruby", "パール": "pearl", "ブロンズ": "bronze", "紅白": "red-and-white", "ダイナー": "diner", "リソグラフ": "risograph"};
+const SPEC_STYLE={"網点コミック":"halftone-comic","かすれ筆":"dry-brush","にじみインク":"bleeding-ink","ざら紙プリント":"rough-paper-print","ラフエッジ":"rough-edge","赤スタンプ":"red-stamp","青海波":"seigaiha","市松":"ichimatsu","水玉ポップ":"polka-pop","ギンガム":"gingham","ハート柄":"hearts","星くず":"stardust","切手風":"postage-stamp","白黒写真":"photo-black-and-white","インスタントカメラ":"photo-instant-camera","昔の写真":"photo-old","フィルム":"photo-film","ビビッド":"photo-vivid","トイカメラ":"photo-toy-camera","筆の額":"photo-brush-frame","ネオン": "neon", "ネオン管（塗り）": "neon-tube-filled", "チョコ": "chocolate", "ポップ二重縁": "pop-double-outline", "レインボー": "rainbow", "ゴールド": "gold", "キャンディ": "candy", "3D押し出し": "3d-extrude", "レトロ看板": "retro-sign", "ゆめかわ": "dreamy-pastel", "アイス": "ice", "レトロゲーム": "retro-game", "墨文字": "sumi-ink", "桜": "sakura", "いちごミルク": "strawberry-milk", "抹茶": "matcha", "クリスマス": "christmas", "ソーダ": "soda", "アメコミ": "comic", "ステッカー": "sticker", "ポップ3D": "pop-3d", "ハロウィン": "halloween", "夕焼け": "sunset", "炎": "fire", "グリッチ": "glitch", "宇宙": "space", "クローム": "chrome", "ローズゴールド": "rose-gold", "朱と金": "vermilion-and-gold", "金の筆": "gold-brush", "黒板チョーク": "chalkboard", "ストライプ": "stripes", "スタンプ": "stamp", "袋文字": "outlined", "白抜き": "knockout", "シンプル影": "simple-shadow", "マカロン": "macaron", "オーロラ": "aurora", "プラチナ": "platinum", "藍染": "indigo-dye", "昭和ポスター": "showa-poster", "アウトライン": "outline", "ビタミン": "vitamin", "ポップコーン": "popcorn", "サイダー": "soda-pop", "ミルクティー": "milk-tea", "ハチミツ": "honey", "わたあめ": "cotton-candy", "いちごチョコ": "strawberry-choco", "サイバー": "cyber", "ホログラム": "hologram", "夜桜ネオン": "night-sakura-neon", "ブラックゴールド": "black-gold", "シャンパン": "champagne", "エメラルド": "emerald", "祭り": "festival", "和モダン": "wa-modern", "桜餅": "sakura-mochi", "ネオ昭和": "neo-showa", "喫茶店": "retro-cafe", "アメリカン": "american", "ふち太": "bold-outline", "グレー立体": "gray-3d", "ざらざらポップ": "grainy-pop", "クレヨン": "crayon", "シルクスクリーン": "silkscreen", "トロピカル": "tropical", "ブラックライト": "blacklight", "ロイヤルパープル": "royal-purple", "サファイア": "sapphire", "ルビー": "ruby", "パール": "pearl", "ブロンズ": "bronze", "紅白": "red-and-white", "ダイナー": "diner", "リソグラフ": "risograph", "金ピカ": "real-gold", "ネオン管": "real-neon", "ガラス": "real-glass", "ぷっくりプラ": "real-plastic", "ストーン": "real-stone", "大理石": "real-marble", "木彫り": "real-wood", "刺しゅうワッペン": "real-patch", "錆びた鉄": "real-rust", "クッキー": "real-cookie", "チョコレート": "real-chocolate", "はちみつ": "real-honey", "ドーナツ": "real-donut", "マシュマロ": "real-marshmallow", "抹茶パウダー": "real-matcha", "デニム": "real-denim", "段ボール": "real-cardboard", "レザー": "real-leather", "氷": "real-ice", "ケーキ": "real-cake", "純金": "real-puregold", "金箔": "real-goldleaf"};
 const SPEC_SIZES={'standard':[800,480],'sns-square':[1080,1080],'sns-portrait':[1080,1350],'story':[1080,1920],'ogp':[1200,630],'youtube-thumbnail':[1280,720],'full-hd':[1920,1080],'x-header':[1500,500],'wide-banner':[728,90],'rectangle':[300,250],'a4-portrait':[595,842]};
 function specPresetIndex(st){if(st==null||st==='')return -1;const s=String(st).trim();let i=PRESETS.findIndex(p=>!p.hide&&(SPEC_STYLE[p.name]===s.toLowerCase()||p.name===s));if(i<0&&/^p\d+$/.test(s))i=+s.slice(1);return i>=0&&PRESETS[i]?i:-1}
 function specNear(s,list){s=String(s||'').toLowerCase();return list.map(x=>[x,[...x].filter((c,i)=>s.includes(c)).length/Math.max(x.length,s.length)+(x.startsWith(s.slice(0,3))?.3:0)]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0])}
@@ -6762,7 +6968,7 @@ async function rasterObj(o,S,only){const D=o.el&&o.el.layout;if(!D)return null;c
  const cw=(W+2*MG)*S,ch=(H+2*MG)*S,oc=mkCv(cw,ch),ox=oc.getContext('2d'),base=[S,0,0,S,MG*S,MG*S],mz=mkCv(1,1).getContext('2d');
  const LS=st.layers||[],emoDeco=st.font&&st.font.emoji==='deco';let chosen=-1;const lastFT=LS.map((L,k)=>L.on!==false&&(L.t||'fill')==='fill'?k:-1).reduce((a,b)=>Math.max(a,b),-1);LS.forEach((L,i)=>{if(L.on!==false&&L.t==='fill'&&(!L.blend||L.blend==='normal'))chosen=i});
  if(D.box&&!only)boxRasterFx(ox,base,D,S);
- for(const [li,L] of LS.entries()){if(L.on===false||(only&&!only.has(li)))continue;const lc=mkCv(cw,ch),c=lc.getContext('2d'),isS=L.t!=='fill',p=L.paint||{},ldx=(+L.dx||0)*u*mD,ldy=(+L.dy||0)*u*mD;c.textBaseline='alphabetic';c.textAlign='left';const RM=DecoText.util.ringOf(L,li,lastFT,false,DecoText.util.fillCov(LS,li)),RW=RM==='inside'||RM==='outside',mk=RW?mkCv(cw,ch).getContext('2d'):null;if(mk){mk.textBaseline='alphabetic';mk.textAlign='left'}
+ for(const [li,L] of LS.entries()){if(L.on===false||(only&&!only.has(li)))continue;const lc=mkCv(cw,ch),c=lc.getContext('2d'),isS=L.t!=='fill',p=L.paint||{},ldx=(+L.dx||0)*u*mD,ldy=(+L.dy||0)*u*mD;c.textBaseline='alphabetic';c.textAlign='left';const DSH=L.t==='stroke'&&!D.vert&&L.dash&&+L.dash.len>0,RM=DSH?null:DecoText.util.ringOf(L,li,lastFT,false,DecoText.util.fillCov(LS,li)),RW=RM==='inside'||RM==='outside',mk=RW?mkCv(cw,ch).getContext('2d'):null;if(mk){mk.textBaseline='alphabetic';mk.textAlign='left'}
   D.m.forEach((g,j)=>{if(!g.c.trim())return;const t=st.touch&&st.touch[j],ov=t&&t.ov&&L.id&&t.ov[L.id];if(ov&&ov.on===false)return;const font=fontOf(j);c.font=font;
    let px=0;if(D.palt){mz.font=font;px=(g.w-trk-mz.measureText(g.c).width)/2}
    const VV=vertXY(D,g,font,fpx*(g.fs||(t&&+t.fs)||1),mz,px),VT=VV.T,X=VV.X,Y=VV.Y,setT=(ex,ey)=>c.setTransform(...U.chain(base,U.Tm(ldx+ex,ldy+ey),U.Tm(g.l,g.t),g.M,U.Tm(-g.l,-g.t),VT)),oc2=ov&&ov.c?U.col(ov.c,1,hue):null;
@@ -6775,7 +6981,9 @@ async function rasterObj(o,S,only){const D=o.el&&o.el.layout;if(!D)return null;c
     tx.globalCompositeOperation='source-in';tx.setTransform(...T(0,0));let fs=oc2||(isS?U.col(L.c,1,hue):p.kind==='solid'?U.col(p.c,1,hue):p.kind==='pattern'&&PIM.get(p)?patFill(tx,PIM.get(p),S):null);
     if(!fs){const bx=p.span!=='char'?DecoText.util.inkBox(D.m,fpx,W,H):[g.l-PD,g.t-PD,g.w+2*PD,g.h+2*PD];let gr;if(p.kind==='radial'){const cx=bx[0]+bx[2]/2,cy=bx[1]+bx[3]*.35;gr=tx.createRadialGradient(cx,cy,0,cx,cy,Math.hypot(bx[2]/2,bx[3]*.65))}else{const q=gradXY(p.angle||0,...bx);gr=tx.createLinearGradient(q[0],q[1],q[2],q[3])}U.sorted(p).forEach(s2=>gr.addColorStop(clamp(s2.p/100,0,1),U.col(s2.c,s2.a,hue)));fs=gr}
     tx.fillStyle=fs;tx.fillRect(-1e5,-1e5,2e5,2e5);c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(tc,0,0);c.restore();return}
-   if(isS){const col=oc2||U.col(L.c,1,hue),w=(L.t==='stroke'?Math.max(.5,ov&&ov.w!=null?+ov.w:+L.w||0):(ov&&ov.w!=null?+ov.w:+L.w||0))*u*mL;c.lineJoin=L.join==='miter'?'miter':'round';c.miterLimit=4;c.lineWidth=(RW?4:2)*w;c.strokeStyle=col;c.fillStyle=col;
+   if(isS){const col=oc2||U.col(L.c,1,hue),w=(L.t==='stroke'?Math.max(.5,ov&&ov.w!=null?+ov.w:+L.w||0):(ov&&ov.w!=null?+ov.w:+L.w||0))*u*mL;
+    /* 破線の線（ステッチなど）：画面と同じく、輪郭を破線でなぞるだけ */
+    if(DSH){c.lineJoin='round';c.lineCap=L.dash.cap||'round';c.lineWidth=2*w;c.strokeStyle=col;c.setLineDash([+L.dash.len*u*mL,(+L.dash.gap>0?+L.dash.gap:+L.dash.len)*u*mL]);setT(0,0);c.strokeText(g.c,X,Y);c.setLineDash([]);c.lineCap='butt';return}c.lineJoin=L.join==='miter'?'miter':'round';c.miterLimit=4;c.lineWidth=(RW?4:2)*w;c.strokeStyle=col;c.fillStyle=col;
     const draw=(ex,ey)=>{setT(ex,ey);if(w>0)c.strokeText(g.c,X,Y);if(w>2&&RM!=='inside'&&c.lineJoin==='round'){/* 太い線で文字の穴（Oの中など）に点が残らないよう、線の内側を塗り重ねる */for(const[f,n]of[[.72,16],[.4,8]])for(let k=0;k<n;k++){const q=k/n*2*Math.PI;setT(ex+Math.cos(q)*w*f,ey+Math.sin(q)*w*f);c.fillText(g.c,X,Y)}setT(ex,ey)}if(RM){if(mk){mk.font=c.font;mk.setTransform(c.getTransform());mk.fillText(g.c,X,Y)}}else c.fillText(g.c,X,Y)};
     if(L.t==='extrude'&&+L.depth){const Dp=+L.depth*u*mD,a=(L.ang??90)*Math.PI/180;for(let k=Dp;k>0;k-=1)draw(Math.cos(a)*k,Math.sin(a)*k)}draw(0,0)}
    else{let fill;setT(0,0);const off=(+L.off||0)*u*mL;if(oc2)fill=oc2;else if(p.kind==='solid')fill=U.col(p.c,1,hue);else if(p.kind==='pattern'&&PIM.get(p))fill=patFill(c,PIM.get(p),S);else{const bx=p.span!=='char'?DecoText.util.inkBox(D.m,fpx,W,H):[g.l-PD,g.t-PD,g.w+2*PD,g.h+2*PD];let gr;if(p.kind==='radial'){const cx=bx[0]+bx[2]/2,cy=bx[1]+bx[3]*.35;gr=c.createRadialGradient(cx,cy,0,cx,cy,Math.hypot(bx[2]/2,bx[3]*.65))}else{const q=gradXY(p.angle||0,...bx);gr=c.createLinearGradient(q[0],q[1],q[2],q[3])}U.sorted(p).forEach(s=>gr.addColorStop(clamp(s.p/100,0,1),U.col(s.c,s.a,hue)));fill=gr}c.fillStyle=fill;c.fillText(g.c,X,Y);if(off>0){c.lineJoin='round';c.lineWidth=2*off;c.strokeStyle=fill;c.strokeText(g.c,X,Y)}else if(off<0){c.save();c.globalCompositeOperation='destination-out';c.lineJoin='round';c.lineWidth=-2*off;c.strokeStyle='#000';c.strokeText(g.c,X,Y);c.restore()}}});
