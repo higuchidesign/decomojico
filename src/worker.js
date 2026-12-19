@@ -2,6 +2,7 @@
 //  /api/presence … WebSocket で接続中の人数 {"n":数} を全員に配る
 //  /api/book/*   … シールブック（シールの保存・移動・削除、ページ、リアルタイム更新）
 //  /book         … シールブックの画面（public/book.html）
+//  /api/share    … リンクで共有（作品を預かって短縮アドレスにする）　/s/<id> … 短縮アドレス（アプリを開いて作品を読み込む）
 
 export class Presence {
   constructor(state) { this.state = state; }
@@ -169,6 +170,44 @@ export class Book {
   async webSocketClose(ws, code) { try { ws.close(code === 1005 ? 1000 : code, "bye"); } catch (e) {} }
 }
 
+
+// リンクで共有：作品ファイル（DECOMOJICO/… の .decomoji と同じ中身）を預かり、短いIDを返す
+const SHARE = { max: 2 * 1024 * 1024, perHour: 30 };
+const B62 = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+function sid(n) { const b = crypto.getRandomValues(new Uint8Array(n)); let s = ""; for (const x of b) s += B62[x % 62]; return s; }
+export class Share {
+  constructor(state, env) {
+    this.state = state; this.sql = state.storage.sql;
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS links(id TEXT PRIMARY KEY, data BLOB, size INTEGER, ip TEXT, at INTEGER)`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS posts(ip TEXT, at INTEGER)`);
+  }
+  async fetch(req) {
+    const url = new URL(req.url), M = req.method;
+    try {
+      let m;
+      if ((m = url.pathname.match(/^\/api\/share\/([A-Za-z0-9]{6,24})$/)) && M === "GET") {
+        const r = this.sql.exec(`SELECT data FROM links WHERE id=?`, m[1]).toArray()[0];
+        if (!r) return err("not found", 404);
+        return new Response(r.data, { headers: { "content-type": "application/octet-stream", "cache-control": "public, max-age=86400", "x-content-type-options": "nosniff" } });
+      }
+      if (url.pathname === "/api/share" && M === "POST") {
+        const ip = req.headers.get("x-ip") || "?", now = Date.now();
+        this.sql.exec(`DELETE FROM posts WHERE at<?`, now - 3600_000);
+        if (this.sql.exec(`SELECT COUNT(*) AS n FROM posts WHERE ip=?`, ip).one().n >= SHARE.perHour) return err("短縮アドレスを作る回数が多すぎます。しばらくしてからもう一度どうぞ", 429);
+        const buf = new Uint8Array(await req.arrayBuffer());
+        if (buf.length > SHARE.max) return err("作品が大きすぎます（2MBまで）。画像を減らすか、ファイルで保存して送ってください", 413);
+        const head = new TextDecoder().decode(buf.slice(0, 11));
+        if (buf.length < 16 || head !== "DECOMOJICO/") return err("deco mojico の作品ではないようです");
+        let id = sid(8); while (this.sql.exec(`SELECT id FROM links WHERE id=?`, id).toArray().length) id = sid(8);
+        this.sql.exec(`INSERT INTO links(id,data,size,ip,at) VALUES (?,?,?,?,?)`, id, buf.buffer, buf.length, ip, now);
+        this.sql.exec(`INSERT INTO posts(ip,at) VALUES (?,?)`, ip, now);
+        return json({ ok: true, id });
+      }
+      return err("not found", 404);
+    } catch (e) { return err("サーバーで問題が起きました", 500); }
+  }
+}
+
 const OG_KEYS = new Set(["kawaii", "cool", "business", "wa", "party", "retro", "luxury", "natural", "neon", "pastel", "wa-modern", "showa", "comic", "soda", "black-gold", "chalkboard", "rainbow", "space"]);
 
 export default {
@@ -213,6 +252,16 @@ export default {
         .transform(res);
       const h = new Headers(out.headers); h.set("cache-control", "public, max-age=300");
       return new Response(out.body, { status: out.status, headers: h });
+    }
+    // 短縮アドレス：/s/<id> → アプリを開いて、預かった作品を読み込む
+    { const sm = url.pathname.match(/^\/s\/([A-Za-z0-9]{6,24})\/?$/); if (sm) return Response.redirect(new URL("/#s=" + sm[1], url).toString(), 302); }
+    if (url.pathname === "/api/share" || url.pathname.startsWith("/api/share/")) {
+      const cors = { "access-control-allow-origin": "*", "access-control-allow-methods": "GET, POST, OPTIONS", "access-control-allow-headers": "content-type", "access-control-max-age": "86400" };
+      if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+      const h = new Headers(request.headers); h.set("x-ip", request.headers.get("cf-connecting-ip") || "?");
+      const res = await env.SHARE.get(env.SHARE.idFromName("global")).fetch(new Request(request, { headers: h }));
+      const rh = new Headers(res.headers); for (const k in cors) rh.set(k, cors[k]);
+      return new Response(res.body, { status: res.status, headers: rh });
     }
     if (url.pathname === "/api/presence") {
       return env.PRESENCE.get(env.PRESENCE.idFromName("global")).fetch(request);

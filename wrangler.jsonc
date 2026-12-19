@@ -14,11 +14,13 @@
   "durable_objects": {
     "bindings": [
       { "name": "PRESENCE", "class_name": "Presence" },
-      { "name": "BOOK", "class_name": "Book" }
+      { "name": "BOOK", "class_name": "Book" },
+      { "name": "SHARE", "class_name": "Share" }
     ]
   },
   "migrations": [
     { "tag": "v1", "new_sqlite_classes": ["Presence"] },
-    { "tag": "v2", "new_sqlite_classes": ["Book"] }
+    { "tag": "v2", "new_sqlite_classes": ["Book"] },
+    { "tag": "v3", "new_sqlite_classes": ["Share"] }
   ]
 }
