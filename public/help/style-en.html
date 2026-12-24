@@ -62,8 +62,9 @@
 <div class="two">
 <figure class="narrow"><img src="img/styles.png" alt="Graphic styles in the left panel" loading="lazy"><figcaption>Graphic styles in the left panel</figcaption><ol class="legend"><li>Fill and stroke colors</li><li>Sample size (L / M / S) and Collapse all</li><li>Categories (click to open or close; drag the handle on the left to reorder)</li></ol></figure>
 <div>
-<p>Click a sample to apply that style to the selected text or shape. Styles are grouped into Pop, Cute, Glow, Luxury, Realistic, Japanese, Retro, Texture, Simple and Photo — 122 in all.</p>
+<p>Click a sample to apply that style to the selected text or shape. Styles are grouped into Pop, Cute, Glow, Luxury, Realistic, Comic, Japanese, Retro, Texture, Simple and Photo — 134 in all.</p>
 <p><span class="ui">Realistic</span> styles look like real materials: gold, rusty iron, foods such as chocolate and cake, neon tubes, wood, stone, fabric, leather and more. They stack many strokes and fills and use light and shade, thickness and dashed stitching for texture, so you can change each layer’s color and strength in Appearance to make your own material.</p>
+<p><span class="ui">Comic</span> styles look like the hand-drawn sound effects in manga, such as Dodoon, Gogogo, Zuba, Pika and Gaan (12 styles). They fill the letters with screentones such as halftone, cross-hatching and focus lines, and combine white and black double outlines, a black extrusion and perspective warps.</p>
 <ul>
 <li>Turn off <span class="ui">Change font when choosing a graphic style</span> in the object bar below to change only the decoration and keep the font.</li>
 <li>Save the current style as a “My style” with <span class="ui">Register style</span> at the bottom of the left panel. Styles can also be saved, shared and loaded as JSON.</li>
@@ -72,7 +73,7 @@
 <div class="demo" id="try-style" data-demo="style"></div>
 
 <h2 id="s2">Fill and stroke colors</h2>
-<p>In the color boxes at the top left, the front one is the <span class="ui">Fill</span> color and the back one is the <span class="ui">Stroke</span> color. Press one to open the swatches and choose a solid color, gradient or pattern. <kbd>X</kbd> swaps fill and stroke, and <kbd>Shift</kbd>+<kbd>X</kbd> resets them to a white fill and black stroke.</p>
+<p>In the color boxes at the top left, the front one is the <span class="ui">Fill</span> color and the back one is the <span class="ui">Stroke</span> color. Press one to open the swatches and choose a solid color, gradient, pattern or screentone. <kbd>X</kbd> swaps fill and stroke, and <kbd>Shift</kbd>+<kbd>X</kbd> resets them to a white fill and black stroke.</p>
 <figure class="mid"><img src="img/bg_swatch.png" alt="Swatches (shown here for the background color)" loading="lazy"><figcaption>Swatches (shown here for the background color)</figcaption></figure>
 <ul>
 <li>Choose from color sets such as <span class="ui">Basic</span>, <span class="ui">Pastel</span>, <span class="ui">Vivid</span>, <span class="ui">Muted</span>, <span class="ui">Japanese colors</span> and <span class="ui">Monotone</span>.</li>
@@ -80,6 +81,9 @@
 <li>In a gradient, click the bar to add a color, drag a stop left or right to move it, or pull it down to remove it.</li>
 </ul>
 <div class="demo" id="try-color" data-demo="color"></div>
+<h3 id="tone">Screentones (manga tones)</h3>
+<p><span class="ui">Screentone</span> in the swatches (next to Pattern) fills with patterns like manga screentones. There are 12 kinds: focus lines, horizontal focus lines, burst flash, urchin flash, speed lines, lightning, halftone, halftone gradient, parallel lines, sand grain, cross-hatching and sparkles. Like patterns, they take two colors (transparent too). Use them for fills and strokes of text and shapes, and for slide backgrounds.</p>
+<p>While a shape is selected and the swatches are open, the sliders and green diamonds below the shape switch to <span class="ui">Fill adjustment</span>. Change the number of lines, the center, the variation in length and spacing, the angle and more; drag the green diamonds to move the center of focus lines or turn speed lines and lightning (for text, only the sliders appear).</p>
 
 <h2 id="appearance">Appearance (stacked layers)</h2>
 <figure class="mid"><img src="img/panel_appearance.png" alt="Appearance in the right panel" loading="lazy"><figcaption>Appearance in the right panel</figcaption><ol class="legend"><li>Add a layer: fill, stroke, shadow, extrusion</li><li>Layer list: higher layers are in front. Drag the handle on the left to reorder, the eye to show or hide, ☰ to duplicate or delete</li></ol></figure>
@@ -87,7 +91,7 @@
 <div class="demo" id="try-appearance" data-demo="appearance"></div>
 <table>
 <tr><th>Layer</th><th>What it does</th></tr>
-<tr><td>Fill</td><td>The inside of the text. Solid color, gradient (linear or radial) or pattern (dots, stripes, Japanese patterns and more). Gradients can span the whole text or each character</td></tr>
+<tr><td>Fill</td><td>The inside of the text. Solid color, gradient (linear or radial), pattern (dots, stripes, Japanese patterns and more) or screentone (focus lines, halftone and more). Gradients can span the whole text or each character</td></tr>
 <tr><td>Stroke</td><td>The outline around the text. Width and corner shape (round or sharp). Stack outlines for double or triple borders</td></tr>
 <tr><td>Shadow</td><td>A copy drawn at an offset. Offset, blur and glow (makes the edges shine)</td></tr>
 <tr><td>Extrusion</td><td>Extends the outline in a direction to make it 3D. Direction (dial) and depth</td></tr>

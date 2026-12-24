@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>アニメーション ｜ deco mojico ヘルプ</title><meta name="description" content="文字・図形・画像に、登場・強調・退場の動きを付けます。動きは選ぶだけで、時間や順番もあとから変えられます。">
+<title>アニメーション ｜ deco mojico ヘルプ</title><meta name="description" content="文字・図形・画像に、登場・強調・退場の動きを付けます。最初から動きの付いた素材「モーション」72種類と、モーショングループの使い方も。">
 <link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="help.css"><script>(function(){try{if(window.parent===window)return;var r=document.documentElement;r.classList.add('emb');var v=JSON.parse(localStorage.getItem('decomojico.helptheme')||'null');if(!v)return;['acc','ink','sub','line','bg','panel','soft','code'].forEach(function(k){if(v[k])r.style.setProperty('--'+k,v[k])});if(v.dark){r.classList.add('dark');r.style.colorScheme='dark'}r.style.background=v.bg||v.panel||''}catch(e){}})()</script></head>
 <body>
 <header class="top"><button class="menu" type="button" aria-label="目次">☰ 目次</button><div class="lang" translate="no"><a href="anim.html" aria-current="true" lang="ja">日本語</a><a href="anim-en.html" lang="en">English</a></div><span class="tag">ヘルプ</span><span class="sp"></span><div class="srch" role="search"><input type="search" placeholder="ヘルプを検索（例：縦書き、透過、ワープ）" aria-label="ヘルプを検索" autocomplete="off"><div class="hsr" hidden></div></div><a class="open" href="../index.html" target="_blank" rel="noopener">ツールを開く</a></header>
@@ -83,6 +83,17 @@
 <h2 id="s6">テンプレートから動き付きで始める</h2>
 <p>テンプレートの一覧で <b>▶ 動き</b> のマークが付いているものは、開くと動きも付きます。マウスを乗せると動きを確かめられます。動きを付けたくないときは、一覧の上の <span class="ui">動きも付ける</span> のチェックを外します。</p>
 
+<h2 id="s7">モーション（最初から動きが付いた素材）</h2>
+<p>ツールボックスの図形の下にある <span class="ui">モーション</span> を押すと、金額・日付・お知らせ・キーワードなどに使える、最初から動きの付いた素材の一覧が開きます。<span class="ui">価格・セール</span>・<span class="ui">日付・時間</span>・<span class="ui">お知らせ</span>・<span class="ui">キーワード</span>・<span class="ui">数字・実績</span>・<span class="ui">リアクション</span> の6つのタブに、全部で72種類あります。一覧で動きを見ながら選び、クリックするか、キャンバスへドラッグして置きます。</p>
+<p>置いたモーションは「モーショングループ」になっていて、置くとすぐ <span class="ui">文字を差し替え</span> の欄が出ます。ここに打ち込むと、動きはそのままで文字だけが変わります。グループを開かずに、値段や日付を自分の内容に書き換えられます。</p>
+<div class="tip"><b>マイモーション</b>自分で作ったモーショングループは、<span class="ui">マイモーションに登録</span> で保存すると、ツールボックスの <span class="ui">モーション</span> からいつでも使えます。</div>
+<h2 id="s8">モーショングループ</h2>
+<p>モーショングループは、中のオブジェクトの1つずつに動きを付けたまま、まとめて扱えるグループです。中の動きは、グループが出てくるときを0秒として進みます。<span class="ui">グループを開く</span> と中の動きを編集でき、タイムラインと順番のリストでは、グループの見出しの下にまとめて表示されます。</p>
+<ul>
+<li><b>始まり方：</b>グループごとに、クリック・直後・同時と遅れを選べます。「同時」にすると、前のグループと一緒に再生されます。順番のリストのグループの見出しと、グループを選んだときのパネルで切り替えられます。</li>
+<li><b>長さ・ループ：</b>長さを決めると、その時間でグループが終わります。ループと組み合わせると、その間くり返します。</li>
+<li><b>速さ：</b>タイムラインでグループのバーの端をドラッグすると、中の動き全体の速さが変わります。</li>
+</ul>
 <div class="pn"><a href="auto.html"><small>← 前へ</small>テンプレートとサンプル</a><a class="nx" href="pages.html"><small>次へ →</small>ページ・トランジション・音楽</a></div>
 </main></div>
 <footer>deco mojico ヘルプ ・ by higuchidesign ・ <a href="https://x.com/higuchidesign" target="_blank" rel="noopener">X @higuchidesign</a></footer>

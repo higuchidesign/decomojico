@@ -83,7 +83,7 @@
 <tr><td>Embed code</td><td>Code you can paste into a web page (drawn with JavaScript)</td></tr>
 <tr><td>Static HTML (no JS)</td><td>HTML for places where scripts can’t run</td></tr>
 <tr><td>The library itself and style JSON</td><td>Files for using deco mojico lettering on your own site</td></tr>
-<tr><td>SVG (for Illustrator)</td><td>An SVG you can open in Illustrator. Choose whether to outline the text or keep it as text. Placed images are embedded in the file. Items with depth rotation or extrusion can't be expressed in SVG, so they are embedded as images that look exactly as on screen</td></tr>
+<tr><td>SVG (for Illustrator)</td><td>An SVG you can open in Illustrator. Choose whether to outline the text or keep it as text. Placed images are embedded in the file. Items with depth rotation or extrusion can't be expressed in SVG, so they are embedded as images that look exactly as on screen. Effects such as emboss, grain and halftone, and blend modes such as Screen and Multiply, are embedded as images one layer at a time</td></tr>
 </table>
 
 <h2 id="s3">Copy image</h2>
@@ -112,6 +112,8 @@
 <h2 id="s5">Working with Illustrator</h2>
 <ul>
 <li><b>To Illustrator</b>: save with <span class="ui">SVG (for Illustrator)</span> in the export panel and open it in Illustrator. Text (or outlines) and shapes come in as paths, and gradients stay editable.</li>
+<li><b>What Illustrator can’t reproduce</b>: layer effects such as emboss, glitter, grain, grunge, dry brush, cracks and halftone, and blend modes such as Screen, Multiply and Overlay, can’t be represented in Illustrator. When you export or copy as SVG, only the layers (fills or strokes) with effects are embedded as images that look the same as on screen, in the same position. Image layers get “(image)” added to their names, such as “Fill (image)”. Layers without effects stay editable as paths. Screentones come in as clip groups cut to the shape. Blur and glow come in as SVG filters.</li>
+<li><b>Outlining text is recommended</b>: so that image layers and path layers line up exactly, use <span class="ui">Copy selection only as SVG (outline text)</span>, or outline text when exporting. With live text, image layers can shift if Illustrator doesn’t have the same font.</li>
 <li><b>From Illustrator</b>: in Illustrator choose File → Export → Export As…, pick “SVG”, set Font to “SVG” in the SVG options, then open the file with <span class="ui">Open ▾</span> → <span class="ui">Import from SVG…</span>. Text comes in as editable text, shapes stay as paths, and drop shadows and glows become shadow layers. You can also paste what you copy in Illustrator directly.</li>
 </ul>
 
