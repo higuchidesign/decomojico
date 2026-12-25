@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>作品の引っ越し｜deco mojico</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+:root{--bg:#f6f3ee;--panel:#fff;--ink:#2a2522;--sub:#7a716b;--line:#e6dfd7;--acc:#e2462c}
+@media(prefers-color-scheme:dark){:root{--bg:#1d1b1a;--panel:#2a2726;--ink:#f2eee9;--sub:#a59d96;--line:#3d3937}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:15px/1.7 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;padding:20px}
+.card{width:min(480px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 20px 50px -30px #0006;text-align:center}
+.logo{font-weight:800;font-size:22px;margin:0 0 10px}.logo span{color:var(--acc)}
+h1{font-size:17px;margin:0 0 8px}p{margin:0 0 10px}.sub{color:var(--sub);font-size:13px}
+.spin{width:26px;height:26px;margin:6px auto 14px;border:3px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:r .8s linear infinite}@keyframes r{to{transform:rotate(1turn)}}
+a.btn{display:inline-block;margin-top:8px;background:var(--acc);color:#fff;font-weight:700;padding:10px 18px;border-radius:12px;text-decoration:none}
+</style>
+</head>
+<body>
+<main class="card">
+  <p class="logo">deco<span>.</span>mojico</p>
+  <div class="spin" id="spin" aria-hidden="true"></div>
+  <h1 id="h">作品と設定を取り込んでいます…</h1>
+  <p class="sub" id="m">Importing your work from the old address…</p>
+  <div id="row"></div>
+</main>
+<script>
+/* 前のアドレス（workers.dev）の move.html から送られた作品と設定を、このアドレスに取り込んでトップへ移る。
+   データは Worker（/move）がこのページに埋め込む。サーバーには保存しない。
+   ・作業中の作品：このアドレスにある作品は消さず、前のアドレスの作品をタブとして後ろに足す
+   ・設定（localStorage）と、そのほかの保存データ（IndexedDB）：このアドレスにまだないものだけ入れる */
+(async () => {
+  const AS = 'decotype.autosave.v1';
+  const OLD = /^https:\/\/decomojico\.[a-z0-9-]+\.workers\.dev$/;
+  const $ = (s) => document.querySelector(s);
+  const done = (h, m, auto) => { $('#spin').hidden = true; $('#h').textContent = h; $('#m').textContent = m; $('#row').innerHTML = '<a class="btn" href="/">deco mojico を開く</a>'; if (auto) setTimeout(() => location.replace('/'), 1800); };
+  const parse = (x) => { try { return typeof x === 'string' ? JSON.parse(x) : x; } catch (_) { return null; } };
+  const el = document.getElementById('movedata');
+  const data = el && parse(el.textContent);
+  if (!data || !OLD.test(data.from || '')) { history.replaceState(null, '', '/import.html'); return done('取り込むデータがありません', 'deco mojico を開いてお使いください。'); }
+  history.replaceState(null, '', '/import.html'); // 再読み込みでもう一度送らないように
+  const idbOpen = () => new Promise((res, rej) => { const r = indexedDB.open('decomojico', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+  const get = (db, k) => new Promise((res) => { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(undefined); });
+  const put = (db, k, v) => new Promise((res, rej) => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = res; t.onerror = () => rej(t.error); t.onabort = () => rej(t.error); });
+  const tabsOf = (a, label) => !a ? [] : (Array.isArray(a.tabs) && a.tabs.length ? a.tabs : (a.d ? [{ name: label, snap: a.d }] : []));
+  try {
+    const db = await idbOpen();
+    const idbMap = new Map(Array.isArray(data.idb) ? data.idb : []);
+    const L = data.ls || {};
+    let oldAuto = parse(L[AS]); if (oldAuto && oldAuto.idb) oldAuto = parse(idbMap.get(AS));
+    const oldTabs = tabsOf(oldAuto, '前のアドレスの作品');
+    let cur = parse(localStorage.getItem(AS)); if (cur && cur.idb) cur = parse(await get(db, AS));
+    if (oldTabs.length) {
+      const curTabs = tabsOf(cur, 'このアドレスの作品');
+      const merged = curTabs.length
+        ? { t: Date.now(), d: cur.d, ti: Array.isArray(cur.tabs) && cur.tabs.length ? (cur.ti || 0) : 0, tabs: curTabs.concat(oldTabs) }
+        : { t: Date.now(), d: oldAuto.d, ti: oldAuto.ti || 0, tabs: oldTabs };
+      await put(db, AS, JSON.stringify(merged));
+      localStorage.setItem(AS, JSON.stringify({ t: Date.now(), idb: 1 }));
+    }
+    for (const [k, v] of idbMap) { if (k !== AS && (await get(db, k)) === undefined) await put(db, k, v); }
+    let added = 0;
+    for (const [k, v] of Object.entries(L)) { if (k === AS || v == null) continue; if (localStorage.getItem(k) === null) { try { localStorage.setItem(k, v); added++; } catch (_) {} } }
+    done('引っ越しが終わりました', `作品 ${oldTabs.length} 件と設定 ${added} 項目を取り込みました。まもなく deco mojico が開きます。「続きから始める」を押すと、作品がタブに並びます。`, true);
+  } catch (err) {
+    done('取り込みに失敗しました', '前のアドレスの後ろに /index.html を付けて開き、「保存」でファイルにしてから、deco.mojico.ai の「開く」で読み込んでください。（' + ((err && err.message) || err) + '）');
+  }
+})();
+</script>
+</body>
+</html>

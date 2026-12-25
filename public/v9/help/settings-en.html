@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preferences, language and offline | deco mojico Help</title><meta name="description" content="Preferences such as UI color, language and handle size, working offline, iPad and Apple Pencil, and installing deco mojico as an app.">
+<link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="help.css"><script>(function(){try{if(window.parent===window)return;var r=document.documentElement;r.classList.add('emb');var v=JSON.parse(localStorage.getItem('decomojico.helptheme')||'null');if(!v)return;['acc','ink','sub','line','bg','panel','soft','code'].forEach(function(k){if(v[k])r.style.setProperty('--'+k,v[k])});if(v.dark){r.classList.add('dark');r.style.colorScheme='dark'}r.style.background=v.bg||v.panel||''}catch(e){}})()</script></head>
+<body>
+<header class="top"><button class="menu" type="button" aria-label="Contents">☰ Contents</button><div class="lang" translate="no"><a href="settings.html" lang="ja">日本語</a><a href="settings-en.html" aria-current="true" lang="en">English</a></div><span class="tag">Help</span><span class="sp"></span><div class="srch" role="search"><input type="search" placeholder="Search help (e.g. vertical, transparent, warp)" aria-label="Search help" autocomplete="off"><div class="hsr" hidden></div></div><a class="open" href="../index.html" target="_blank" rel="noopener">Open the tool</a></header>
+<div class="wrap">
+<div class="navbk"></div><nav class="side" aria-label="Help contents">
+<h2>Getting started</h2>
+<a href="index-en.html">Help home</a>
+<a href="start-en.html">Your first design</a>
+<h2>Making text</h2>
+<a href="text-en.html">Text and fonts</a>
+<a href="style-en.html">Styles and appearance</a>
+<a href="effects-en.html">Warp, filters, adjust</a>
+<a href="box-en.html">Backing</a>
+<h2>Shapes and images</h2>
+<a href="shapes-en.html">Shapes and pictograms</a>
+<a href="lines-en.html">Line settings and decoration</a>
+<a href="images-en.html">Images and photos</a>
+<h2>Layout and designs</h2>
+<a href="objects-en.html">Working with objects</a>
+<a href="canvas-en.html">Canvas, background, tabs</a>
+<a href="auto-en.html">Templates and samples</a>
+<h2>Saving and settings</h2>
+<a href="export-en.html">Save, export, print</a>
+<a href="library-en.html">Use on other sites</a>
+<a href="settings-en.html" aria-current="page">Preferences, language, offline</a>
+<div class="toc"><a href="#s1">Preferences</a><a href="#s2">Language</a><a href="#s3">Online and offline</a><a href="#s4">iPad, Apple Pencil and touch</a><a href="#s5">Using it as an app</a></div>
+<a href="shortcuts-en.html">Keyboard shortcuts</a>
+<a href="faq-en.html">FAQ and terms</a>
+<a href="changes-en.html">Version history</a>
+<h2>Try it</h2><div class="trylist">
+<a href="text-en.html#try-type">Spacing and vertical text</a>
+<a href="style-en.html#try-style">Graphic styles</a>
+<a href="style-en.html#try-color">Fill and stroke colors</a>
+<a href="style-en.html#try-appearance">Appearance (layers)</a>
+<a href="effects-en.html#try-warp">Warp</a>
+<a href="effects-en.html#try-fx">Filters (texture)</a>
+<a href="effects-en.html#try-quick">Quick adjust and 3D rotation</a>
+<a href="box-en.html#try-box">Backing and leader lines</a>
+<a href="shapes-en.html#try-shape">Adjusting shapes</a>
+<a href="shapes-en.html#try-corner">Rectangle corners</a>
+<a href="lines-en.html#try-line">Line types and arrows</a>
+<a href="lines-en.html#try-ls">Line decoration</a>
+<a href="images-en.html#try-photo">Photo tone and photo styles</a>
+<a href="library-en.html#try-lib">Use on your site</a>
+</div>
+</nav>
+<main>
+<div class="crumb"><a href="index-en.html">Help</a> / Saving and settings</div>
+<h1>Preferences, language and offline</h1>
+<p class="lead">Preferences such as UI color, language and handle size, working offline, iPad and Apple Pencil, and installing deco mojico as an app.</p>
+
+<h2 id="s1">Preferences</h2>
+<p>Open it with <span class="ui">Preferences</span> at the top right. Settings are saved in this browser and stay the same the next time you open the tool.</p>
+<div class="two pf">
+<figure class="narrow"><img src="img/pref_dialog.png" alt="Preferences" loading="lazy"><figcaption>Preferences</figcaption></figure>
+<div>
+<table>
+<tr><th>Setting</th><th>Content</th></tr>
+<tr><td>UI color</td><td>Auto, light, gray, dark</td></tr>
+<tr><td>Theme color</td><td>Color of buttons and selection frames</td></tr>
+<tr><td>Language</td><td>日本語, English, 简体中文, 繁體中文, 한국어</td></tr>
+<tr><td>Color picker</td><td>How colors are picked: HSB, RGB, CMYK, system picker</td></tr>
+<tr><td>Tooltips</td><td>How button descriptions are shown</td></tr>
+<tr><td>When closing the browser tab</td><td>Whether to ask before closing</td></tr>
+<tr><td>Handle size</td><td>Size of the selection handles and of the shape adjustment points (◆)</td></tr>
+<tr><td>Arrow key nudge distance</td><td>Normal / with Shift held</td></tr>
+</table>
+<p><span class="ui">Reset to defaults</span> returns everything to its original state.</p>
+</div></div>
+
+<h2 id="s2">Language</h2>
+<p>Switch with the flag button at the top right, or <span class="ui">Language</span> in Preferences. The font list also prioritizes fonts for the selected language.</p>
+
+<h2 id="s3">Online and offline</h2>
+<figure class="mid"><img src="img/menu_net.png" alt="Network settings" loading="lazy"><figcaption>Network settings</figcaption></figure>
+<p>In <span class="ui">Auto</span>, web fonts (Google Fonts) are used when you are online, and the tool goes offline automatically when you are not. With <span class="ui">Work offline</span>, it never connects to the outside, and web fonts are shown and exported using similar fonts on your computer. Saving, exporting and printing all work offline.</p>
+
+<h2 id="s4">iPad, Apple Pencil and touch</h2>
+<p>On an iPad or other touch or pen device, your finger and the pen can do different jobs. With “Pen and finger roles” set to <span class="ui">Separate</span>, the controls are as follows (in <span class="ui">Auto</span>, roles are separated once you use an Apple Pencil).</p>
+<div class="gest"><div class="gc"><svg viewBox="0 0 64 64"><rect x="4" y="6" width="56" height="52" rx="8" fill="#fff" stroke="#cfcac0" stroke-width="2"/><path d="M22 46l3-9 17-17 6 6-17 17z" fill="#fff" stroke="#3b3b40" stroke-width="2.6" stroke-linejoin="round"/><path d="M22 46l3-9 6 6z" fill="#3b3b40"/><path d="M38 24l6 6" stroke="#3b3b40" stroke-width="2.6"/></svg><b>Pen</b><span>Select, move, reshape</span></div><div class="gc"><svg viewBox="0 0 64 64"><rect x="4" y="6" width="56" height="52" rx="8" fill="#fff" stroke="#cfcac0" stroke-width="2"/><circle cx="32" cy="32" r="7" fill="#e2462c" opacity=".9"/><circle cx="32" cy="32" r="11" fill="#e2462c" opacity=".18"/><path d="M14 32h-4m4 0l3-3m-3 3l3 3M50 32h4m-4 0l-3-3m3 3l-3 3" fill="none" stroke="#3b3b40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 14v-3m0 3l-3 3m3-3l3 3M32 50v3m0-3l-3-3m3 3l3-3" fill="none" stroke="#3b3b40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Swipe with one finger</b><span>Move around the screen (scroll)</span></div><div class="gc"><svg viewBox="0 0 64 64"><rect x="4" y="6" width="56" height="52" rx="8" fill="#fff" stroke="#cfcac0" stroke-width="2"/><circle cx="24" cy="40" r="7" fill="#e2462c" opacity=".9"/><circle cx="24" cy="40" r="11" fill="#e2462c" opacity=".18"/><circle cx="40" cy="24" r="7" fill="#e2462c" opacity=".9"/><circle cx="40" cy="24" r="11" fill="#e2462c" opacity=".18"/><path d="M15 49l-5 5m0 0h6m-6 0v-6M49 15l5-5m0 0h-6m6 0v6" fill="none" stroke="#3b3b40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Spread or pinch two fingers</b><span>Zoom in and out</span></div><div class="gc"><svg viewBox="0 0 64 64"><rect x="4" y="6" width="56" height="52" rx="8" fill="#fff" stroke="#cfcac0" stroke-width="2"/><circle cx="25" cy="32" r="7" fill="#e2462c" opacity=".9"/><circle cx="25" cy="32" r="11" fill="#e2462c" opacity=".18"/><circle cx="39" cy="32" r="7" fill="#e2462c" opacity=".9"/><circle cx="39" cy="32" r="11" fill="#e2462c" opacity=".18"/><circle cx="25" cy="32" r="15" fill="none" stroke="#e2462c" stroke-width="2" opacity=".45"/><circle cx="39" cy="32" r="15" fill="none" stroke="#e2462c" stroke-width="2" opacity=".45"/></svg><b>Two-finger tap</b><span>Undo</span></div><div class="gc"><svg viewBox="0 0 64 64"><rect x="4" y="6" width="56" height="52" rx="8" fill="#fff" stroke="#cfcac0" stroke-width="2"/><circle cx="19" cy="34" r="7" fill="#e2462c" opacity=".9"/><circle cx="19" cy="34" r="11" fill="#e2462c" opacity=".18"/><circle cx="32" cy="30" r="7" fill="#e2462c" opacity=".9"/><circle cx="32" cy="30" r="11" fill="#e2462c" opacity=".18"/><circle cx="45" cy="34" r="7" fill="#e2462c" opacity=".9"/><circle cx="45" cy="34" r="11" fill="#e2462c" opacity=".18"/><circle cx="19" cy="34" r="15" fill="none" stroke="#e2462c" stroke-width="2" opacity=".45"/><circle cx="32" cy="30" r="15" fill="none" stroke="#e2462c" stroke-width="2" opacity=".45"/><circle cx="45" cy="34" r="15" fill="none" stroke="#e2462c" stroke-width="2" opacity=".45"/></svg><b>Three-finger tap</b><span>Redo</span></div><div class="gc"><svg viewBox="0 0 64 64"><rect x="4" y="6" width="56" height="52" rx="8" fill="#fff" stroke="#cfcac0" stroke-width="2"/><circle cx="32" cy="34" r="7" fill="#e2462c" opacity=".9"/><circle cx="32" cy="34" r="11" fill="#e2462c" opacity=".18"/><circle cx="32" cy="34" r="16" fill="none" stroke="#e8e3d8" stroke-width="4"/><path d="M32 18a16 16 0 0 1 15.2 11" fill="none" stroke="#e2462c" stroke-width="4" stroke-linecap="round"/></svg><b>Long-press</b><span>Right-click menu</span></div></div>
+<p>Change the role separation and handle size in <span class="ui">Apple Pencil &amp; touch</span> in Preferences.</p>
+<figure class="mid"><img src="img/pref_touch.png" alt="“Apple Pencil & touch” in Preferences" loading="lazy"><figcaption>“Apple Pencil & touch” in Preferences</figcaption></figure>
+<ul>
+<li><b>Pen and finger roles</b>: with <span class="ui">Separate</span>, the pen selects and moves, one finger moves the screen, and two fingers zoom. With <span class="ui">Don’t separate</span>, your finger can select and move just like the pen.</li>
+<li><b>Larger handles</b>: makes the square selection handles and round rotation handle bigger so they are easier to grab with a finger or pen.</li>
+<li><b>Buttons in place of Shift and Option</b>: scale with a fixed aspect ratio (Shift) or from the center (Option) without a keyboard.</li>
+<li><b>Finger taps</b>: two-finger tap to undo, three-finger tap to redo. Long-press for the right-click menu.</li>
+</ul>
+<figure><img src="img/canvas_touch.png" alt="The screen when using touch" loading="lazy"><figcaption>The screen when using touch</figcaption><ol class="legend"><li>The “Shift key” and “Opt/Alt key” buttons to the left of the zoom bar. While they are on, it is the same as holding the key, and they turn off by themselves after 5 seconds (the seconds left are shown on the button). The selection handles are larger too</li></ol></figure>
+
+<h2 id="s5">Using it as an app</h2>
+<p>Install deco mojico and you can use it like an app. The browser tabs and address bar disappear so you get more room, and you can open it straight from an icon in the Dock, taskbar or home screen. Once opened, it also works offline.</p>
+<div class="appsteps">
+<div class="as"><div class="asn">Computer (Chrome, Edge)</div>
+<div class="mock"><div class="mbar"><span class="dots"><i></i><i></i><i></i></span><span class="url">decomojico…/index.html</span><span class="inst" title="Install"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6m-3-3l3 3 3-3M8 21h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></div>
+<div class="pop"><img src="img/app_icon.png" alt=""><div><b>Install app?</b><small>deco mojico</small></div><span class="pbtn">Install</span></div></div>
+<ol><li>Open deco mojico and press the <b>Install</b> icon at the right of the address bar (the same as “Install app” or “Open as app” in the menu).</li><li>Press <span class="ui">Install</span> and it opens in its own app window.</li><li>You can then double-click a .decomoji file to open it directly in deco mojico.</li></ol></div>
+<div class="as"><div class="asn">iPad and iPhone (Safari)</div>
+<div class="mock ipad"><div class="mbar"><span class="url">decomojico…</span><span class="inst share" title="Share"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 11H5v10h14V11h-1" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></div>
+<div class="sheet"><span>Copy</span><span class="on">Add to Home Screen <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Add Bookmark</span></div>
+<div class="home"><img src="img/app_icon.png" alt=""><small>deco mojico</small></div></div>
+<ol><li>Open deco mojico in Safari and press the <b>Share</b> button (a square with an arrow pointing up).</li><li>Choose <span class="ui">Add to Home Screen</span> from the menu, then press <span class="ui">Add</span>.</li><li>It opens full screen from the icon on your home screen.</li></ol></div>
+</div>
+<div class="tip">As an app, autosave and saving to files work just as before.</div>
+
+<div class="pn"><a href="library-en.html"><small>← Previous</small>Use on other sites (Deco Text library)</a><a class="nx" href="shortcuts-en.html"><small>Next →</small>Keyboard shortcuts</a></div>
+</main></div>
+<footer>deco mojico Help · by higuchidesign · <a href="https://x.com/higuchidesign" target="_blank" rel="noopener">X @higuchidesign</a></footer>
+<script src="search-index-en.js"></script><script src="help.js"></script>
+</body></html>

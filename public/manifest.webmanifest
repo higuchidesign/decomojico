@@ -1,0 +1,72 @@
+{
+  "name": "deco mojico（デコモジコ）",
+  "short_name": "デコモジコ",
+  "description": "Webフォントの文字をデコレーションして、画像やSVGに書き出せるエディター",
+  "lang": "ja",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f1ec",
+  "theme_color": "#eceae6",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "file_handlers": [
+    {
+      "action": "./",
+      "accept": {
+        "application/x-decomoji": [
+          ".decomoji",
+          ".decomojiproj"
+        ]
+      },
+      "icons": [
+        {
+          "src": "file-icon-512.png",
+          "sizes": "512x512",
+          "type": "image/png"
+        },
+        {
+          "src": "file-icon-256.png",
+          "sizes": "256x256",
+          "type": "image/png"
+        },
+        {
+          "src": "file-icon-128.png",
+          "sizes": "128x128",
+          "type": "image/png"
+        },
+        {
+          "src": "file-icon-64.png",
+          "sizes": "64x64",
+          "type": "image/png"
+        },
+        {
+          "src": "file-icon-32.png",
+          "sizes": "32x32",
+          "type": "image/png"
+        }
+      ],
+      "launch_type": "single-client"
+    }
+  ]
+}

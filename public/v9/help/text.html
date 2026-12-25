@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文字の入力とフォント ｜ deco mojico ヘルプ</title><meta name="description" content="テキストの入力、フォントの選び方、縦組み、字間やカーニング、決まった幅の中で文字を組む「テキストボックス」まで、文字そのものに関わる設定です。">
+<link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="help.css"><script>(function(){try{if(window.parent===window)return;var r=document.documentElement;r.classList.add('emb');var v=JSON.parse(localStorage.getItem('decomojico.helptheme')||'null');if(!v)return;['acc','ink','sub','line','bg','panel','soft','code'].forEach(function(k){if(v[k])r.style.setProperty('--'+k,v[k])});if(v.dark){r.classList.add('dark');r.style.colorScheme='dark'}r.style.background=v.bg||v.panel||''}catch(e){}})()</script></head>
+<body>
+<header class="top"><button class="menu" type="button" aria-label="目次">☰ 目次</button><div class="lang" translate="no"><a href="text.html" aria-current="true" lang="ja">日本語</a><a href="text-en.html" lang="en">English</a></div><span class="tag">ヘルプ</span><span class="sp"></span><div class="srch" role="search"><input type="search" placeholder="ヘルプを検索（例：縦書き、透過、ワープ）" aria-label="ヘルプを検索" autocomplete="off"><div class="hsr" hidden></div></div><a class="open" href="../index.html" target="_blank" rel="noopener">ツールを開く</a></header>
+<div class="wrap">
+<div class="navbk"></div><nav class="side" aria-label="ヘルプの目次">
+<h2>はじめに</h2>
+<a href="index.html">ヘルプのトップ</a>
+<a href="start.html">はじめての作品づくり</a>
+<h2>文字をつくる</h2>
+<a href="text.html" aria-current="page">文字の入力とフォント</a>
+<div class="toc"><a href="#s1">テキストを入力する</a><a href="#s2">フォントを選ぶ</a><a href="#s3">太さ・サイズ・組み方</a><a href="#detail">文字詳細</a><a href="#frame">テキストボックス（決まった幅で組む）</a><a href="#onechar">1文字ずつの調整</a></div>
+<a href="style.html">スタイルとアピアランス</a>
+<a href="effects.html">ワープ・フィルター・調整</a>
+<a href="box.html">座布団</a>
+<h2>図形と画像</h2>
+<a href="shapes.html">図形とピクト</a>
+<a href="lines.html">線の設定と線の飾り</a>
+<a href="images.html">画像と写真</a>
+<h2>配置と作品</h2>
+<a href="objects.html">オブジェクトの操作</a>
+<a href="canvas.html">キャンバス・背景・タブ</a>
+<a href="auto.html">テンプレートとサンプル</a>
+<h2>保存と設定</h2>
+<a href="export.html">保存・書き出し・印刷</a>
+<a href="library.html">ほかのサイトで使う</a>
+<a href="settings.html">環境設定・言語・オフライン</a>
+<a href="shortcuts.html">キーボードショートカット</a>
+<a href="faq.html">よくある質問・利用規約</a>
+<a href="changes.html">更新履歴</a>
+<h2>試してみよう</h2><div class="trylist">
+<a href="text.html#try-type">字間・行送り・縦組み</a>
+<a href="style.html#try-style">グラフィックスタイル</a>
+<a href="style.html#try-color">塗りと線の色</a>
+<a href="style.html#try-appearance">アピアランス（層）</a>
+<a href="effects.html#try-warp">ワープ</a>
+<a href="effects.html#try-fx">フィルター（質感）</a>
+<a href="effects.html#try-quick">クイック調整・奥行き回転</a>
+<a href="box.html#try-box">座布団・引き出し線</a>
+<a href="shapes.html#try-shape">図形の形を調整</a>
+<a href="shapes.html#try-corner">長方形の角</a>
+<a href="lines.html#try-line">線のタイプ・矢印</a>
+<a href="lines.html#try-ls">線の飾り</a>
+<a href="images.html#try-photo">写真の色調・写真のスタイル</a>
+<a href="library.html#try-lib">サイトで使うコード</a>
+</div>
+</nav>
+<main>
+<div class="crumb"><a href="index.html">ヘルプ</a> ／ 文字をつくる</div>
+<h1>文字の入力とフォント</h1>
+<p class="lead">テキストの入力、フォントの選び方、縦組み、字間やカーニング、決まった幅の中で文字を組む「テキストボックス」まで、文字そのものに関わる設定です。</p>
+
+<h2 id="s1">テキストを入力する</h2>
+<p>文字を選ぶと、文字のすぐ下に入力欄が出ます。そこに入力し、改行するとそのまま複数行になります。下に場所がないときは、文字の上に出ます。キャンバス上で文字をダブルクリックすると、その中の1文字だけを選べます（<a href="#onechar">1文字ずつの調整</a>）。</p>
+
+<h2 id="s2">フォントを選ぶ</h2>
+<p><span class="ui">フォント</span> 欄（フォント名のボタン）を押すと、フォントの一覧が開きます。左でカテゴリーを選び、右の一覧をクリックすると、その場で文字に反映されます。一覧の見本には、選んでいる文字が表示されます。</p>
+<figure><img src="img/font_dialog.png" alt="フォントの一覧" loading="lazy"><figcaption>フォントの一覧</figcaption><ol class="legend"><li>カテゴリー：お気に入り・最近使ったフォント・和文／欧文の種類・中国語・韓国語・Adobe Fonts・PCのフォント</li><li>検索：名前の一部で探せます（日本語名・英語名どちらでも）</li><li>☆：押すとお気に入りに入ります</li><li>太さの数：押すと、そのフォントの太さを1つずつ見本付きで選べます</li><li>全ウエイトを表示：すべてのフォントの太さを開いた状態にします</li><li>PCのフォント・Adobe Fontsの設定</li></ol></figure>
+<ul>
+<li>一覧は見出しの部分をドラッグして動かせます（ダブルクリックで中央に戻ります）。開いたまま、キャンバスを見ながら選べます。</li>
+<li>キーボードでは <kbd>↑</kbd><kbd>↓</kbd> でフォントを順に試し、<kbd>←</kbd><kbd>→</kbd> で太さを切り替えます。<kbd>Esc</kbd> で閉じます。</li>
+<li>表示する言語（英語・中国語・韓国語）を選んでいると、その言語のフォントが一覧の上に来ます。</li>
+</ul>
+
+<h3>PCのフォントと Adobe Fonts</h3>
+<p><span class="ui">PCのフォント</span> から、パソコンに入っているフォントも使えます（Chrome・Edge）。一覧を読み込むと、フォントの一覧の <span class="ui">PCのフォント</span> に、モリサワ・フォントワークス（LETS）・ヒラギノなど配給元・制作会社ごとに分かれて並びます。Adobe Fonts は、Webプロジェクトの ID を登録すると使えます。</p>
+<div class="warn">PCのフォントを使った作品を別のパソコンで開くと、同じフォントが入っていない場合は別のフォントで表示されます。人に渡すときは画像やPDF、文字をアウトライン化したSVGで書き出すと安心です。</div>
+
+<h2 id="s3">太さ・サイズ・組み方</h2>
+<p><span class="ui">Regular ▾</span> の欄で太さ、<span class="ui">サイズ</span> のスライダーか数値で文字の大きさを変えます。<span class="ui">横組み</span>・<span class="ui">縦組み</span> で文字の向きを切り替えます。縦組みでは <span class="ui">自動縦中横</span> にすると、2桁の数字などを横に並べて1文字分に収めます。</p>
+
+<div class="demo" id="try-type" data-demo="type"></div>
+<h2 id="detail">文字詳細</h2>
+<figure class="mid"><img src="img/panel_detail.png" alt="右パネルの「文字詳細」" loading="lazy"><figcaption>右パネルの「文字詳細」</figcaption></figure>
+<table>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>基準位置</td><td>拡大・縮小・回転・反転と、画面サイズを変えるときの基準点（9か所）。<span class="ui">線と効果を拡大縮小</span> をオンにすると、大きさに合わせて縁取りや影も伸び縮みします</td></tr>
+<tr><td>禁則処理</td><td>行頭・行末に来てはいけない文字（「。」や「）」など）の扱い。<span class="ui">設定…</span> で文字を細かく選べます</td></tr>
+<tr><td>字下げ</td><td>段落の1行目を1文字下げます</td></tr>
+<tr><td>字間</td><td>文字と文字の間隔（1/1000 em 単位）。マイナスで詰まります</td></tr>
+<tr><td>カーニング</td><td><span class="ui">0（なし）</span>／<span class="ui">メトリクス</span>（フォントに入っている組み合わせごとの詰め）</td></tr>
+<tr><td>絵文字</td><td><span class="ui">色のまま</span>／<span class="ui">装飾に合わせる</span>（ほかの文字と同じ色やグラデーションで塗る）</td></tr>
+<tr><td>文字ツメ</td><td><span class="ui">プロポーショナルメトリクス</span>：かなや記号を字形に合わせて詰めます</td></tr>
+<tr><td>行送り</td><td>行と行の間隔（文字サイズに対する％）</td></tr>
+</table>
+
+<h2 id="frame">テキストボックス（決まった幅で組む）</h2>
+<p><span class="ui">ボックスに合わせて自動改行</span> をオンにすると、決まった幅の中で文字が自動で折り返されます。幅は <span class="ui">枠の幅</span> か、キャンバス上の枠の左右の四角をドラッグして変えます。ツールボックスの <span class="ui">文字</span> を長押し（右クリック）して <span class="ui">テキストフレーム</span> を選んでも、最初から枠付きの文字を置けます。</p>
+<figure class="mid"><img src="img/panel_frame.png" alt="テキストボックスの設定" loading="lazy"><figcaption>テキストボックスの設定</figcaption><ol class="legend"><li>ボックスに合わせて自動改行・枠の幅</li><li>行揃え：左・中央・右・均等配置（最終行は左揃え）・両端揃え（最終行も幅いっぱい）</li><li>文字サイズの自動フィット</li></ol></figure>
+<div class="tip">枠の幅を変えるとき、ふつうは1文字分ずつ吸着します。<kbd>Shift</kbd> を押しながらドラッグすると、自由な幅にできます。</div>
+
+<h3>文字サイズの自動フィット</h3>
+<p>改行ごとに、その行の文字の大きさを枠の幅いっぱいに合わせます。短い行は大きく、長い行は小さくなり、左右がそろった「箱組み」になります。長すぎて小さくなりすぎる行は、句読点・空白・文節の切れ目で自動的に改行してから合わせます。字間を詰めた場合も、実際の幅を測ってそろえ直します。行末の「、」「。」は字の形でそろうよう、少しだけ枠の外に出ます。</p>
+<figure class="narrow"><img src="img/sample_neon.png" alt="自動フィットの例（下の「TICKET／ONE DRINK」の2行）" loading="lazy"><figcaption>自動フィットの例（下の「TICKET／ONE DRINK」の2行）</figcaption></figure>
+
+<h2 id="onechar">1文字ずつの調整</h2>
+<p>キャンバス上で文字をダブルクリックすると、その1文字だけが選ばれます。ドラッグで位置、選択枠で大きさや回転を変えられ、右パネルのアピアランスで、その文字だけの色や縁取りも変えられます。<kbd>Esc</kbd> で1段階ずつ選択を解除し、<kbd>Delete</kbd> で選んだ文字の調整をリセットします。</p>
+
+<div class="pn"><a href="start.html"><small>← 前へ</small>はじめての作品づくり</a><a class="nx" href="style.html"><small>次へ →</small>グラフィックスタイルとアピアランス</a></div>
+</main></div>
+<footer>deco mojico ヘルプ ・ by higuchidesign ・ <a href="https://x.com/higuchidesign" target="_blank" rel="noopener">X @higuchidesign</a></footer>
+<script src="search-index.js"></script><script src="help.js"></script><script src="../decotext.js"></script><script src="demo-data.js"></script><script src="demo.js"></script>
+</body></html>
