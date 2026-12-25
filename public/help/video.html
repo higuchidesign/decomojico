@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>動画・GIF・LINEスタンプの書き出し ｜ deco mojico ヘルプ</title><meta name="description" content="動きを付けた作品を、MP4（動画）・GIF アニメ・LINE アニメーションスタンプとして保存します。">
+<link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="help.css"><script>(function(){try{if(window.parent===window)return;var r=document.documentElement;r.classList.add('emb');var v=JSON.parse(localStorage.getItem('decomojico.helptheme')||'null');if(!v)return;['acc','ink','sub','line','bg','panel','soft','code'].forEach(function(k){if(v[k])r.style.setProperty('--'+k,v[k])});if(v.dark){r.classList.add('dark');r.style.colorScheme='dark'}r.style.background=v.bg||v.panel||''}catch(e){}})()</script></head>
+<body>
+<header class="top"><button class="menu" type="button" aria-label="目次">☰ 目次</button><div class="lang" translate="no"><a href="video.html" aria-current="true" lang="ja">日本語</a><a href="video-en.html" lang="en">English</a></div><span class="tag">ヘルプ</span><span class="sp"></span><div class="srch" role="search"><input type="search" placeholder="ヘルプを検索（例：縦書き、透過、ワープ）" aria-label="ヘルプを検索" autocomplete="off"><div class="hsr" hidden></div></div><a class="open" href="../index.html" target="_blank" rel="noopener">ツールを開く</a></header>
+<div class="wrap">
+<div class="navbk"></div><nav class="side" aria-label="ヘルプの目次">
+<h2>はじめに</h2>
+<a href="index.html">ヘルプのトップ</a>
+<a href="start.html">はじめての作品づくり</a>
+<a href="whatsnew.html">バージョン10の新しいこと</a>
+<a href="https://www.youtube.com/@decomojico" target="_blank" rel="noopener">動画で見る使い方（YouTube）</a>
+<h2>文字をつくる</h2>
+<a href="text.html">文字の入力とフォント</a>
+<a href="style.html">スタイルとアピアランス</a>
+<a href="effects.html">ワープ・フィルター・調整</a>
+<a href="box.html">座布団</a>
+<h2>図形と画像</h2>
+<a href="shapes.html">図形とピクト</a>
+<a href="lines.html">線の設定と線の飾り</a>
+<a href="images.html">画像と写真</a>
+<h2>配置と作品</h2>
+<a href="objects.html">オブジェクトの操作</a>
+<a href="canvas.html">キャンバス・背景・タブ</a>
+<a href="auto.html">テンプレートとサンプル</a>
+<h2>動きと動画</h2>
+<a href="anim.html">アニメーション</a>
+<a href="pages.html">ページ・トランジション・音楽</a>
+<a href="video.html" aria-current="page">動画・GIF・LINEスタンプの書き出し</a>
+<div class="toc"><a href="#s1">書き出しの画面</a><a href="#s2">LINE スタンプを作るとき</a><a href="#s3">Web に貼るコード</a></div>
+<a href="ai.html">AI と MCP</a>
+<h2>保存と設定</h2>
+<a href="export.html">保存・書き出し・印刷</a>
+<a href="library.html">ほかのサイトで使う</a>
+<a href="settings.html">環境設定・言語・オフライン</a>
+<a href="shortcuts.html">キーボードショートカット</a>
+<a href="faq.html">よくある質問・利用規約</a>
+<a href="changes.html">更新履歴</a>
+<h2>試してみよう</h2><div class="trylist">
+<a href="text.html#try-type">字間・行送り・縦組み</a>
+<a href="style.html#try-style">グラフィックスタイル</a>
+<a href="style.html#try-color">塗りと線の色</a>
+<a href="style.html#try-appearance">アピアランス（層）</a>
+<a href="effects.html#try-warp">ワープ</a>
+<a href="effects.html#try-fx">フィルター（質感）</a>
+<a href="effects.html#try-quick">クイック調整・奥行き回転</a>
+<a href="box.html#try-box">座布団・引き出し線</a>
+<a href="shapes.html#try-shape">図形の形を調整</a>
+<a href="shapes.html#try-corner">長方形の角</a>
+<a href="lines.html#try-line">線のタイプ・矢印</a>
+<a href="lines.html#try-ls">線の飾り</a>
+<a href="images.html#try-photo">写真の色調・写真のスタイル</a>
+<a href="library.html#try-lib">サイトで使うコード</a>
+</div>
+</nav>
+<main>
+<div class="crumb"><a href="index.html">ヘルプ</a> ／ 動きと動画</div>
+<h1>動画・GIF・LINEスタンプの書き出し</h1>
+<p class="lead">動きを付けた作品を、MP4（動画）・GIF アニメ・LINE アニメーションスタンプとして保存します。</p>
+
+<h2 id="s1">書き出しの画面</h2>
+<p>アニメーションの画面の <span class="ui">書き出し</span> を押し、形式を選んで <span class="ui">書き出す</span> を押します。</p>
+<table class="tbl">
+<tr><th>形式</th><th>向いている使い方</th></tr>
+<tr><td><span class="ui">MP4（動画）</span></td><td>Instagram のリール・ストーリー、TikTok、X、YouTube ショート。音楽と効果音も入ります</td></tr>
+<tr><td><span class="ui">GIFアニメ</span></td><td>ブログ・メール・チャットなど、動画が使えないところ。音は入りません</td></tr>
+<tr><td><span class="ui">LINEスタンプ</span></td><td>LINE クリエイターズマーケットのアニメーションスタンプ（APNG）。決められた大きさ・コマ数で書き出します</td></tr>
+</table>
+<p><span class="ui">このページ</span> か <span class="ui">全ページ</span> かを選べます。横幅、なめらかさ（コマ数）、くり返し、最後の待ち時間も決められます。背景が透明のときは、背景を透明のまま書き出せます（GIF・LINE スタンプ）。</p>
+<h2 id="s2">LINE スタンプを作るとき</h2>
+<p>テンプレートの「LINEスタンプ」には、LINE の大きさに合わせた、動き付きのテンプレートがあります。キャンバスに余白の目安のガイドが出るので、文字がはみ出さないように作れます。</p>
+<div class="note"><b>LINE の決まりも確認を</b>アニメーションスタンプは、コマ数・再生時間・ファイルの大きさに決まりがあります。申請の前に、LINE クリエイターズマーケットのガイドラインも確かめてください。</div>
+<h2 id="s3">Web に貼るコード</h2>
+<p><span class="ui">Webに貼るコード</span> を選ぶと、ホームページに貼り付けて動かせるコードを作ります。<span class="ui">コードをコピー</span> で貼り付けてください。</p>
+<div class="tip"><b>書き出しに時間がかかるとき</b>ページが多い作品や、横幅の大きい動画は、書き出しに時間がかかります。途中でやめるときは <span class="ui">中止</span> を押します。パソコンの Chrome がいちばん速く書き出せます。</div>
+
+<div class="pn"><a href="pages.html"><small>← 前へ</small>ページ・トランジション・音楽</a><a class="nx" href="ai.html"><small>次へ →</small>AI と MCP でデザインを作る</a></div>
+</main></div>
+<footer>deco mojico ヘルプ ・ by higuchidesign ・ <a href="https://x.com/higuchidesign" target="_blank" rel="noopener">X @higuchidesign</a></footer>
+<script src="search-index.js"></script><script src="help.js"></script>
+</body></html>
