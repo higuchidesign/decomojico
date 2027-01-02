@@ -8,8 +8,9 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    // トップページだけは Worker を先に通す（?og=… でシェア用の画像を切り替える／workers.dev では作品を持って deco.mojico.ai へ移る）
-    "run_worker_first": ["/", "/index.html"]
+    // トップページは Worker を先に通す（?og=… でシェア用の画像を切り替える／workers.dev では作品を持って deco.mojico.ai へ移る）
+    // /beta/（β版）は全部 Worker を通して、パスワードを確かめる
+    "run_worker_first": ["/", "/index.html", "/beta", "/beta/*"]
   },
   "durable_objects": {
     "bindings": [

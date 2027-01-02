@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Backing (the box behind text) | deco mojico Help</title><meta name="description" content="A backing is a box behind the text that grows and shrinks with the amount of text. Use it for price tags, labels and speech bubbles.">
+<link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="help.css"><script>(function(){try{if(window.parent===window)return;var r=document.documentElement;r.classList.add('emb');var v=JSON.parse(localStorage.getItem('decomojico.helptheme')||'null');if(!v)return;['acc','ink','sub','line','bg','panel','soft','code'].forEach(function(k){if(v[k])r.style.setProperty('--'+k,v[k])});if(v.dark){r.classList.add('dark');r.style.colorScheme='dark'}r.style.background=v.bg||v.panel||''}catch(e){}})()</script></head>
+<body>
+<header class="top"><button class="menu" type="button" aria-label="Contents">☰ Contents</button><div class="lang" translate="no"><a href="box.html" lang="ja">日本語</a><a href="box-en.html" aria-current="true" lang="en">English</a></div><span class="tag">Help</span><span class="sp"></span><div class="srch" role="search"><input type="search" placeholder="Search help (e.g. vertical, transparent, warp)" aria-label="Search help" autocomplete="off"><div class="hsr" hidden></div></div><a class="open" href="../index.html" target="_blank" rel="noopener">Open the tool</a></header>
+<div class="wrap">
+<div class="navbk"></div><nav class="side" aria-label="Help contents">
+<h2>Getting started</h2>
+<a href="index-en.html">Help home</a>
+<a href="start-en.html">Your first design</a>
+<a href="whatsnew-en.html">What’s new in version 10</a>
+<a href="https://www.youtube.com/@decomojico" target="_blank" rel="noopener">Video tutorials (YouTube)</a>
+<h2>Making text</h2>
+<a href="text-en.html">Text and fonts</a>
+<a href="style-en.html">Styles and appearance</a>
+<a href="effects-en.html">Warp, filters, adjust</a>
+<a href="box-en.html" aria-current="page">Backing</a>
+<div class="toc"><a href="#s1">Placing text with a backing</a></div>
+<h2>Shapes and images</h2>
+<a href="shapes-en.html">Shapes and pictograms</a>
+<a href="lines-en.html">Line settings and decoration</a>
+<a href="images-en.html">Images and photos</a>
+<h2>Layout and designs</h2>
+<a href="objects-en.html">Working with objects</a>
+<a href="canvas-en.html">Canvas, background, tabs</a>
+<a href="auto-en.html">Templates and samples</a>
+<h2>Animation and video</h2>
+<a href="anim-en.html">Animation</a>
+<a href="pages-en.html">Pages, transitions and music</a>
+<a href="video-en.html">Exporting video, GIFs and LINE stickers</a>
+<a href="ai-en.html">AI and MCP</a>
+<h2>Saving and settings</h2>
+<a href="export-en.html">Save, export, print</a>
+<a href="library-en.html">Use on other sites</a>
+<a href="settings-en.html">Preferences, language, offline</a>
+<a href="shortcuts-en.html">Keyboard shortcuts</a>
+<a href="faq-en.html">FAQ and terms</a>
+<a href="changes-en.html">Version history</a>
+<h2>Try it</h2><div class="trylist">
+<a href="text-en.html#try-type">Spacing and vertical text</a>
+<a href="style-en.html#try-style">Graphic styles</a>
+<a href="style-en.html#try-color">Fill and stroke colors</a>
+<a href="style-en.html#try-appearance">Appearance (layers)</a>
+<a href="effects-en.html#try-warp">Warp</a>
+<a href="effects-en.html#try-fx">Filters (texture)</a>
+<a href="effects-en.html#try-quick">Quick adjust and 3D rotation</a>
+<a href="box-en.html#try-box">Backing and leader lines</a>
+<a href="shapes-en.html#try-shape">Adjusting shapes</a>
+<a href="shapes-en.html#try-corner">Rectangle corners</a>
+<a href="lines-en.html#try-line">Line types and arrows</a>
+<a href="lines-en.html#try-ls">Line decoration</a>
+<a href="images-en.html#try-photo">Photo tone and photo styles</a>
+<a href="library-en.html#try-lib">Use on your site</a>
+</div>
+</nav>
+<main>
+<div class="crumb"><a href="index-en.html">Help</a> / Making text</div>
+<h1>Backing (the box behind text)</h1>
+<p class="lead">A backing is a box behind the text that grows and shrinks with the amount of text. Use it for price tags, labels and speech bubbles.</p>
+
+<h2 id="s1">Placing text with a backing</h2>
+<p>Press <span class="ui">Backing</span> in the toolbox to place text with a backing. You can add one to ordinary text too, by turning on <span class="ui">Put a backing box behind the text</span> under <span class="ui">Backing</span> in the right panel.</p>
+<div class="two">
+<figure><img src="img/panel_box.png" alt="Backing in the right panel" loading="lazy"><figcaption>Backing in the right panel</figcaption></figure>
+<div>
+<table>
+<tr><th>Setting</th><th>Content</th></tr>
+<tr><td>Shape</td><td>Corner shape (round, smooth, bevel, concave, notch) and corner radius</td></tr>
+<tr><td>Margin</td><td>Padding between the text and the box (horizontal and vertical)</td></tr>
+<tr><td>Fill and border</td><td>Box color and border color and width. Gradients work too</td></tr>
+<tr><td>Shadow</td><td>Box shadow (offset, blur, color)</td></tr>
+<tr><td>Leader line</td><td>None, straight, elbow, curve or speech bubble. Add an arrowhead or dot at the tip</td></tr>
+<tr><td>Transform</td><td>Rotate, shear or offset the box only</td></tr>
+<tr><td>Warp and effects on the backing</td><td>You can warp the box and apply filters to it too</td></tr>
+</table>
+<p>Move the tip of the leader line by dragging its handle on the canvas.</p>
+</div></div>
+<div class="tip">A backing is part of the text, so when you change the text the box resizes automatically. Handy for rows of price tags or buttons.</div>
+<div class="demo" id="try-box" data-demo="box"></div>
+
+<div class="pn"><a href="effects-en.html"><small>← Previous</small>Warp, filters and quick adjust</a><a class="nx" href="shapes-en.html"><small>Next →</small>Shapes and pictograms</a></div>
+</main></div>
+<footer>deco mojico Help · by higuchidesign · <a href="https://x.com/higuchidesign" target="_blank" rel="noopener">X @higuchidesign</a></footer>
+<script src="search-index-en.js"></script><script src="help.js"></script><script src="../decotext.js"></script><script src="demo-data.js"></script><script src="demo-en.js"></script><script src="demo.js"></script>
+</body></html>

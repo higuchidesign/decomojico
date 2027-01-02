@@ -3,6 +3,7 @@
 //  /api/book/*   … シールブック（シールの保存・移動・削除、ページ、リアルタイム更新）
 //  /book         … シールブックの画面（public/book.html）
 //  /api/share    … リンクで共有（作品を預かって短縮アドレスにする）　/s/<id> … 短縮アドレス（アプリを開いて作品を読み込む）
+//  /beta/        … β版（v11）。パスワード（シークレット BETA_PASS）を入れた人だけ開ける
 
 export class Presence {
   constructor(state) { this.state = state; }
@@ -208,6 +209,65 @@ export class Share {
   }
 }
 
+// ===== β版（/beta/）：パスワードを知っている人だけ開ける =====
+// パスワードはコードに書かず、Cloudflare の Worker の「設定」→「変数とシークレット」に
+// 名前 BETA_PASS（種類：シークレット）で入れる。BETA_PASS を消すと、β版はだれも開けなくなる。
+// 一度パスワードを入れたブラウザは30日間そのまま開ける。パスワードを変えると、全員もう一度入れ直しになる。
+async function betaToken(pass) {
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("decomojico-beta:" + pass));
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+function cookieOf(req, name) {
+  const m = (req.headers.get("cookie") || "").match(new RegExp("(?:^|;\\s*)" + name + "=([^;]+)"));
+  return m ? m[1] : "";
+}
+const BETA_HDR = { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow", "x-frame-options": "DENY" };
+function betaPage(kind, next, status) {
+  const msg = { bad: ["パスワードが違います。", "The password is not correct."], off: ["β版はいま公開していません。", "The beta is not open right now."] }[kind];
+  const nx = String(next || "/beta/").replace(/[^A-Za-z0-9/_.#=-]/g, "");
+  const form = kind === "off" ? "" : `<form method="post" action="/beta/login"><input type="hidden" name="next" value="${nx}">
+<label for="p">パスワード <span>Password</span></label><input id="p" name="p" type="password" autocomplete="current-password" required autofocus>
+<button type="submit">開く <span>Open</span></button></form>`;
+  return new Response(`<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>deco mojico β</title><link rel="icon" href="/favicon-64.png"><style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:linear-gradient(135deg,#c9d6ff,#e2c4f3 50%,#ffd1e8);color:#1d1d2b;padding:16px}
+.box{width:min(380px,100%);background:rgba(255,255,255,.86);border-radius:20px;padding:28px 26px;box-shadow:0 20px 60px rgba(40,20,80,.25)}
+h1{margin:0 0 4px;font-size:24px}h1 b{color:#7c4dff}p{margin:0 0 18px;font-size:13px;line-height:1.6;color:#555}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}label span,button span{font-weight:400;opacity:.7;margin-left:4px;font-size:12px}
+input{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #ccc;border-radius:10px;margin-bottom:14px}
+button{width:100%;border:0;border-radius:999px;padding:12px;font:inherit;font-weight:700;color:#fff;background:linear-gradient(90deg,#7c4dff,#e040fb);cursor:pointer}
+.err{color:#c0392b;font-weight:700}a{color:#7c4dff}
+</style></head><body><div class="box"><h1>deco<b>.</b>mojico <b>β</b></h1>
+<p>${msg ? `<span class="err">${msg[0]}</span><br>${msg[1]}<br>` : "β版を開くにはパスワードを入れてください。<br>Enter the password to open the beta.<br>"}いまの版は <a href="/">deco.mojico.ai</a> で使えます。</p>${form}</div></body></html>`, { status, headers: BETA_HDR });
+}
+async function betaGate(request, env, url) {
+  const pass = String(env.BETA_PASS || "").trim();
+  if (!pass) return betaPage("off", "", 503);
+  const path = url.pathname;
+  if (path === "/beta") return Response.redirect(new URL("/beta/" + url.search + url.hash, url).toString(), 301);
+  const tok = await betaToken(pass);
+  if (path === "/beta/login") {
+    if (request.method !== "POST") return Response.redirect(new URL("/beta/", url).toString(), 302);
+    let p = "", next = "/beta/";
+    try { const f = await request.formData(); p = String(f.get("p") || ""); next = String(f.get("next") || "/beta/"); } catch (e) {}
+    if (!/^\/beta\/[A-Za-z0-9/_.-]*$/.test(next)) next = "/beta/";
+    if (!same(p.trim(), pass)) { await new Promise((r) => setTimeout(r, 900)); return betaPage("bad", next, 401); }
+    return new Response(null, { status: 303, headers: { location: next, "cache-control": "no-store",
+      "set-cookie": `dmbeta=${tok}; Path=/beta; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax` } });
+  }
+  if (path === "/beta/logout") {
+    return new Response(null, { status: 303, headers: { location: "/beta/", "set-cookie": "dmbeta=; Path=/beta; Max-Age=0; HttpOnly; Secure; SameSite=Lax" } });
+  }
+  if (!same(cookieOf(request, "dmbeta"), tok)) return betaPage("", path, 401);
+  // 短縮アドレス（β版で作ったもの）：/beta/s/<id> → β版を開いて作品を読み込む
+  { const sm = path.match(/^\/beta\/s\/([A-Za-z0-9]{6,24})\/?$/); if (sm) return Response.redirect(new URL("/beta/#s=" + sm[1], url).toString(), 302); }
+  // β版のフォルダにないファイル（テンプレート・効果音・アイコンなど）は、v10 と同じものを使う
+  let res = await env.ASSETS.fetch(request);
+  if (res.status === 404 && path.length > 6) res = await env.ASSETS.fetch(new Request(new URL(path.slice(5) + url.search, url), request));
+  const h = new Headers(res.headers); h.set("x-robots-tag", "noindex, nofollow"); h.set("cache-control", "private, no-cache");
+  return new Response(res.body, { status: res.status, headers: h });
+}
+
 const OG_KEYS = new Set(["kawaii", "cool", "business", "wa", "party", "retro", "luxury", "natural", "neon", "pastel", "wa-modern", "showa", "comic", "soda", "black-gold", "chalkboard", "rainbow", "space"]);
 
 export default {
@@ -215,6 +275,8 @@ export default {
     // 旧バージョン（/v9/）のページからの /v9/api/…（シールブック・人数）は、/api/… と同じに扱う
     { const u0 = new URL(request.url); if (u0.pathname.startsWith("/v9/api/")) { u0.pathname = u0.pathname.slice(3); request = new Request(u0, request); } }
     const url = new URL(request.url);
+    // β版（/beta/）はパスワードを確かめてから出す
+    if (url.pathname === "/beta" || url.pathname.startsWith("/beta/")) return betaGate(request, env, url);
     // 前のアドレス（workers.dev）：作品と設定はアドレスごとにブラウザへ保存されるので、単純に転送すると前の作品が開けなくなる。
     // トップ（/）では move.html を出し、このアドレスに残っている作品と設定を持って deco.mojico.ai へ移る（何もなければそのまま移る）。
     // /index.html はこれまでどおりアプリを開く（このアドレスのまま使いたいとき用）。どちらも検索には載せない。

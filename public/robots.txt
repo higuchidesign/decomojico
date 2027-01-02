@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /beta/
 
 Sitemap: https://deco.mojico.ai/sitemap.xml

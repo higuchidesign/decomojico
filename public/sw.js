@@ -11,7 +11,7 @@ self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
   const u = new URL(r.url);
   if (u.origin === location.origin) {
-    if (u.pathname.startsWith('/api/') || u.pathname.startsWith('/v9/')) return; // /v9/（旧バージョン）はふつうに読み込む
+    if (u.pathname.startsWith('/api/') || u.pathname.startsWith('/v9/') || u.pathname === '/beta' || u.pathname.startsWith('/beta/')) return; // /v9/（旧バージョン）と /beta/（β版）はふつうに読み込む
     const img = /\.(png|ico)$/.test(u.pathname);
     if (img) { e.respondWith(caches.match(r).then(h => h || fetch(r).then(res => { if (res.ok) { const c = res.clone(); caches.open(V).then(x => x.put(r, c)); } return res; }))); return; }
     e.respondWith(fetch(r).then(res => { if (res.ok) { const c = res.clone(); caches.open(V).then(x => x.put(r, c)); } return res; })
